@@ -411,7 +411,11 @@
       "pasteHint": "Viene scritto dove si trova il cursore; poi gli appunti tornano com'erano.",
       "copyHint": "Viene messo negli appunti, pronto da incollare.",
       "pasteAndCopy": "Digitarlo e copiarlo",
-      "pasteAndCopyHint": "Digitato dove si trova il cursore e lasciato negli appunti, pronto per essere incollato di nuovo."
+      "pasteAndCopyHint": "Digitato dove si trova il cursore e lasciato negli appunti, pronto per essere incollato di nuovo.",
+      "pasteChord": "Tasti di incolla",
+      "pasteChordHint": "Ctrl+V funziona nei normali campi di testo e nella maggior parte dei terminali. Scegli Ctrl+Maiusc+V se il tuo terminale usa Ctrl+V per altro.",
+      "pasteChord_ctrlV": "Ctrl+V",
+      "pasteChord_ctrlShiftV": "Ctrl+Maiusc+V"
     },
     "general": {
       "title": "Generali",

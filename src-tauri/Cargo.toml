@@ -1,6 +1,6 @@
 [package]
 name = "hablar"
-version = "0.1.8"
+version = "0.1.9"
 description = "Speak, and your words appear wherever you type."
 authors = ["Synapsr"]
 license = "MIT"

@@ -411,7 +411,11 @@
       "pasteHint": "カーソルの位置に入力し、そのあとクリップボードを元に戻します。",
       "copyHint": "クリップボードに入れるので、ご自身で貼り付けてください。",
       "pasteAndCopy": "入力してコピー",
-      "pasteAndCopyHint": "カーソルの位置に入力し、クリップボードにも残すので、もう一度貼り付けられます。"
+      "pasteAndCopyHint": "カーソルの位置に入力し、クリップボードにも残すので、もう一度貼り付けられます。",
+      "pasteChord": "貼り付けキー",
+      "pasteChordHint": "Ctrl+V は通常のテキスト欄とほとんどのターミナルで使えます。ターミナルが Ctrl+V を別の用途に使っている場合は Ctrl+Shift+V を選んでください。",
+      "pasteChord_ctrlV": "Ctrl+V",
+      "pasteChord_ctrlShiftV": "Ctrl+Shift+V"
     },
     "general": {
       "title": "一般",

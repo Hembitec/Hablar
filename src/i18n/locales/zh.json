@@ -411,7 +411,11 @@
       "pasteHint": "输入到光标所在处，之后恢复你原来的剪贴板内容。",
       "copyHint": "放到剪贴板，由你自己粘贴。",
       "pasteAndCopy": "输入并复制",
-      "pasteAndCopyHint": "输入到光标处，同时留在剪贴板里，可以再次粘贴。"
+      "pasteAndCopyHint": "输入到光标处，同时留在剪贴板里，可以再次粘贴。",
+      "pasteChord": "粘贴按键",
+      "pasteChordHint": "Ctrl+V 在普通文本输入框和大多数终端里都能用。如果你的终端把 Ctrl+V 留作他用，请选 Ctrl+Shift+V。",
+      "pasteChord_ctrlV": "Ctrl+V",
+      "pasteChord_ctrlShiftV": "Ctrl+Shift+V"
     },
     "general": {
       "title": "通用",

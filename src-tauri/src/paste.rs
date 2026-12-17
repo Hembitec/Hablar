@@ -1,6 +1,6 @@
 //! Puts the transcript where the user is typing: through the clipboard and a
-//! simulated Cmd+V (macOS) / Ctrl+Shift+V (Windows and Linux), then puts back
-//! what the clipboard held before.
+//! simulated Cmd+V (macOS) or Ctrl+V (Windows and Linux, or Ctrl+Shift+V when
+//! chosen in Settings), then puts back what the clipboard held before.
 //!
 //! The clipboard is saved as fully as the platform allows: every item with
 //! every type on macOS; a file list, text with its HTML, or an image on
@@ -10,6 +10,7 @@
 //! The layout-aware Cmd+V lookup is adapted from Handy
 //! (https://github.com/cjpais/Handy, MIT, Copyright (c) 2025 CJ Pais).
 
+use crate::settings::{PasteChord, SettingsStore};
 use enigo::{Direction, Enigo, Key, Keyboard};
 use serde::Serialize;
 use std::sync::{mpsc, Mutex};
@@ -99,7 +100,8 @@ pub fn paste(app: &AppHandle, text: &str) -> Result<(), PasteError> {
 
     // On failure the transcript stays on the clipboard so the user can paste
     // it by hand; that beats restoring and losing it.
-    send_paste_keys(app)?;
+    let chord = app.state::<SettingsStore>().get().paste_chord;
+    send_paste_keys(app, chord)?;
 
     // Let the target app read the clipboard before restoring it.
     thread::sleep(Duration::from_millis(350));
@@ -137,16 +139,22 @@ fn plan_restore<T>(previous: Previous<T>, still_ours: bool) -> Restore<T> {
     }
 }
 
-fn send_paste_keys(app: &AppHandle) -> Result<(), PasteError> {
+/// Whether the chosen chord holds Shift as well as Ctrl. macOS always presses
+/// Cmd+V, whatever the setting says.
+fn needs_shift(chord: PasteChord) -> bool {
+    !cfg!(target_os = "macos") && chord == PasteChord::CtrlShiftV
+}
+
+fn send_paste_keys(app: &AppHandle, chord: PasteChord) -> Result<(), PasteError> {
     #[cfg(target_os = "linux")]
-    if linux::send_with_native_tool() {
+    if linux::send_with_native_tool(chord) {
         return Ok(());
     }
 
     // Enigo and the macOS keyboard-layout APIs want the main thread.
     let (tx, rx) = mpsc::sync_channel(1);
     app.run_on_main_thread(move || {
-        let _ = tx.send(press_paste_chord());
+        let _ = tx.send(press_paste_chord(chord));
     })
     .map_err(|e| PasteError::Failed {
         detail: e.to_string(),
@@ -156,7 +164,7 @@ fn send_paste_keys(app: &AppHandle) -> Result<(), PasteError> {
     })?
 }
 
-fn press_paste_chord() -> Result<(), PasteError> {
+fn press_paste_chord(chord: PasteChord) -> Result<(), PasteError> {
     let mut enigo = Enigo::new(&enigo::Settings::default()).map_err(|e| {
         if cfg!(target_os = "macos") {
             log::warn!("Cannot send keystrokes: {e}");
@@ -178,29 +186,36 @@ fn press_paste_chord() -> Result<(), PasteError> {
     let failed = |e: enigo::InputError| PasteError::Failed {
         detail: e.to_string(),
     };
-    // On Windows and Linux, Ctrl+Shift+V pastes in ordinary text fields and in
-    // terminals alike, where Ctrl+V means something else.
-    #[cfg(not(target_os = "macos"))]
-    if let Err(e) = enigo.key(Key::Shift, Direction::Press) {
-        return Err(failed(e));
+    // Ctrl+V is what ordinary text fields and most terminals paste with on
+    // Windows and Linux. Ctrl+Shift+V is the option for terminals that keep
+    // Ctrl+V for themselves.
+    let shift = needs_shift(chord);
+    if shift {
+        if let Err(e) = enigo.key(Key::Shift, Direction::Press) {
+            return Err(failed(e));
+        }
     }
     if let Err(e) = enigo.key(modifier, Direction::Press) {
-        #[cfg(not(target_os = "macos"))]
-        let _ = enigo.key(Key::Shift, Direction::Release);
+        if shift {
+            let _ = enigo.key(Key::Shift, Direction::Release);
+        }
         return Err(failed(e));
     }
     let clicked = enigo.key(v, Direction::Click).map_err(failed);
     // Some apps read the modifiers from global state when handling the V,
     // so they stay down a moment; they are released even if the click failed.
     thread::sleep(Duration::from_millis(60));
-    let released = enigo.key(modifier, Direction::Release).map_err(failed);
-    #[cfg(not(target_os = "macos"))]
-    let released = released.and(enigo.key(Key::Shift, Direction::Release).map_err(failed));
+    let mut released = enigo.key(modifier, Direction::Release).map_err(failed);
+    if shift {
+        released = released.and(enigo.key(Key::Shift, Direction::Release).map_err(failed));
+    }
     clicked.and(released)
 }
 
 #[cfg(target_os = "linux")]
 mod linux {
+    use super::needs_shift;
+    use crate::settings::PasteChord;
     use std::process::{Command, Stdio};
 
     fn run(program: &str, args: &[&str]) -> bool {
@@ -214,15 +229,24 @@ mod linux {
 
     /// Wayland ignores simulated X11 input for native windows; use a
     /// compositor-level tool when one is installed.
-    pub fn send_with_native_tool() -> bool {
+    pub fn send_with_native_tool(chord: PasteChord) -> bool {
         if std::env::var_os("WAYLAND_DISPLAY").is_none() {
             return false;
         }
-        run("wtype", &["-M", "ctrl", "-M", "shift", "v", "-m", "shift", "-m", "ctrl"])
-            || run(
+        if needs_shift(chord) {
+            run(
+                "wtype",
+                &[
+                    "-M", "ctrl", "-M", "shift", "v", "-m", "shift", "-m", "ctrl",
+                ],
+            ) || run(
                 "ydotool",
                 &["key", "29:1", "42:1", "47:1", "47:0", "42:0", "29:0"],
             )
+        } else {
+            run("wtype", &["-M", "ctrl", "v", "-m", "ctrl"])
+                || run("ydotool", &["key", "29:1", "47:1", "47:0", "29:0"])
+        }
     }
 }
 
@@ -595,6 +619,15 @@ mod pasteboard {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn shift_is_only_pressed_when_chosen_for_windows_and_linux() {
+        assert!(!needs_shift(PasteChord::CtrlV));
+        assert_eq!(
+            needs_shift(PasteChord::CtrlShiftV),
+            !cfg!(target_os = "macos")
+        );
+    }
 
     #[test]
     fn restores_only_over_the_transcript_and_never_clears_the_unknown() {

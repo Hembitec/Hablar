@@ -113,7 +113,7 @@ function Row({
           {copied ? <Check className="size-4 text-success" /> : <Copy className="size-4" />}
         </IconButton>
         <IconButton label={pasteFailed ? t("history.pasteFailed") : t("history.paste")} onClick={paste}>
-          <ClipboardPaste className={`size-4 ${pasteFailed ? "text-accent" : ""}`} />
+          <ClipboardPaste className={`size-4 ${pasteFailed ? "text-danger" : ""}`} />
         </IconButton>
         <IconButton label={t("common.delete")} onClick={() => api.deleteHistoryEntry(entry.id)}>
           <Trash2 className="size-4" />

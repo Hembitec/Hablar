@@ -16,9 +16,10 @@ and open <http://localhost:1420/preview.html> (see
    settings card covers one subject.
 3. **Plain words.** "Your key", not "credentials"; "Type it", not "Paste
    mode". Technical options fold away under *Advanced options*.
-4. **Calm until you speak.** The interface is paper and ink. Green, the
-   recording light, means *Hablar is listening* (and marks the brand). It is
-   never decoration.
+4. **Evergreen, calm until you speak.** The interface is soft sage paper
+   and deep forest ink in light, and deep forest in dark. Green carries the
+   brand: sidebar, primary actions, links, and the recording light. Red and
+   amber stay reserved for errors and warnings.
 5. **Every problem comes with its fix.** An error names what happened in a
    sentence and offers the button that solves it.
 
@@ -28,22 +29,26 @@ and open <http://localhost:1420/preview.html> (see
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `canvas` | `#f6f4ef` | `#141312` | Window background, with a faint paper grain |
-| `sidebar` | `#efece5` | `#191816` | Sidebar, onboarding stage |
-| `surface` | `#ffffff` | `#1f1d1b` | Cards |
-| `surface-2` | `#f7f5f0` | `#262421` | Fields, hovered rows, chips |
-| `text` / `text-2` / `text-3` | `#1a1815` / `#57524a` / `#736d63` | `#f3f0ea` / `#bdb7ac` / `#8f897d` | Primary, secondary, tertiary text |
-| `primary` | ink | paper | Primary buttons |
-| `accent` | `#2f7d5b` | `#6cc79b` | Recording, errors, brand mark (fills and icons) |
-| `accent-text` | `#1d5c40` | `#9fe3bd` | Green text and links, dark enough to read |
-| `on-accent` | `#ffffff` | `#0c0b0a` | Text on an accent fill (buttons, the cloud badge), readable on both |
-| `success` | `#25774a` | `#5fc48a` | Done, allowed, switches on |
-| `warning` | `#b7791f` | `#e0a94a` | Working, tips |
-| `ink` / `on-ink` | `#1e1c19` / `#f6f2ea` | `#0c0b0a` / `#f6f2ea` | Hero card, key card, the dictation pill |
+| `canvas` | `#edf4ef` | `#08130e` | Window background, a soft sage / deep forest canvas with a faint grain |
+| `sidebar` | `#124a35` | `#0c1f17` | Evergreen sidebar; onboarding stage |
+| `sidebar-text` / `sidebar-text-2` / `sidebar-text-3` | `#f0f8f3` / `#bfd2c9` / `#a9c0b6` | `#edf6f0` / `#bcc7c0` / `#a5b1ab` | Text on the sidebar |
+| `surface` | `#ffffff` | `#10241b` | Cards, active navigation |
+| `surface-2` | `#f1f7f2` | `#163023` | Fields, hovered rows, chips |
+| `border` / `border-strong` | `rgb(12 59 42 / 0.1)` / `0.2` | `rgb(180 235 205 / 0.09)` / `0.18` | Hairlines, field edges |
+| `text` / `text-2` / `text-3` | `#10261c` / `#395447` / `#526b5e` | `#edf6f0` / `#b8d0c2` / `#8ba89a` | Primary, secondary, tertiary text |
+| `primary` / `on-primary` | `#136b49` / `#ffffff` | `#4ecf90` / `#052013` | Primary buttons and switches |
+| `accent` | `#198457` | `#46c486` | Recording light, brand mark, chosen controls, focus ring |
+| `accent-text` | `#126043` | `#83e3b2` | Green text and links, dark enough for WCAG AA |
+| `on-accent` | `#ffffff` | `#04170d` | Text on an accent fill (buttons, the cloud badge), readable on both |
+| `success` | `#17734c` | `#5cd695` | Done, allowed, switches on |
+| `warning` | `#9a5a0d` | `#e7b055` | Working, tips |
+| `danger` / `danger-text` | `#b3261e` / `#9c211b` | `#ff8f85` / `#ffa39b` | Errors only, never brand accents |
+| `ink` / `ink-2` / `on-ink` | `#0d3a29` / `#185440` / `#f2faf5` | `#071b12` / `#0f3222` / `#f2faf5` | Hero card, key card, the dictation pill |
 
-**Tints** colour the icon tiles; each area keeps its own so people learn where
-they are: transcription violet, shortcut amber, microphone red, text blue,
-general stone. Services: Groq amber, OpenAI green, Fireworks red, custom blue.
+**Tints** colour the icon tiles and stay in the green family so every tile
+belongs to the theme: transcription mint, shortcut lime, cleanup sage,
+microphone teal, text forest, general stone. Services: Groq lime, OpenAI
+mint, Fireworks forest, custom teal, local stone.
 Services are shown with an icon and tint, never a borrowed logo; Hablar Cloud,
 being Hablar's own, wears the Hablar mark with a cloud badge (`CloudMark`).
 `ProviderMark` picks the right one for a service.
@@ -61,8 +66,8 @@ being Hablar's own, wears the Hablar mark with a cloud badge (`CloudMark`).
 Serif titles may put their second half in *italics* ("Your voice, *typed
 anywhere*."). Fonts are bundled, so Hablar looks the same offline.
 
-**Theme**: light and dark follow the system by default; *Settings â†’ General
-â†’ Appearance* can force either (`data-theme` on the root element, which the
+**Theme**: light and dark follow the system by default; *Settings → General
+→ Appearance* can force either (`data-theme` on the root element, which the
 tokens and Tailwind's `dark:` variant both honour).
 
 ### Shape, depth, motion
@@ -104,13 +109,19 @@ tokens and Tailwind's `dark:` variant both honour).
   and a centred column up to 700 px wide.
 - **Onboarding**: words on the left (title, one decision, the main action at
   the bottom right), a *stage* on the right where the scene plays.
-- **The pill**: a dark capsule centred at the bottom of the screen, never
-  focusable: a green dot and live bars while listening, a spinner and a
+- **The pill**: a deep-forest capsule centred at the bottom of the screen,
+  never focusable: a green dot and live bars while listening, a spinner and a
   wave while writing, a few words when something went wrong.
+
+## Icons
+
+The app and tray icons are the Hablar mark: a green tile with a recording dot
+and four voice bars. The tray shows a green waveform mark when idle and a
+filled green badge while recording.
 
 ## Writing
 
-- Speak to the person: "Hold âŒ¥ Space and speak", "Your words will appear
+- Speak to the person: "Hold ⌥ Space and speak", "Your words will appear
   here". French uses *vous*.
 - Buttons are verbs: *Continue*, *Try again*, *Open settings*.
 - Errors say what happened and what to do, in one or two sentences, without

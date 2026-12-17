@@ -411,7 +411,11 @@
       "pasteHint": "Écrit là où se trouve votre curseur ; votre presse-papiers est ensuite rétabli.",
       "copyHint": "Placé dans le presse-papiers, à vous de le coller.",
       "pasteAndCopy": "Le saisir et le copier",
-      "pasteAndCopyHint": "Saisi là où se trouve votre curseur, et laissé dans le presse-papiers, prêt à être collé à nouveau."
+      "pasteAndCopyHint": "Saisi là où se trouve votre curseur, et laissé dans le presse-papiers, prêt à être collé à nouveau.",
+      "pasteChord": "Touches de collage",
+      "pasteChordHint": "Ctrl+V fonctionne dans les champs de texte ordinaires et la plupart des terminaux. Choisissez Ctrl+Maj+V si votre terminal garde Ctrl+V pour lui.",
+      "pasteChord_ctrlV": "Ctrl+V",
+      "pasteChord_ctrlShiftV": "Ctrl+Maj+V"
     },
     "general": {
       "title": "Général",

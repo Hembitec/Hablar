@@ -411,7 +411,11 @@
       "pasteHint": "Se escribe donde está tu cursor; luego se restaura tu portapapeles.",
       "copyHint": "Se deja en el portapapeles para que lo pegues tú.",
       "pasteAndCopy": "Escribirlo y copiarlo",
-      "pasteAndCopyHint": "Escrito donde está el cursor y dejado en el portapapeles, listo para pegar otra vez."
+      "pasteAndCopyHint": "Escrito donde está el cursor y dejado en el portapapeles, listo para pegar otra vez.",
+      "pasteChord": "Teclas para pegar",
+      "pasteChordHint": "Ctrl+V funciona en los campos de texto normales y en la mayoría de las terminales. Elige Ctrl+Mayús+V si tu terminal usa Ctrl+V para otra cosa.",
+      "pasteChord_ctrlV": "Ctrl+V",
+      "pasteChord_ctrlShiftV": "Ctrl+Mayús+V"
     },
     "general": {
       "title": "General",

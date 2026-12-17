@@ -19,16 +19,16 @@ body,
 }
 
 .pill {
-  --cream: #f6f2ea;
-  --accent: #6cc79b;
+  --cream: #f2faf5;
+  --accent: #46c486;
   display: flex;
   align-items: center;
   gap: 10px;
   height: 40px;
   padding: 0 16px 0 14px;
   border-radius: 999px;
-  background: rgb(22 21 19 / 0.94);
-  border: 1px solid rgb(255 255 255 / 0.09);
+  background: rgb(8 36 26 / 0.95);
+  border: 1px solid rgb(160 235 200 / 0.16);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.06),
     0 12px 28px -10px rgb(0 0 0 / 0.55);
@@ -67,7 +67,7 @@ body,
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  border: 1.5px solid rgb(246 242 234 / 0.25);
+  border: 1.5px solid rgb(242 250 245 / 0.25);
   border-top-color: var(--cream);
   animation: spin 0.7s linear infinite;
   flex: none;
@@ -122,10 +122,10 @@ body,
 @keyframes glow {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgb(108 199 155 / 0.55);
+    box-shadow: 0 0 0 0 rgb(70 196 134 / 0.55);
   }
   50% {
-    box-shadow: 0 0 0 5px rgb(108 199 155 / 0);
+    box-shadow: 0 0 0 5px rgb(70 196 134 / 0);
   }
 }
 

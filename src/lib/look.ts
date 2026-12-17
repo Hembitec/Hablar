@@ -4,11 +4,11 @@ import type { Tint } from "../ui";
 /** How each service appears: an icon and a tint, never a borrowed logo.
  * Hablar Cloud wears Hablar's own mark (see ProviderMark). */
 const LOOKS: Record<string, { icon: LucideIcon; tint: Tint }> = {
-  groq: { icon: Zap, tint: "amber" },
-  openai: { icon: Sparkles, tint: "green" },
-  fireworks: { icon: Flame, tint: "red" },
-  custom: { icon: Server, tint: "blue" },
-  // On this computer: the machine itself, in the colour of its hardware.
+  groq: { icon: Zap, tint: "lime" },
+  openai: { icon: Sparkles, tint: "mint" },
+  fireworks: { icon: Flame, tint: "forest" },
+  custom: { icon: Server, tint: "teal" },
+  // On this computer: the machine itself, in a quiet neutral green.
   local: { icon: Laptop, tint: "stone" },
 };
 

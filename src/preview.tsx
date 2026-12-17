@@ -47,6 +47,7 @@ let settings: Record<string, unknown> & { apiKeys: Record<string, string>; provi
   shortcutMode: "smart",
   microphone: null,
   output: "paste",
+  pasteChord: "ctrlV",
   localModelPath: "",
   cleanup: {
     enabled: false,
@@ -630,7 +631,7 @@ mockIPC(
 
 if (view === "overlay") {
   await import("./overlay/overlay.css");
-  document.body.style.background = "#3a3631";
+  document.body.style.background = "#0d3a29";
   const { Overlay } = await import("./overlay/Overlay");
   createRoot(document.getElementById("root")!).render(<Overlay />);
   const phase = params.get("phase") ?? "recording";

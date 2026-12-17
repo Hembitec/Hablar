@@ -411,7 +411,11 @@
       "pasteHint": "Digitado onde está seu cursor; depois, sua área de transferência volta a ser o que era.",
       "copyHint": "Colocado na área de transferência para você colar.",
       "pasteAndCopy": "Escrever e copiar",
-      "pasteAndCopyHint": "Escrito onde está o cursor e deixado na área de transferência, pronto para colar de novo."
+      "pasteAndCopyHint": "Escrito onde está o cursor e deixado na área de transferência, pronto para colar de novo.",
+      "pasteChord": "Teclas de colar",
+      "pasteChordHint": "Ctrl+V funciona em campos de texto comuns e na maioria dos terminais. Escolha Ctrl+Shift+V se o seu terminal usa Ctrl+V para outra coisa.",
+      "pasteChord_ctrlV": "Ctrl+V",
+      "pasteChord_ctrlShiftV": "Ctrl+Shift+V"
     },
     "general": {
       "title": "Geral",

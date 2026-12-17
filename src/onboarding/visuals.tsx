@@ -26,6 +26,9 @@ import { usePercent } from "../components/useUpdate";
 import type { LocalModel } from "../lib/api";
 import { FlowPill, IconTile, Keycaps, LogoMark } from "../ui";
 
+/** Miniature window controls, drawn in the theme's greens. */
+const WINDOW_DOTS = ["#9ecbb3", "#6fb593", "#3d8f6c"];
+
 /** Steps through `durations` (ms) in a loop; returns the current index. */
 function useCycle(durations: number[]): number {
   const [index, setIndex] = useState(0);
@@ -48,7 +51,7 @@ export function WelcomeScene() {
     <div className="relative flex w-[360px] flex-col items-center">
       <div className="w-full rounded-[20px] bg-surface p-5 shadow-raised">
         <div className="mb-4 flex items-center gap-1.5">
-          {["#ff5f57", "#febc2e", "#28c840"].map((c) => (
+          {WINDOW_DOTS.map((c) => (
             <span key={c} className="size-2.5 rounded-full" style={{ background: c }} />
           ))}
           <span className="ml-2 text-[12px] font-medium text-text-3">
@@ -85,7 +88,7 @@ export function FlowScene({ providerId, providerLabel }: { providerId: string; p
   return (
     <div className="flex flex-col items-center">
       <div className={node}>
-        <IconTile icon={Mic} tint="red" />
+        <IconTile icon={Mic} tint="teal" />
         <span className="text-[14px] font-medium text-text">{t("onboarding.provider.voice")}</span>
         <span className="ml-auto flex h-5 items-center gap-[2px]">
           {[6, 12, 18, 10, 14].map((h, i) => (
@@ -101,7 +104,7 @@ export function FlowScene({ providerId, providerLabel }: { providerId: string; p
       </div>
       {connector}
       <div className={node}>
-        <IconTile icon={Type} tint="violet" />
+        <IconTile icon={Type} tint="forest" />
         <span className="text-[14px] font-medium text-text">{t("onboarding.provider.text")}</span>
         <span className="ml-auto flex flex-col gap-1">
           <span className="h-1.5 w-12 rounded-full bg-text/12" />
@@ -161,7 +164,7 @@ export function LocalScene({ model }: { model?: LocalModel }) {
         </span>
         <div className="flex flex-col items-center">
           <div className={node}>
-            <IconTile icon={Mic} tint="red" />
+            <IconTile icon={Mic} tint="teal" />
             <span className="text-[14px] font-medium text-text">{t("onboarding.provider.voice")}</span>
             <span className="ml-auto flex h-5 items-center gap-[2px]">
               {[6, 12, 18, 10, 14].map((h, i) => (
@@ -186,7 +189,7 @@ export function LocalScene({ model }: { model?: LocalModel }) {
           </div>
           {connector}
           <div className={node}>
-            <IconTile icon={Type} tint="violet" />
+            <IconTile icon={Type} tint="forest" />
             <span className="text-[14px] font-medium text-text">{t("onboarding.provider.text")}</span>
             <span className="ml-auto flex flex-col gap-1">
               <span className="h-1.5 w-12 rounded-full bg-text/12" />
@@ -222,7 +225,7 @@ export function KeyScene({
 
   return (
     <div className="grain relative h-[210px] w-[340px] overflow-hidden rounded-[22px] bg-ink p-6 text-on-ink shadow-raised">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-20 -bottom-24 size-64 rounded-full bg-[radial-gradient(circle,rgb(255_90_60/0.3),transparent_65%)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-20 -bottom-24 size-64 rounded-full bg-[radial-gradient(circle,rgb(70_196_134/0.34),transparent_65%)]" />
       <div className="relative flex items-center justify-between">
         <span className="flex items-center gap-2.5">
           <ProviderMark providerId={providerId} size="sm" />
@@ -241,10 +244,10 @@ export function KeyScene({
           <><LoaderCircle className="size-4 animate-spin" />{t("onboarding.key.checking")}</>
         )}
         {check.state === "ok" && (
-          <span className="rise flex items-center gap-1.5 text-[#6fd39a]"><Check className="size-4" />{t("onboarding.key.valid")}</span>
+          <span className="rise flex items-center gap-1.5 text-[#8fe7b8]"><Check className="size-4" />{t("onboarding.key.valid")}</span>
         )}
         {check.state === "failed" && (
-          <span className="rise flex items-center gap-1.5 text-[#9fe3bd]"><X className="size-4" />{t("overlay.unauthorized")}</span>
+          <span className="rise flex items-center gap-1.5 text-[#ffa39b]"><X className="size-4" />{t("overlay.unauthorized")}</span>
         )}
         {check.state === "idle" && <span className="text-on-ink-2">{t("onboarding.key.waiting")}</span>}
       </div>
@@ -273,7 +276,7 @@ export function SignInScene({
   return (
     <div className="w-[360px] overflow-hidden rounded-[16px] bg-surface shadow-raised">
       <div className="flex items-center gap-1.5 border-b border-border px-4 py-3">
-        {["#ff5f57", "#febc2e", "#28c840"].map((c) => (
+        {WINDOW_DOTS.map((c) => (
           <span key={c} className="size-2.5 rounded-full" style={{ background: c }} />
         ))}
         <span className="ml-3 flex h-6 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-md bg-surface-2 px-2 font-mono text-[11px] text-text-3">
@@ -375,7 +378,7 @@ export function PermissionsScene({ microphone, accessibility }: { microphone: bo
   return (
     <div className="w-[360px] overflow-hidden rounded-[16px] bg-surface shadow-raised">
       <div className="flex items-center gap-1.5 border-b border-border px-4 py-3">
-        {["#ff5f57", "#febc2e", "#28c840"].map((c) => (
+        {WINDOW_DOTS.map((c) => (
           <span key={c} className="size-2.5 rounded-full" style={{ background: c }} />
         ))}
         <span className="ml-2 text-[12.5px] font-semibold text-text">{t("onboarding.permissions.panel")}</span>

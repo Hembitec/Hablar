@@ -20,15 +20,16 @@ export function Card({
   );
 }
 
-export type Tint = "red" | "amber" | "green" | "blue" | "violet" | "stone";
+/** Tints stay in the green family, so every tile belongs to the theme. */
+export type Tint = "mint" | "forest" | "teal" | "lime" | "sage" | "stone";
 
 const TINTS: Record<Tint, string> = {
-  red: "bg-[#fde7e2] text-[#c4371f] dark:bg-[#3a1d17] dark:text-[#ff8a72]",
-  amber: "bg-[#fbefd9] text-[#a3640f] dark:bg-[#352914] dark:text-[#f0b75a]",
-  green: "bg-[#e0f1e6] text-[#23774a] dark:bg-[#17301f] dark:text-[#6fd39a]",
-  blue: "bg-[#e1ebfb] text-[#2c5fb8] dark:bg-[#172438] dark:text-[#86b0f5]",
-  violet: "bg-[#ece5fa] text-[#6a43c2] dark:bg-[#251d38] dark:text-[#b69cf5]",
-  stone: "bg-[#ece9e2] text-[#57524a] dark:bg-[#2b2926] dark:text-[#c9c2b5]",
+  mint: "bg-[#dff4e8] text-[#146a46] dark:bg-[#123425] dark:text-[#7fe3ae]",
+  forest: "bg-[#d3e9dc] text-[#0e5137] dark:bg-[#0f2f24] dark:text-[#8edcb9]",
+  teal: "bg-[#d7f0ec] text-[#0e6458] dark:bg-[#0d2e2d] dark:text-[#72dccd]",
+  lime: "bg-[#e8f3d3] text-[#4a6616] dark:bg-[#253217] dark:text-[#bfe37c]",
+  sage: "bg-[#e3ede6] text-[#3c5849] dark:bg-[#1a2c23] dark:text-[#a9c9b7]",
+  stone: "bg-[#e9ede9] text-[#4e5f55] dark:bg-[#1c2922] dark:text-[#b3c4ba]",
 };
 
 /** An icon on a soft colour tile; each part of the app keeps its tint. */
@@ -104,7 +105,7 @@ export function Keycaps({
 export type Tone = "error" | "warning" | "success" | "info";
 
 const BANNER: Record<Tone, { box: string; icon: LucideIcon; iconColor: string }> = {
-  error: { box: "bg-accent-soft", icon: AlertCircle, iconColor: "text-accent" },
+  error: { box: "bg-danger-soft", icon: AlertCircle, iconColor: "text-danger-text" },
   warning: { box: "bg-warning-soft", icon: AlertCircle, iconColor: "text-warning" },
   success: { box: "bg-success-soft", icon: CheckCircle2, iconColor: "text-success" },
   info: { box: "bg-surface-2", icon: Info, iconColor: "text-text-3" },
@@ -141,7 +142,7 @@ export function StatusDot({ tone }: { tone: DotTone }) {
     ready: "bg-success",
     listening: "bg-accent breathe",
     busy: "bg-warning animate-pulse",
-    attention: "bg-accent",
+    attention: "bg-danger",
   }[tone];
   return <span className={`inline-block size-2 shrink-0 rounded-full ${color}`} />;
 }

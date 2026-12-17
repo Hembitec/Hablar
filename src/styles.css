@@ -3,39 +3,50 @@
 /*
  * Hablar design tokens. See docs/design-system.md.
  *
- * Warm paper, ink, white cards. Green is the recording light: it marks
- * "Hablar is listening" and the brand, and little else.
+ * Evergreen: a mid-green brand over soft sage paper in light, and a deep
+ * forest in dark. The green sidebar, cards and controls carry the identity;
+ * green also marks the chosen actions and the recording light. Red and amber
+ * stay reserved for errors and warnings.
  */
 :root {
-  --canvas: #f6f4ef;
-  --sidebar: #efece5;
+  --canvas: #edf4ef;
+  --sidebar: #124a35;
+  --sidebar-border: rgb(255 255 255 / 0.1);
+  --sidebar-text: #f0f8f3;
+  --sidebar-text-2: #bfd2c9;
+  --sidebar-text-3: #a9c0b6;
   --surface: #ffffff;
-  --surface-2: #f7f5f0;
-  --border: rgb(26 24 21 / 0.08);
-  --border-strong: rgb(26 24 21 / 0.15);
-  --text: #1a1815;
-  --text-2: #57524a;
-  --text-3: #736d63;
-  --primary: #1a1815;
+  --surface-2: #f1f7f2;
+  --border: rgb(12 59 42 / 0.1);
+  --border-strong: rgb(12 59 42 / 0.2);
+  --text: #10261c;
+  --text-2: #395447;
+  --text-3: #526b5e;
+  --primary: #136b49;
   --on-primary: #ffffff;
-  --accent: #2f7d5b;
-  --accent-soft: rgb(47 125 91 / 0.1);
-  /* Green dark enough for small text. */
-  --accent-text: #1d5c40;
+  --accent: #198457;
+  --accent-rgb: 25 132 87;
+  --accent-soft: rgb(25 132 87 / 0.12);
+  /* Green dark enough for small text on light surfaces. */
+  --accent-text: #126043;
   /* Text on an accent fill: white reads on the mid green. */
   --on-accent: #ffffff;
-  --success: #25774a;
-  --success-soft: rgb(37 119 74 / 0.12);
-  --warning: #b7791f;
-  --warning-soft: rgb(183 121 31 / 0.12);
-  /* The dark "ink" surfaces: hero card, key card, the dictation pill. */
-  --ink: #1e1c19;
-  --ink-2: #2a2723;
-  --on-ink: #f6f2ea;
-  --on-ink-2: rgb(246 242 234 / 0.62);
-  --elev-card: 0 1px 2px rgb(26 24 21 / 0.04), 0 0 0 1px var(--border);
-  --elev-raised: 0 18px 40px -18px rgb(26 24 21 / 0.28), 0 0 0 1px var(--border);
-  --grain-opacity: 0.32;
+  --success: #17734c;
+  --success-soft: rgb(23 115 76 / 0.12);
+  --warning: #9a5a0d;
+  --warning-soft: rgb(154 90 13 / 0.12);
+  --danger: #b3261e;
+  --danger-soft: rgb(179 38 30 / 0.09);
+  --danger-text: #9c211b;
+  /* The dark green "ink" surfaces: hero card, key card, the dictation pill. */
+  --ink: #0d3a29;
+  --ink-2: #185440;
+  --on-ink: #f2faf5;
+  --on-ink-2: rgb(242 250 245 / 0.76);
+  --stage-dot: rgb(255 255 255 / 0.1);
+  --elev-card: 0 1px 2px rgb(12 59 42 / 0.05), 0 0 0 1px var(--border);
+  --elev-raised: 0 18px 40px -18px rgb(9 50 35 / 0.32), 0 0 0 1px var(--border);
+  --grain-opacity: 0.26;
   color-scheme: light;
 }
 
@@ -45,61 +56,82 @@
  */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --canvas: #141312;
-    --sidebar: #191816;
-    --surface: #1f1d1b;
-    --surface-2: #262421;
-    --border: rgb(255 255 255 / 0.07);
-    --border-strong: rgb(255 255 255 / 0.13);
-    --text: #f3f0ea;
-    --text-2: #bdb7ac;
-    --text-3: #8f897d;
-    --primary: #f3f0ea;
-    --on-primary: #141312;
-    --accent: #6cc79b;
-    --accent-soft: rgb(108 199 155 / 0.13);
-    --accent-text: #9fe3bd;
-    /* Text on an accent fill: the ink reads on the pale green. */
-    --on-accent: #0c0b0a;
-    /* Text on an accent fill: the ink reads on the pale green. */
-    --on-accent: #0c0b0a;
-    --success: #5fc48a;
-    --success-soft: rgb(95 196 138 / 0.13);
-    --warning: #e0a94a;
-    --warning-soft: rgb(224 169 74 / 0.13);
-    --ink: #0c0b0a;
-    --ink-2: #1c1a18;
-    --elev-card: 0 0 0 1px var(--border);
-    --elev-raised: 0 18px 40px -18px rgb(0 0 0 / 0.6), 0 0 0 1px var(--border);
-    --grain-opacity: 0.2;
+    --canvas: #08130e;
+    --sidebar: #0c1f17;
+    --sidebar-border: rgb(255 255 255 / 0.07);
+    --sidebar-text: #edf6f0;
+    --sidebar-text-2: #bcc7c0;
+    --sidebar-text-3: #a5b1ab;
+    --surface: #10241b;
+    --surface-2: #163023;
+    --border: rgb(180 235 205 / 0.09);
+    --border-strong: rgb(180 235 205 / 0.18);
+    --text: #edf6f0;
+    --text-2: #b8d0c2;
+    --text-3: #8ba89a;
+    --primary: #4ecf90;
+    --on-primary: #052013;
+    --accent: #46c486;
+    --accent-rgb: 70 196 134;
+    --accent-soft: rgb(70 196 134 / 0.16);
+    --accent-text: #83e3b2;
+    /* Text on an accent fill: the dark ink reads on the bright green. */
+    --on-accent: #04170d;
+    --success: #5cd695;
+    --success-soft: rgb(92 214 149 / 0.14);
+    --warning: #e7b055;
+    --warning-soft: rgb(231 176 85 / 0.14);
+    --danger: #ff8f85;
+    --danger-soft: rgb(255 143 133 / 0.13);
+    --danger-text: #ffa39b;
+    --ink: #071b12;
+    --ink-2: #0f3222;
+    --on-ink: #f2faf5;
+    --on-ink-2: rgb(242 250 245 / 0.72);
+    --stage-dot: rgb(255 255 255 / 0.08);
+    --elev-card: 0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / 0.25);
+    --elev-raised: 0 18px 40px -18px rgb(0 0 0 / 0.65), 0 0 0 1px var(--border);
+    --grain-opacity: 0.16;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --canvas: #141312;
-  --sidebar: #191816;
-  --surface: #1f1d1b;
-  --surface-2: #262421;
-  --border: rgb(255 255 255 / 0.07);
-  --border-strong: rgb(255 255 255 / 0.13);
-  --text: #f3f0ea;
-  --text-2: #bdb7ac;
-  --text-3: #8f897d;
-  --primary: #f3f0ea;
-  --on-primary: #141312;
-  --accent: #6cc79b;
-  --accent-soft: rgb(108 199 155 / 0.13);
-  --accent-text: #9fe3bd;
-  --success: #5fc48a;
-  --success-soft: rgb(95 196 138 / 0.13);
-  --warning: #e0a94a;
-  --warning-soft: rgb(224 169 74 / 0.13);
-  --ink: #0c0b0a;
-  --ink-2: #1c1a18;
-  --elev-card: 0 0 0 1px var(--border);
-  --elev-raised: 0 18px 40px -18px rgb(0 0 0 / 0.6), 0 0 0 1px var(--border);
-  --grain-opacity: 0.2;
+  --canvas: #08130e;
+  --sidebar: #0c1f17;
+  --sidebar-border: rgb(255 255 255 / 0.07);
+  --sidebar-text: #edf6f0;
+  --sidebar-text-2: #bcc7c0;
+  --sidebar-text-3: #a5b1ab;
+  --surface: #10241b;
+  --surface-2: #163023;
+  --border: rgb(180 235 205 / 0.09);
+  --border-strong: rgb(180 235 205 / 0.18);
+  --text: #edf6f0;
+  --text-2: #b8d0c2;
+  --text-3: #8ba89a;
+  --primary: #4ecf90;
+  --on-primary: #052013;
+  --accent: #46c486;
+  --accent-rgb: 70 196 134;
+  --accent-soft: rgb(70 196 134 / 0.16);
+  --accent-text: #83e3b2;
+  --on-accent: #04170d;
+  --success: #5cd695;
+  --success-soft: rgb(92 214 149 / 0.14);
+  --warning: #e7b055;
+  --warning-soft: rgb(231 176 85 / 0.14);
+  --danger: #ff8f85;
+  --danger-soft: rgb(255 143 133 / 0.13);
+  --danger-text: #ffa39b;
+  --ink: #071b12;
+  --ink-2: #0f3222;
+  --on-ink: #f2faf5;
+  --on-ink-2: rgb(242 250 245 / 0.72);
+  --stage-dot: rgb(255 255 255 / 0.08);
+  --elev-card: 0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / 0.25);
+  --elev-raised: 0 18px 40px -18px rgb(0 0 0 / 0.65), 0 0 0 1px var(--border);
+  --grain-opacity: 0.16;
   color-scheme: dark;
 }
 
@@ -118,6 +150,10 @@
 @theme inline {
   --color-canvas: var(--canvas);
   --color-sidebar: var(--sidebar);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-text: var(--sidebar-text);
+  --color-sidebar-text-2: var(--sidebar-text-2);
+  --color-sidebar-text-3: var(--sidebar-text-3);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-border: var(--border);
@@ -135,6 +171,9 @@
   --color-success-soft: var(--success-soft);
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-text: var(--danger-text);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-on-ink: var(--on-ink);
@@ -197,7 +236,7 @@ body {
   pointer-events: none;
   opacity: var(--grain-opacity);
   mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.42 0 0 0 0 0.34 0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
 @media (prefers-color-scheme: dark) {
@@ -210,13 +249,13 @@ body {
   mix-blend-mode: screen;
 }
 
-/* The stage the onboarding scenes play on: soft glows over a dot grid. */
+/* The stage the onboarding scenes play on: green glows over a dot grid. */
 .stage {
   background-color: var(--sidebar);
   background-image:
-    radial-gradient(110% 75% at 90% 0%, rgb(47 125 91 / 0.13), transparent 55%),
-    radial-gradient(90% 70% at 0% 100%, rgb(106 67 194 / 0.11), transparent 60%),
-    radial-gradient(var(--border-strong) 1px, transparent 1.2px);
+    radial-gradient(110% 75% at 90% 0%, rgb(var(--accent-rgb) / 0.28), transparent 55%),
+    radial-gradient(90% 70% at 0% 100%, rgb(var(--accent-rgb) / 0.16), transparent 60%),
+    radial-gradient(var(--stage-dot) 1px, transparent 1.2px);
   background-size:
     100% 100%,
     100% 100%,
@@ -283,10 +322,10 @@ select:focus-visible {
 @keyframes breathe {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgb(47 125 91 / 0.45);
+    box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / 0.45);
   }
   50% {
-    box-shadow: 0 0 0 6px rgb(47 125 91 / 0);
+    box-shadow: 0 0 0 6px rgb(var(--accent-rgb) / 0);
   }
 }
 

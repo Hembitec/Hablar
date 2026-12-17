@@ -23,7 +23,13 @@ export function LogoMark({
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect x="100" y="100" width="824" height="824" rx="190" fill="#1E1C19" />
+      <defs>
+        <linearGradient id="hablar-mark" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#1b9a66" />
+          <stop offset="1" stopColor="#0d5a3c" />
+        </linearGradient>
+      </defs>
+      <rect x="100" y="100" width="824" height="824" rx="190" fill="url(#hablar-mark)" />
       <rect
         x="100.5"
         y="100.5"
@@ -31,9 +37,9 @@ export function LogoMark({
         height="823"
         rx="190"
         fill="none"
-        stroke="rgb(255 255 255 / 0.08)"
+        stroke="rgb(255 255 255 / 0.16)"
       />
-      <circle cx="308" cy="512" r="66" fill="#2f7d5b" />
+      <circle cx="308" cy="512" r="66" fill="#9cf7c4" />
       {bars.map((bar, i) => (
         <rect
           key={bar.x}
@@ -42,7 +48,7 @@ export function LogoMark({
           width="58"
           height={bar.h}
           rx="29"
-          fill="#F6F2EA"
+          fill="#f2faf5"
           className={live ? "dance" : undefined}
           style={
             live
@@ -55,9 +61,9 @@ export function LogoMark({
   );
 }
 
-export function Wordmark({ className = "" }: { className?: string }) {
+export function Wordmark({ className = "text-text" }: { className?: string }) {
   return (
-    <span className={`font-display text-[22px] leading-none text-text ${className}`}>
+    <span className={`font-display text-[22px] leading-none ${className}`}>
       Hablar
     </span>
   );

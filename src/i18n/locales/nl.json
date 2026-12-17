@@ -411,7 +411,11 @@
       "pasteHint": "Getypt waar je cursor staat; daarna wordt je klembord teruggezet.",
       "copyHint": "Op het klembord gezet, zodat je het zelf kunt plakken.",
       "pasteAndCopy": "Typen en kopiëren",
-      "pasteAndCopyHint": "Getikt waar je cursor staat en op het klembord gelaten, klaar om opnieuw te plakken."
+      "pasteAndCopyHint": "Getikt waar je cursor staat en op het klembord gelaten, klaar om opnieuw te plakken.",
+      "pasteChord": "Plaktoetsen",
+      "pasteChordHint": "Ctrl+V werkt in gewone tekstvelden en de meeste terminals. Kies Ctrl+Shift+V als je terminal Ctrl+V voor zichzelf houdt.",
+      "pasteChord_ctrlV": "Ctrl+V",
+      "pasteChord_ctrlShiftV": "Ctrl+Shift+V"
     },
     "general": {
       "title": "Algemeen",

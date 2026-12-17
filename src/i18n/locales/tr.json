@@ -411,7 +411,11 @@
       "pasteHint": "İmlecin olduğu yere yazılır; panonuz ardından eski haline döner.",
       "copyHint": "Panoya kopyalanır, istediğiniz yere yapıştırırsınız.",
       "pasteAndCopy": "Yaz ve kopyala",
-      "pasteAndCopyHint": "İmlecin olduğu yere yazılır ve panoda bırakılır, tekrar yapıştırmaya hazır."
+      "pasteAndCopyHint": "İmlecin olduğu yere yazılır ve panoda bırakılır, tekrar yapıştırmaya hazır.",
+      "pasteChord": "Yapıştırma tuşları",
+      "pasteChordHint": "Ctrl+V normal metin alanlarında ve çoğu terminalde çalışır. Terminaliniz Ctrl+V'yi kendine ayırdıysa Ctrl+Shift+V seçin.",
+      "pasteChord_ctrlV": "Ctrl+V",
+      "pasteChord_ctrlShiftV": "Ctrl+Shift+V"
     },
     "general": {
       "title": "Genel",

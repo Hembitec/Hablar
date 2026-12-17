@@ -5,6 +5,8 @@ import type { LanguagePref } from "../i18n";
 
 export type ShortcutMode = "smart" | "hold" | "toggle";
 export type Output = "paste" | "copy" | "pasteAndCopy";
+/** How Hablar pastes on Windows and Linux; macOS always presses Cmd+V. */
+export type PasteChord = "ctrlV" | "ctrlShiftV";
 export type UiLanguage = LanguagePref;
 export type Theme = "system" | "light" | "dark";
 
@@ -32,6 +34,8 @@ export interface Settings {
   shortcutMode: ShortcutMode;
   microphone: string | null;
   output: Output;
+  /** Ctrl+V by default on Windows and Linux, with Ctrl+Shift+V as an option. */
+  pasteChord: PasteChord;
   /** A model file already on this computer, used in place; empty uses Hablar's own. */
   localModelPath: string;
   /** The optional cloud language model that tidies each transcript. */

@@ -35,6 +35,18 @@ pub enum Output {
     PasteAndCopy,
 }
 
+/// The keys Hablar presses to paste a transcript on Windows and Linux.
+/// macOS always presses Cmd+V.
+#[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[serde(rename_all = "camelCase")]
+pub enum PasteChord {
+    /// Ctrl+V, which ordinary text fields and most terminals paste with.
+    #[default]
+    CtrlV,
+    /// Ctrl+Shift+V, for terminals that keep Ctrl+V for themselves.
+    CtrlShiftV,
+}
+
 /// The instruction the cloud language model gets for every dictation, until
 /// it is changed in Settings.
 pub const DEFAULT_CLEANUP_PROMPT: &str = "Clean up this dictation: remove filler words, false starts and repeated words; fix punctuation, capitalisation and obvious speech-recognition mistakes. Keep the speaker's meaning, wording and language. Do not add content, answer questions, or translate. Return only the cleaned text.";
@@ -123,6 +135,9 @@ pub struct Settings {
     /// An input device id; `None` follows the system default.
     pub microphone: Option<String>,
     pub output: Output,
+    /// Ctrl+V or Ctrl+Shift+V on Windows and Linux; ignored on macOS, which
+    /// always pastes with Cmd+V.
+    pub paste_chord: PasteChord,
     /// A speech model file already on this computer, used in place. Empty:
     /// the models Hablar downloads itself (see `local.rs`).
     pub local_model_path: String,
@@ -163,6 +178,7 @@ impl Default for Settings {
             shortcut_mode: ShortcutMode::default(),
             microphone: None,
             output: Output::default(),
+            paste_chord: PasteChord::default(),
             local_model_path: String::new(),
             cleanup: Cleanup::default(),
             sounds: true,
@@ -194,6 +210,7 @@ impl fmt::Debug for Settings {
             .field("shortcut_mode", &self.shortcut_mode)
             .field("microphone", &self.microphone)
             .field("output", &self.output)
+            .field("paste_chord", &self.paste_chord)
             .field("local_model_path", &self.local_model_path)
             .field("cleanup", &self.cleanup)
             .field("sounds", &self.sounds)
@@ -364,6 +381,19 @@ mod tests {
         assert_eq!(
             serde_json::from_str::<Output>(r#""copy""#).unwrap(),
             Output::Copy
+        );
+    }
+
+    #[test]
+    fn paste_chord_defaults_to_ctrl_v_and_can_ask_for_ctrl_shift_v() {
+        assert_eq!(Settings::default().paste_chord, PasteChord::CtrlV);
+        let existing: Settings = serde_json::from_str(r#"{"provider":"groq"}"#).unwrap();
+        assert_eq!(existing.paste_chord, PasteChord::CtrlV);
+        let chosen: Settings = serde_json::from_str(r#"{"pasteChord":"ctrlShiftV"}"#).unwrap();
+        assert_eq!(chosen.paste_chord, PasteChord::CtrlShiftV);
+        assert_eq!(
+            serde_json::to_value(PasteChord::CtrlShiftV).unwrap(),
+            serde_json::json!("ctrlShiftV")
         );
     }
 

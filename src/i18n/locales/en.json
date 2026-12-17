@@ -411,7 +411,11 @@
       "pasteHint": "Typed where your cursor is; your clipboard is put back afterwards.",
       "copyHint": "Placed on the clipboard for you to paste.",
       "pasteAndCopy": "Type it and copy it",
-      "pasteAndCopyHint": "Typed where your cursor is, and left on the clipboard, ready to paste again."
+      "pasteAndCopyHint": "Typed where your cursor is, and left on the clipboard, ready to paste again.",
+      "pasteChord": "Paste keys",
+      "pasteChordHint": "Ctrl+V works in ordinary text fields and most terminals. Pick Ctrl+Shift+V if your terminal keeps Ctrl+V for itself.",
+      "pasteChord_ctrlV": "Ctrl+V",
+      "pasteChord_ctrlShiftV": "Ctrl+Shift+V"
     },
     "general": {
       "title": "General",

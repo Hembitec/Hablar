@@ -32,6 +32,7 @@ import {
   type FoundModel,
   type Microphone,
   type Output,
+  type PasteChord,
   type ShortcutMode,
   type Theme,
   type TranscribeError,
@@ -125,7 +126,7 @@ function Transcription() {
   return (
     <Section
       icon={AudioLines}
-      tint="violet"
+      tint="mint"
       title={t("settings.transcription.title")}
       description={t("settings.transcription.what")}
       delay={0}
@@ -558,7 +559,7 @@ function CleanupSection() {
   return (
     <Section
       icon={Sparkles}
-      tint="violet"
+      tint="sage"
       title={t("settings.cleanup.title")}
       description={t("settings.cleanup.description")}
       delay={160}
@@ -642,7 +643,7 @@ function Shortcut() {
   return (
     <Section
       icon={Keyboard}
-      tint="amber"
+      tint="lime"
       title={t("settings.shortcut.title")}
       description={t("settings.shortcut.description")}
       delay={40}
@@ -677,7 +678,7 @@ function MicrophoneSection() {
   return (
     <Section
       icon={Mic}
-      tint="red"
+      tint="teal"
       title={t("settings.microphone.title")}
       description={t("settings.microphone.description")}
       delay={80}
@@ -701,12 +702,13 @@ function MicrophoneSection() {
 
 function TextSection() {
   const { t } = useT();
-  const { settings, update } = useHablar();
+  const { settings, update, info } = useHablar();
   const outputs: Output[] = ["paste", "copy", "pasteAndCopy"];
+  const chords: PasteChord[] = ["ctrlV", "ctrlShiftV"];
   return (
     <Section
       icon={Type}
-      tint="blue"
+      tint="forest"
       title={t("settings.output.title")}
       description={t("settings.output.description")}
       delay={120}
@@ -719,6 +721,18 @@ function TextSection() {
         />
         <p className="text-[12.5px] text-text-3">{t(`settings.output.${settings.output}Hint`)}</p>
       </div>
+      {info.platform !== "macos" && (
+        <Field label={t("settings.output.pasteChord")} hint={t("settings.output.pasteChordHint")}>
+          <Segmented
+            options={chords.map((pasteChord) => ({
+              value: pasteChord,
+              label: t(`settings.output.pasteChord_${pasteChord}`),
+            }))}
+            value={settings.pasteChord}
+            onChange={(pasteChord) => update({ pasteChord })}
+          />
+        </Field>
+      )}
     </Section>
   );
 }

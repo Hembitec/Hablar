@@ -411,7 +411,11 @@
       "pasteHint": "Wird dort getippt, wo dein Cursor ist; danach wird deine Zwischenablage wiederhergestellt.",
       "copyHint": "Landet in der Zwischenablage, du fügst ihn selbst ein.",
       "pasteAndCopy": "Einfügen und kopieren",
-      "pasteAndCopyHint": "Wird an der Cursorposition eingefügt und in der Zwischenablage gelassen, bereit zum erneuten Einfügen."
+      "pasteAndCopyHint": "Wird an der Cursorposition eingefügt und in der Zwischenablage gelassen, bereit zum erneuten Einfügen.",
+      "pasteChord": "Einfügen-Tasten",
+      "pasteChordHint": "Strg+V funktioniert in normalen Textfeldern und den meisten Terminals. Wähle Strg+Umschalt+V, wenn dein Terminal Strg+V für sich behält.",
+      "pasteChord_ctrlV": "Strg+V",
+      "pasteChord_ctrlShiftV": "Strg+Umschalt+V"
     },
     "general": {
       "title": "Allgemein",

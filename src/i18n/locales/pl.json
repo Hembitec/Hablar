@@ -411,7 +411,11 @@
       "pasteHint": "Tekst trafia tam, gdzie jest kursor, a schowek wraca potem do poprzedniej zawartości.",
       "copyHint": "Tekst trafia do schowka, a ty wklejasz go, gdzie chcesz.",
       "pasteAndCopy": "Wpisz i skopiuj",
-      "pasteAndCopyHint": "Wpisany tam, gdzie jest kursor, i zostawiony w schowku, gotowy do ponownego wklejenia."
+      "pasteAndCopyHint": "Wpisany tam, gdzie jest kursor, i zostawiony w schowku, gotowy do ponownego wklejenia.",
+      "pasteChord": "Klawisze wklejania",
+      "pasteChordHint": "Ctrl+V działa w zwykłych polach tekstowych i większości terminali. Wybierz Ctrl+Shift+V, jeśli twój terminal używa Ctrl+V do czegoś innego.",
+      "pasteChord_ctrlV": "Ctrl+V",
+      "pasteChord_ctrlShiftV": "Ctrl+Shift+V"
     },
     "general": {
       "title": "Ogólne",

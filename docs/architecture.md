@@ -10,7 +10,7 @@ transcribes and pastes, and a React interface in two windows.
                               â”‚        â”€â”€â–º provider API (multipart POST /audio/transcriptions)
                               â”‚            or the model on this computer (transcribe.cpp)
                               â”‚        â”€â”€â–º not sent? kept on disk to send again (pending)
-                              â”‚        â”€â”€â–º paste: clipboard + Cmd+V / Ctrl+Shift+V, clipboard restored
+                              â”‚        â”€â”€â–º paste: clipboard + Cmd+V / Ctrl+V (Ctrl+Shift+V optional), clipboard restored
                               â–¼
                    events â”€â”€â–º main window (status, history)
                           â”€â”€â–º overlay pill (phase, voice level)
@@ -30,7 +30,7 @@ transcribes and pastes, and a React interface in two windows.
 | `cleanup.rs` | The optional cloud language model that tidies each transcript: an OpenAI-compatible `/chat/completions` request with the person's instruction; a failure keeps the raw transcript. |
 | `updates.rs` | Checks for updates, downloads and installs them, then restarts Hablar. |
 | `diagnostics.rs` | Settings â†’ About â†’ "Send the log": version, system, a few settings, the microphone permission (macOS, Windows) and Accessibility (macOS), and the end of the log (keys masked) to `POST /api/diagnostics` on Hablar Cloud, which emails support and keeps nothing. |
-| `paste.rs` | Clipboard and simulated paste: the transcript passes through the clipboard unseen by clipboard histories, and what was there comes back (see below); macOS resolves Cmd+V for the active keyboard layout, and Windows/Linux use Ctrl+Shift+V so terminals paste too. |
+| `paste.rs` | Clipboard and simulated paste: the transcript passes through the clipboard unseen by clipboard histories, and what was there comes back (see below); macOS resolves Cmd+V for the active keyboard layout; Windows and Linux send Ctrl+V by default (Ctrl+Shift+V can be chosen in Settings) so ordinary text fields and terminals both paste. |
 | `overlay.rs` | The pill window: a non-activating panel on macOS, a no-activate topmost window on Windows, so it never takes focus. |
 | `mute.rs` | "Mute while dictating": the default output device is muted once the start cue has played, and unmuted when recording stops, before the stop cue (Core Audio, the Windows endpoint volume, `pactl` on Linux). A device already muted is left alone; a file in the data directory lets the next launch unmute what a crash left muted. |
 | `shortcut.rs` | Registers the dictation shortcut, and Escape only while dictating (twice cancels; once only says so on the pill). |
@@ -286,6 +286,10 @@ transcript* keep the text as transcribed.
 
 Hablar pastes through the clipboard, so it saves what is there first and puts
 it back once the target app has read the transcript.
+
+On Windows and Linux Hablar sends Ctrl+V by default; *Settings > Text* can
+switch to Ctrl+Shift+V for terminals that keep Ctrl+V for themselves. macOS
+always sends Cmd+V.
 
 - **What is saved.** On macOS, every item with every type, as raw data: a
   screenshot, files copied in Finder or rich text come back as they were.

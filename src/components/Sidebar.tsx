@@ -51,12 +51,12 @@ export function Sidebar({
             : ["ready", t("status.ready")];
 
   return (
-    <aside className="relative z-10 flex w-[236px] shrink-0 flex-col border-r border-border bg-sidebar/80">
+    <aside className="relative z-10 flex w-[236px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar">
       {/* macOS draws its window buttons here. */}
       <div data-tauri-drag-region className={mac ? "h-[52px]" : "h-5"} />
       <div data-tauri-drag-region className="flex items-center gap-2.5 px-5">
         <LogoMark size={28} live={status.state === "recording"} />
-        <Wordmark />
+        <Wordmark className="text-sidebar-text" />
       </div>
 
       <nav className="mt-7 flex flex-col gap-0.5 px-3">
@@ -71,7 +71,7 @@ export function Sidebar({
               className={`flex h-9 items-center gap-2.5 rounded-xl px-3 text-[13.5px] font-medium transition-colors ${
                 active
                   ? "bg-surface text-text shadow-card"
-                  : "text-text-2 hover:bg-text/5 hover:text-text"
+                  : "text-sidebar-text-2 hover:bg-white/8 hover:text-sidebar-text"
               }`}
             >
               <Icon className="size-[17px]" strokeWidth={active ? 2.1 : 1.8} />
@@ -110,7 +110,7 @@ export function Sidebar({
         </span>
         <Keycaps keys={toKeys(settings.shortcut)} size="sm" />
       </button>
-      <p className="px-5 pb-4 font-mono text-[10.5px] text-text-3">Hablar {info.version}</p>
+      <p className="px-5 pb-4 font-mono text-[10.5px] text-sidebar-text-3">Hablar {info.version}</p>
     </aside>
   );
 }

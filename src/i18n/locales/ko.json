@@ -411,7 +411,11 @@
       "pasteHint": "커서가 있는 곳에 입력하고, 클립보드는 원래대로 돌려놔요.",
       "copyHint": "클립보드에 넣어 두니, 직접 붙여넣으세요.",
       "pasteAndCopy": "입력하고 복사",
-      "pasteAndCopyHint": "커서 위치에 입력하고 클립보드에도 남겨 두어 다시 붙여넣을 수 있습니다."
+      "pasteAndCopyHint": "커서 위치에 입력하고 클립보드에도 남겨 두어 다시 붙여넣을 수 있습니다.",
+      "pasteChord": "붙여넣기 키",
+      "pasteChordHint": "Ctrl+V는 일반 텍스트 입력란과 대부분의 터미널에서 작동해요. 터미널이 Ctrl+V를 따로 쓰고 있다면 Ctrl+Shift+V를 고르세요.",
+      "pasteChord_ctrlV": "Ctrl+V",
+      "pasteChord_ctrlShiftV": "Ctrl+Shift+V"
     },
     "general": {
       "title": "일반",

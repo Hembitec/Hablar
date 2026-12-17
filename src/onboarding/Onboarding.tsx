@@ -664,7 +664,7 @@ function PermissionsStep({ nav }: { nav: Nav }) {
             className="rise flex items-center gap-3.5 rounded-card bg-surface px-4 py-3.5 shadow-card"
             style={{ animationDelay: `${60 + i * 60}ms` }}
           >
-            <IconTile icon={icon} tint={id === "microphone" ? "red" : "blue"} />
+            <IconTile icon={icon} tint={id === "microphone" ? "teal" : "sage"} />
             <div className="min-w-0 flex-1">
               <div className="text-[14.5px] font-semibold text-text">{t(`onboarding.permissions.${id}`)}</div>
               <div className="text-[12.5px] text-text-3">{t(`onboarding.permissions.${id}Hint`)}</div>

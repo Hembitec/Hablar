@@ -81,7 +81,7 @@ function Hero() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full bg-[radial-gradient(circle,rgb(255_90_60/0.28),transparent_65%)]"
+        className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full bg-[radial-gradient(circle,rgb(70_196_134/0.32),transparent_65%)]"
       />
       <h2 className="relative font-display text-[34px] leading-[1.15] text-on-ink">{title}</h2>
       <div className="relative mt-5 flex items-end justify-between gap-4">
@@ -279,9 +279,9 @@ function Stats() {
   const speed = wordsPerMinute(stats);
   return (
     <div className="rise grid grid-cols-3 gap-3" style={{ animationDelay: "120ms" }}>
-      <Stat icon={Type} tint="violet" value={number.format(stats.words)} label={t("home.stats.words")} />
-      <Stat icon={Timer} tint="green" value={formatDuration(minutesSaved(stats), locale)} label={t("home.stats.saved")} />
-      <Stat icon={Gauge} tint="amber" value={speed ? number.format(speed) : "—"} label={t("home.stats.speed")} />
+      <Stat icon={Type} tint="lime" value={number.format(stats.words)} label={t("home.stats.words")} />
+      <Stat icon={Timer} tint="mint" value={formatDuration(minutesSaved(stats), locale)} label={t("home.stats.saved")} />
+      <Stat icon={Gauge} tint="teal" value={speed ? number.format(speed) : "-"} label={t("home.stats.speed")} />
     </div>
   );
 }
