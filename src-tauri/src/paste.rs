@@ -191,9 +191,7 @@ fn press_paste_chord(chord: PasteChord) -> Result<(), PasteError> {
     // Ctrl+V for themselves.
     let shift = needs_shift(chord);
     if shift {
-        if let Err(e) = enigo.key(Key::Shift, Direction::Press) {
-            return Err(failed(e));
-        }
+        enigo.key(Key::Shift, Direction::Press).map_err(failed)?;
     }
     if let Err(e) = enigo.key(modifier, Direction::Press) {
         if shift {
