@@ -68,7 +68,7 @@ import {
 
 type Step = "welcome" | "provider" | "key" | "permissions" | "shortcut" | "star" | "try";
 
-const REPOSITORY = "https://github.com/Synapsr/Hablar";
+const REPOSITORY = "https://github.com/Hembitec/Hablar";
 
 interface Nav {
   index: number;

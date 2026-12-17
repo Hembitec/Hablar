@@ -449,7 +449,7 @@ async fn fetch(
         .user_agent(concat!(
             "Hablar/",
             env!("CARGO_PKG_VERSION"),
-            " (+https://github.com/Synapsr/Hablar)"
+            " (+https://github.com/Hembitec/Hablar)"
         ))
         .build()
         .map_err(|e| DownloadError::other(e.to_string()))?;

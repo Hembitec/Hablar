@@ -451,7 +451,7 @@ pub fn reveal_log(app: AppHandle) {
 pub async fn github_stars() -> Option<u64> {
     let client = providers::http_client(std::time::Duration::from_secs(5)).ok()?;
     let response = client
-        .get("https://api.github.com/repos/Synapsr/Hablar")
+        .get("https://api.github.com/repos/Hembitec/Hablar")
         .header("Accept", "application/vnd.github+json")
         .send()
         .await

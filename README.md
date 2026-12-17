@@ -7,14 +7,14 @@
 **Open-source voice dictation for Mac, Windows and Linux.**<br />
 Hold a shortcut, speak, let go: your words are typed in any app.
 
-[![Latest release](https://img.shields.io/github/v/release/Synapsr/Hablar?include_prereleases&sort=semver&label=release)](https://github.com/Synapsr/Hablar/releases)
-[![CI](https://img.shields.io/github/actions/workflow/status/Synapsr/Hablar/ci.yml?branch=main&label=CI)](https://github.com/Synapsr/Hablar/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/Hembitec/Hablar?include_prereleases&sort=semver&label=release)](https://github.com/Hembitec/Hablar/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/Hembitec/Hablar/ci.yml?branch=main&label=CI)](https://github.com/Hembitec/Hablar/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Platforms: macOS, Windows, Linux](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)](#install)
 [![Built with Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://tauri.app)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](docs/contributing.md)
 
-[**Website**](https://hablar.synapsr.io) · [**Download**](https://github.com/Synapsr/Hablar/releases) · [**Docs**](docs/) · [**Contributing**](docs/contributing.md) · [Français](README.fr.md)
+[**Website**](https://hablar.synapsr.io) · [**Download**](https://github.com/Hembitec/Hablar/releases) · [**Docs**](docs/) · [**Contributing**](docs/contributing.md) · [Français](README.fr.md)
 
 </div>
 
@@ -110,13 +110,13 @@ Already downloaded a speech model for another app, such as HEX or Handy? Under *
 
 | Platform | Latest version |
 | --- | --- |
-| macOS 11 or later (Apple Silicon and Intel) | [Hablar-macOS.dmg](https://github.com/Synapsr/Hablar/releases/latest/download/Hablar-macOS.dmg), universal, notarized by Apple |
-| Windows 10 and 11 | [Installer (.exe)](https://github.com/Synapsr/Hablar/releases/latest/download/Hablar-Windows-x64-setup.exe) or [.msi](https://github.com/Synapsr/Hablar/releases/latest/download/Hablar-Windows-x64.msi) |
-| Linux (x64) | [.AppImage](https://github.com/Synapsr/Hablar/releases/latest/download/Hablar-Linux-x86_64.AppImage), [.deb](https://github.com/Synapsr/Hablar/releases/latest/download/Hablar-Linux-amd64.deb) or [.rpm](https://github.com/Synapsr/Hablar/releases/latest/download/Hablar-Linux-x86_64.rpm) |
+| macOS 11 or later (Apple Silicon and Intel) | [Hablar-macOS.dmg](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-macOS.dmg), universal, notarized by Apple |
+| Windows 10 and 11 | [Installer (.exe)](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Windows-x64-setup.exe) or [.msi](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Windows-x64.msi) |
+| Linux (x64) | [.AppImage](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Linux-x86_64.AppImage), [.deb](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Linux-amd64.deb) or [.rpm](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Linux-x86_64.rpm) |
 
-Hablar then updates itself: it checks for a new version at launch and every few hours, and installs it between two dictations. Updates must carry the project's signature, or Hablar refuses them. The `.rpm` is the exception: install new versions from here. Every version is on the [Releases page](https://github.com/Synapsr/Hablar/releases).
+Hablar then updates itself: it checks for a new version at launch and every few hours, and installs it between two dictations. Updates must carry the project's signature, or Hablar refuses them. The `.rpm` is the exception: install new versions from here. Every version is on the [Releases page](https://github.com/Hembitec/Hablar/releases).
 
-Releases built by the [release workflow](.github/workflows/release.yml) come with a `SHA256SUMS` file and a [build attestation](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations) you can check with `gh attestation verify <file> --repo Synapsr/Hablar`.
+Releases built by the [release workflow](.github/workflows/release.yml) come with a `SHA256SUMS` file and a [build attestation](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations) you can check with `gh attestation verify <file> --repo Hembitec/Hablar`.
 
 <details>
 <summary><b>macOS permissions</b></summary>
@@ -150,7 +150,7 @@ Pasting on Wayland uses `wtype` or `ydotool` when one of them is installed. Othe
 Requires [Rust](https://rustup.rs) 1.88+, [Node.js](https://nodejs.org) 20+ and [pnpm](https://pnpm.io) 10.
 
 ```sh
-git clone https://github.com/Synapsr/Hablar.git
+git clone https://github.com/Hembitec/Hablar.git
 cd Hablar
 pnpm install
 pnpm tauri dev      # run in development
@@ -218,8 +218,8 @@ Hablar doesn't keep your audio, except a dictation that couldn't be sent: that o
 
 Bug reports, translations and pull requests are welcome. Start with [docs/contributing.md](docs/contributing.md) (setup, checks, conventions), then read the [architecture](docs/architecture.md) and the [design system](docs/design-system.md). Hablar aims to stay small and obvious: before adding a setting, ask whether a better default would do.
 
-- [Report a bug](https://github.com/Synapsr/Hablar/issues/new?template=bug_report.yml)
-- [Suggest an improvement](https://github.com/Synapsr/Hablar/issues/new?template=feature_request.yml)
+- [Report a bug](https://github.com/Hembitec/Hablar/issues/new?template=bug_report.yml)
+- [Suggest an improvement](https://github.com/Hembitec/Hablar/issues/new?template=feature_request.yml)
 - Found a security issue? See [SECURITY.md](SECURITY.md).
 - Anything else: [hablar@synapsr.io](mailto:hablar@synapsr.io)
 

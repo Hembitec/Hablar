@@ -352,14 +352,14 @@ mod tests {
     /// The shape `.github/workflows/release.yml` writes to `latest.json`.
     const LATEST: &str = r#"{
         "version": "0.1.3",
-        "notes": "What's new: https://github.com/Synapsr/Hablar/releases/tag/v0.1.3",
+        "notes": "What's new: https://github.com/Hembitec/Hablar/releases/tag/v0.1.3",
         "pub_date": "2026-10-24T15:43:32Z",
         "platforms": {
-            "darwin-aarch64": {"signature": "c2lnLW1hYw==", "url": "https://github.com/Synapsr/Hablar/releases/download/v0.1.3/Hablar-macOS.app.tar.gz"},
-            "darwin-x86_64": {"signature": "c2lnLW1hYw==", "url": "https://github.com/Synapsr/Hablar/releases/download/v0.1.3/Hablar-macOS.app.tar.gz"},
-            "windows-x86_64-nsis": {"signature": "c2lnLW5zaXM=", "url": "https://github.com/Synapsr/Hablar/releases/download/v0.1.3/Hablar-Windows-x64-setup.exe"},
-            "windows-x86_64-msi": {"signature": "c2lnLW1zaQ==", "url": "https://github.com/Synapsr/Hablar/releases/download/v0.1.3/Hablar-Windows-x64.msi"},
-            "linux-x86_64-appimage": {"signature": "c2lnLWFp", "url": "https://github.com/Synapsr/Hablar/releases/download/v0.1.3/Hablar-Linux-x86_64.AppImage"}
+            "darwin-aarch64": {"signature": "c2lnLW1hYw==", "url": "https://github.com/Hembitec/Hablar/releases/download/v0.1.3/Hablar-macOS.app.tar.gz"},
+            "darwin-x86_64": {"signature": "c2lnLW1hYw==", "url": "https://github.com/Hembitec/Hablar/releases/download/v0.1.3/Hablar-macOS.app.tar.gz"},
+            "windows-x86_64-nsis": {"signature": "c2lnLW5zaXM=", "url": "https://github.com/Hembitec/Hablar/releases/download/v0.1.3/Hablar-Windows-x64-setup.exe"},
+            "windows-x86_64-msi": {"signature": "c2lnLW1zaQ==", "url": "https://github.com/Hembitec/Hablar/releases/download/v0.1.3/Hablar-Windows-x64.msi"},
+            "linux-x86_64-appimage": {"signature": "c2lnLWFp", "url": "https://github.com/Hembitec/Hablar/releases/download/v0.1.3/Hablar-Linux-x86_64.AppImage"}
         }
     }"#;
 

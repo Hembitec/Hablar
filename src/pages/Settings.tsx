@@ -60,7 +60,7 @@ import {
 } from "../ui";
 import type { LucideIcon } from "lucide-react";
 
-const REPOSITORY = "https://github.com/Synapsr/Hablar";
+const REPOSITORY = "https://github.com/Hembitec/Hablar";
 
 function Section({
   icon,

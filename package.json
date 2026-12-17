@@ -19,12 +19,12 @@
   ],
   "homepage": "https://hablar.synapsr.io",
   "bugs": {
-    "url": "https://github.com/Synapsr/Hablar/issues",
+    "url": "https://github.com/Hembitec/Hablar/issues",
     "email": "hablar@synapsr.io"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Synapsr/Hablar.git"
+    "url": "git+https://github.com/Hembitec/Hablar.git"
   },
   "license": "MIT",
   "author": "Synapsr",

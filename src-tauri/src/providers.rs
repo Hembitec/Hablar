@@ -130,7 +130,7 @@ pub(crate) fn http_client(timeout: Duration) -> reqwest::Result<reqwest::Client>
         .user_agent(concat!(
             "Hablar/",
             env!("CARGO_PKG_VERSION"),
-            " (+https://github.com/Synapsr/Hablar)"
+            " (+https://github.com/Hembitec/Hablar)"
         ))
         .build()
 }

@@ -195,7 +195,7 @@ function ProblemBanner({
 }
 
 /** A newer Hablar, quietly offered; the download and restart follow here. */
-const RELEASES = "https://github.com/Synapsr/Hablar/releases";
+const RELEASES = "https://github.com/Hembitec/Hablar/releases";
 
 function UpdateBanner() {
   const { t } = useT();

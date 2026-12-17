@@ -363,7 +363,7 @@ jobs:
           path: dist
           merge-multiple: true
 
-      # Stable names, so https://github.com/Synapsr/Hablar/releases/latest/download/<name>
+      # Stable names, so https://github.com/Hembitec/Hablar/releases/latest/download/<name>
       # always points at the newest build: the website and Hablar Cloud link to them.
       - name: Give the downloads stable names
         working-directory: dist
@@ -393,7 +393,7 @@ jobs:
           ls -la
 
       # What installed copies of Hablar read to find this release:
-      # https://github.com/Synapsr/Hablar/releases/latest/download/latest.json
+      # https://github.com/Hembitec/Hablar/releases/latest/download/latest.json
       # Each platform points at this release's own files, so an update never
       # mixes versions. The .app.tar.gz is universal: one entry serves both
       # kinds of Mac. Installers are matched to the way Hablar was installed
@@ -451,7 +451,7 @@ jobs:
           cat SHA256SUMS
 
       # Ties every artifact to this workflow run and commit:
-      #   gh attestation verify <file> --repo Synapsr/Hablar
+      #   gh attestation verify <file> --repo Hembitec/Hablar
       - uses: actions/attest-build-provenance@v4
         with:
           subject-checksums: dist/SHA256SUMS

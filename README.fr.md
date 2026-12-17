@@ -7,14 +7,14 @@
 **La dictée vocale open source pour Mac, Windows et Linux.**<br />
 Maintenez un raccourci, parlez, relâchez : vos mots s'écrivent dans n'importe quelle app.
 
-[![Dernière version](https://img.shields.io/github/v/release/Synapsr/Hablar?include_prereleases&sort=semver&label=version)](https://github.com/Synapsr/Hablar/releases)
-[![CI](https://img.shields.io/github/actions/workflow/status/Synapsr/Hablar/ci.yml?branch=main&label=CI)](https://github.com/Synapsr/Hablar/actions/workflows/ci.yml)
+[![Dernière version](https://img.shields.io/github/v/release/Hembitec/Hablar?include_prereleases&sort=semver&label=version)](https://github.com/Hembitec/Hablar/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/Hembitec/Hablar/ci.yml?branch=main&label=CI)](https://github.com/Hembitec/Hablar/actions/workflows/ci.yml)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 [![Systèmes : macOS, Windows, Linux](https://img.shields.io/badge/syst%C3%A8mes-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)](#installer)
 [![Fait avec Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://tauri.app)
 [![Contributions bienvenues](https://img.shields.io/badge/PR-bienvenues-brightgreen)](docs/contributing.md)
 
-[**Site web**](https://hablar.synapsr.io) · [**Télécharger**](https://github.com/Synapsr/Hablar/releases) · [**Documentation**](docs/) · [**Contribuer**](docs/contributing.md) · [English](README.md)
+[**Site web**](https://hablar.synapsr.io) · [**Télécharger**](https://github.com/Hembitec/Hablar/releases) · [**Documentation**](docs/) · [**Contribuer**](docs/contributing.md) · [English](README.md)
 
 </div>
 
@@ -106,13 +106,13 @@ La transcription utilise la puissance de votre ordinateur : elle peut être plus
 
 | Système | Dernière version |
 | --- | --- |
-| macOS 11 ou plus récent (Apple Silicon et Intel) | [Hablar-macOS.dmg](https://github.com/Synapsr/Hablar/releases/latest/download/Hablar-macOS.dmg), universel, notarisé par Apple |
-| Windows 10 et 11 | [Installeur (.exe)](https://github.com/Synapsr/Hablar/releases/latest/download/Hablar-Windows-x64-setup.exe) ou [.msi](https://github.com/Synapsr/Hablar/releases/latest/download/Hablar-Windows-x64.msi) |
-| Linux (x64) | [.AppImage](https://github.com/Synapsr/Hablar/releases/latest/download/Hablar-Linux-x86_64.AppImage), [.deb](https://github.com/Synapsr/Hablar/releases/latest/download/Hablar-Linux-amd64.deb) ou [.rpm](https://github.com/Synapsr/Hablar/releases/latest/download/Hablar-Linux-x86_64.rpm) |
+| macOS 11 ou plus récent (Apple Silicon et Intel) | [Hablar-macOS.dmg](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-macOS.dmg), universel, notarisé par Apple |
+| Windows 10 et 11 | [Installeur (.exe)](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Windows-x64-setup.exe) ou [.msi](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Windows-x64.msi) |
+| Linux (x64) | [.AppImage](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Linux-x86_64.AppImage), [.deb](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Linux-amd64.deb) ou [.rpm](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Linux-x86_64.rpm) |
 
-Ensuite, Hablar se met à jour seul : il cherche une nouvelle version au lancement puis toutes les quelques heures, et l'installe entre deux dictées. Une mise à jour doit porter la signature du projet, sinon Hablar la refuse. Seul le `.rpm` fait exception : installez les nouvelles versions depuis ici. Toutes les versions sont sur la [page des versions](https://github.com/Synapsr/Hablar/releases).
+Ensuite, Hablar se met à jour seul : il cherche une nouvelle version au lancement puis toutes les quelques heures, et l'installe entre deux dictées. Une mise à jour doit porter la signature du projet, sinon Hablar la refuse. Seul le `.rpm` fait exception : installez les nouvelles versions depuis ici. Toutes les versions sont sur la [page des versions](https://github.com/Hembitec/Hablar/releases).
 
-Les versions produites par le [workflow de publication](.github/workflows/release.yml) fournissent un fichier `SHA256SUMS` et une [attestation de build](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations) vérifiable avec `gh attestation verify <fichier> --repo Synapsr/Hablar`.
+Les versions produites par le [workflow de publication](.github/workflows/release.yml) fournissent un fichier `SHA256SUMS` et une [attestation de build](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations) vérifiable avec `gh attestation verify <fichier> --repo Hembitec/Hablar`.
 
 <details>
 <summary><b>Autorisations sur macOS</b></summary>
@@ -146,7 +146,7 @@ Sous Wayland, le collage passe par `wtype` ou `ydotool` si l'un des deux est ins
 Nécessite [Rust](https://rustup.rs) 1.88+, [Node.js](https://nodejs.org) 20+ et [pnpm](https://pnpm.io) 10.
 
 ```sh
-git clone https://github.com/Synapsr/Hablar.git
+git clone https://github.com/Hembitec/Hablar.git
 cd Hablar
 pnpm install
 pnpm tauri dev      # lancer en développement
@@ -213,8 +213,8 @@ Hablar ne conserve pas votre audio, sauf celui d'une dictée qui n'a pas pu êtr
 
 Signalements de bugs, traductions et pull requests sont bienvenus. Commencez par [docs/contributing.md](docs/contributing.md) (installation, vérifications, conventions), puis lisez l'[architecture](docs/architecture.md) et le [design system](docs/design-system.md). Hablar veut rester simple et évident : avant d'ajouter un réglage, demandez-vous si un meilleur choix par défaut suffirait.
 
-- [Signaler un bug](https://github.com/Synapsr/Hablar/issues/new?template=bug_report.yml)
-- [Proposer une amélioration](https://github.com/Synapsr/Hablar/issues/new?template=feature_request.yml)
+- [Signaler un bug](https://github.com/Hembitec/Hablar/issues/new?template=bug_report.yml)
+- [Proposer une amélioration](https://github.com/Hembitec/Hablar/issues/new?template=feature_request.yml)
 - Une faille de sécurité ? Voir [SECURITY.md](SECURITY.md).
 - Pour tout le reste : [hablar@synapsr.io](mailto:hablar@synapsr.io)
 
