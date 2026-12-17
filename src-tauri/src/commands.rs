@@ -331,11 +331,9 @@ pub async fn paste_text(app: AppHandle, text: String) -> Result<(), PasteError> 
     let app = app.clone();
     let text = text.clone();
     let run = tauri::async_runtime::spawn_blocking(move || paste::paste(&app, &text));
-    let result = run
-        .await
-        .map_err(|e| PasteError::Failed {
-            detail: e.to_string(),
-        })?;
+    let result = run.await.map_err(|e| PasteError::Failed {
+        detail: e.to_string(),
+    })?;
     result?;
     Ok(())
 }
