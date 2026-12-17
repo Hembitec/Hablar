@@ -1,19 +1,19 @@
-name: Suggest an improvement
-description: An idea to make Parler better.
+﻿name: Suggest an improvement
+description: An idea to make Hablar better.
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        Parler aims to stay small and obvious, so the most useful suggestions start from a problem rather than a solution. Before asking for a new setting, ask whether a better default would do.
-        Please search the [existing issues](https://github.com/Synapsr/Parler/issues) first.
+        Hablar aims to stay small and obvious, so the most useful suggestions start from a problem rather than a solution. Before asking for a new setting, ask whether a better default would do.
+        Please search the [existing issues](https://github.com/Synapsr/Hablar/issues) first.
 
   - type: textarea
     id: problem
     attributes:
       label: What are you trying to do?
       description: The situation and what gets in your way today.
-      placeholder: When I dictate code comments in VS Code, …
+      placeholder: When I dictate code comments in VS Code, â€¦
     validations:
       required: true
 
@@ -21,7 +21,7 @@ body:
     id: idea
     attributes:
       label: What would help?
-      description: How you imagine Parler handling it. Rough is fine.
+      description: How you imagine Hablar handling it. Rough is fine.
     validations:
       required: true
 
@@ -47,4 +47,5 @@ body:
     attributes:
       label: Contributing
       options:
-        - label: I'd like to work on this myself (see [docs/contributing.md](https://github.com/Synapsr/Parler/blob/main/docs/contributing.md)).
+        - label: I'd like to work on this myself (see [docs/contributing.md](https://github.com/Synapsr/Hablar/blob/main/docs/contributing.md)).
+

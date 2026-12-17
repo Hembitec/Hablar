@@ -1,4 +1,5 @@
 mod audio;
+mod cleanup;
 mod cloud;
 mod commands;
 mod diagnostics;
@@ -7,6 +8,8 @@ mod history;
 mod local;
 #[cfg(target_os = "macos")]
 mod modifier_key;
+#[cfg(target_os = "windows")]
+mod modifier_key_windows;
 mod mute;
 mod overlay;
 mod paste;
@@ -14,6 +17,10 @@ mod pending;
 mod providers;
 mod settings;
 mod shortcut;
+// The state machine behind a key used alone, on Windows (see
+// `modifier_key_windows`).
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+mod single_key;
 mod tray;
 mod updates;
 
@@ -29,11 +36,11 @@ use tauri_plugin_autostart::MacosLauncher;
 
 /// Passed by the login item: start in the tray without opening the window.
 const HIDDEN_FLAG: &str = "--hidden";
-/// `parler --toggle` starts or stops a dictation in the running Parler; bind
+/// `hablar --toggle` starts or stops a dictation in the running Hablar; bind
 /// it to a desktop shortcut where global shortcuts don't work (Wayland).
 const TOGGLE_FLAG: &str = "--toggle";
 
-/// macOS: set while the window is hidden and Parler lives in the menu bar
+/// macOS: set while the window is hidden and Hablar lives in the menu bar
 /// alone, out of the Dock and the app switcher.
 #[cfg(target_os = "macos")]
 static MENU_BAR_ONLY: AtomicBool = AtomicBool::new(false);
@@ -52,9 +59,9 @@ pub fn show_main_window(app: &AppHandle) {
     }
 }
 
-/// Parler keeps running in the tray, ready to dictate. On macOS it leaves the
+/// Hablar keeps running in the tray, ready to dictate. On macOS it leaves the
 /// Dock as well, like other menu bar apps; the menu bar icon, or opening
-/// Parler again, brings the window back.
+/// Hablar again, brings the window back.
 fn hide_main_window(window: &tauri::Window) {
     let _ = window.hide();
     #[cfg(target_os = "macos")]
@@ -63,6 +70,31 @@ fn hide_main_window(window: &tauri::Window) {
         let _ = window
             .app_handle()
             .set_activation_policy(tauri::ActivationPolicy::Accessory);
+    }
+}
+
+/// The app was renamed from Parler to Hablar: the config and data
+/// directories, named after the identifier, moved. The old ones are
+/// renamed over, so settings and dictations survive.
+fn migrate_legacy_dirs(app: &AppHandle) {
+    let config = match app.path().app_config_dir() {
+        Ok(dir) => dir,
+        Err(_) => return,
+    };
+    let data = match app.path().app_data_dir() {
+        Ok(dir) => dir,
+        Err(_) => return,
+    };
+    rename_legacy(&config, &config.with_file_name("app.synapsr.parler"));
+    rename_legacy(&data, &data.with_file_name("app.synapsr.parler"));
+}
+
+/// Renames the old directory, when it exists and the new one doesn't.
+fn rename_legacy(current: &std::path::Path, legacy: &std::path::Path) {
+    if !current.exists() && legacy.exists() {
+        if std::fs::rename(legacy, current).is_ok() {
+            log::info!("Renamed the directory: {}", legacy.display());
+        }
     }
 }
 
@@ -116,6 +148,7 @@ pub fn run() {
                 .build(),
         )
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_autostart::init(
             MacosLauncher::LaunchAgent,
@@ -132,7 +165,7 @@ pub fn run() {
     builder
         .setup(|app| {
             let handle = app.handle().clone();
-            // Launch at login names whichever copy of Parler turned it on (a
+            // Launch at login names whichever copy of Hablar turned it on (a
             // dev build, an older download): the installed app takes it back.
             #[cfg(not(debug_assertions))]
             {
@@ -145,8 +178,9 @@ pub fn run() {
                 }
             }
             if cloud::base_url() != cloud::DEFAULT_URL {
-                log::info!("Parler Cloud at {}", cloud::base_url());
+                log::info!("Hablar Cloud at {}", cloud::base_url());
             }
+            migrate_legacy_dirs(&handle);
             let config_dir = app.path().app_config_dir()?;
             let data_dir = app.path().app_data_dir()?;
             app.manage(SettingsStore::load(config_dir.join("settings.json")));
@@ -196,7 +230,7 @@ pub fn run() {
             Ok(())
         })
         .on_window_event(|window, event| {
-            // Closing the window keeps Parler running in the tray.
+            // Closing the window keeps Hablar running in the tray.
             if let WindowEvent::CloseRequested { api, .. } = event {
                 if window.label() == "main" {
                     api.prevent_close();
@@ -219,12 +253,16 @@ pub fn run() {
             commands::cancel_local_model_download,
             commands::delete_local_model,
             commands::local_backend,
+            commands::find_local_models,
+            commands::inspect_local_model,
+            commands::test_cleanup,
             commands::list_microphones,
             commands::get_history,
             commands::get_stats,
             commands::delete_history_entry,
             commands::clear_history,
             commands::copy_text,
+            commands::paste_text,
             commands::get_status,
             commands::toggle_dictation,
             commands::retry_dictation,
@@ -245,13 +283,13 @@ pub fn run() {
             commands::install_update,
         ])
         .build(tauri::generate_context!())
-        .expect("Parler failed to start")
+        .expect("Hablar failed to start")
         .run(|app, event| {
             // Quitting mid-dictation gives the sound back.
             if let tauri::RunEvent::Exit = event {
                 mute::restore();
             }
-            // macOS: clicking the Dock icon, or opening Parler again from
+            // macOS: clicking the Dock icon, or opening Hablar again from
             // the Finder or Spotlight, brings the window back.
             #[cfg(target_os = "macos")]
             if let tauri::RunEvent::Reopen { .. } = event {

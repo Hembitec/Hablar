@@ -3,10 +3,37 @@
 // On macOS a shortcut can also be one key alone (`SINGLE_KEYS`), which the
 // backend follows itself; those can't be recorded like other keys.
 
-/** Keys used alone (macOS only), as the picker lists them. */
-export const SINGLE_KEYS = ["Fn", "RightCommand", "RightOption", "RightControl"] as const;
+/** Keys used alone, under the names the backend stores them by. */
+export const SINGLE_KEYS = [
+  "Fn",
+  "RightCommand",
+  "RightOption",
+  "RightControl",
+  "RightShift",
+  "CapsLock",
+] as const;
 export type SingleKey = (typeof SINGLE_KEYS)[number];
 export const FN: SingleKey = "Fn";
+
+/** The keys a person can pick on macOS. */
+export const MAC_SINGLE_KEYS: readonly SingleKey[] = [
+  "Fn",
+  "RightCommand",
+  "RightOption",
+  "RightControl",
+];
+/** The keys a person can pick on Windows. */
+export const WINDOWS_SINGLE_KEYS: readonly SingleKey[] = [
+  "RightControl",
+  "RightOption",
+  "RightShift",
+  "CapsLock",
+];
+
+/** The keys used alone on this system, as the picker lists them. */
+export function singleKeys(platform: string): readonly SingleKey[] {
+  return platform === "windows" ? WINDOWS_SINGLE_KEYS : MAC_SINGLE_KEYS;
+}
 
 export const isSingleKey = (shortcut: string): shortcut is SingleKey =>
   (SINGLE_KEYS as readonly string[]).includes(shortcut);
@@ -120,6 +147,8 @@ export interface KeyNames {
   rightCommand?: string;
   rightOption?: string;
   rightControl?: string;
+  rightShift?: string;
+  capsLock?: string;
 }
 
 /** The keycaps to draw for an accelerator, with `names` translating some keys. */
@@ -133,9 +162,13 @@ export function keycaps(accelerator: string, platform: string, names: KeyNames =
       case "RightCommand":
         return [names.rightCommand ?? "Right ⌘"];
       case "RightOption":
-        return [names.rightOption ?? "Right ⌥"];
+        return [names.rightOption ?? (mac ? "Right ⌥" : "Right Alt")];
       case "RightControl":
-        return [names.rightControl ?? "Right ⌃"];
+        return [names.rightControl ?? (mac ? "Right ⌃" : "Right Ctrl")];
+      case "RightShift":
+        return [names.rightShift ?? "Right Shift"];
+      case "CapsLock":
+        return [names.capsLock ?? "Caps Lock"];
     }
   }
   return accelerator

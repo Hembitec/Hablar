@@ -5,11 +5,11 @@ use crate::cloud::{self, Account, DeviceStart, Poll, SignIn};
 use crate::diagnostics::{self, SendError};
 use crate::dictation::{Dictation, Event, Problem, Status, StatusState};
 use crate::history::{self, Entry, History, Stats};
-use crate::local::{self, Backend, LocalModel};
+use crate::local::{self, Backend, FoundModel, LocalModel};
 use crate::paste::{self, PasteError};
 use crate::pending::Unsent;
 use crate::providers::{self, Provider, Request, TranscribeError};
-use crate::settings::{Settings, SettingsStore};
+use crate::settings::{Cleanup, Settings, SettingsStore};
 use crate::updates::{self, UpdateError, UpdateStatus, Updates};
 use crate::{shortcut, tray};
 use serde::Serialize;
@@ -43,6 +43,11 @@ pub fn save_settings(app: AppHandle, mut settings: Settings) -> Result<Settings,
     let store = app.state::<SettingsStore>();
     let previous = store.get();
     keep_cloud_state(&mut settings, &previous);
+    // A model file picked on this computer must be readable before it is
+    // saved; a bad path is refused and the old one stays.
+    if settings.local_model_path != previous.local_model_path {
+        local::check_import(&settings.local_model_path)?;
+    }
     if settings.shortcut != previous.shortcut {
         shortcut::replace(&app, &previous.shortcut, &settings.shortcut)?;
         shortcut::clear_problem(&app);
@@ -52,7 +57,7 @@ pub fn save_settings(app: AppHandle, mut settings: Settings) -> Result<Settings,
     Ok(settings)
 }
 
-/// The Parler Cloud token and the service to go back to are the backend's:
+/// The Hablar Cloud token and the service to go back to are the backend's:
 /// a window saving its copy of the settings never changes them, so a copy
 /// taken before signing in can't erase the token.
 fn keep_cloud_state(settings: &mut Settings, previous: &Settings) {
@@ -80,7 +85,7 @@ fn save_and_notify(app: &AppHandle, settings: Settings) -> Result<Settings, Tran
             status: 0,
             message: e.to_string(),
         })?;
-    let _ = app.emit_to("main", "parler://settings", settings.clone());
+    let _ = app.emit_to("main", "hablar://settings", settings.clone());
     local::settings_changed(&settings);
     Ok(settings)
 }
@@ -94,7 +99,7 @@ fn clear_cloud_problem(app: &AppHandle) {
     }) = status.problem
     {
         status.problem = None;
-        let _ = app.emit_to("main", "parler://status", status.clone());
+        let _ = app.emit_to("main", "hablar://status", status.clone());
     }
 }
 
@@ -104,7 +109,7 @@ pub fn get_providers() -> Vec<Provider> {
 }
 
 /// Sends half a second of silence with `settings`, which need not be saved
-/// yet, so a wrong key, model or URL shows up during setup. Parler Cloud
+/// yet, so a wrong key, model or URL shows up during setup. Hablar Cloud
 /// checks the account instead, which costs no dictation time; on this
 /// computer, the model is loaded (and stays so for the first dictation).
 #[tauri::command]
@@ -127,7 +132,7 @@ pub async fn test_provider(settings: Settings) -> Result<(), TranscribeError> {
     providers::transcribe(&request, silence).await.map(|_| ())
 }
 
-/// Starts linking this computer to Parler Cloud: gets a code and opens the
+/// Starts linking this computer to Hablar Cloud: gets a code and opens the
 /// page where the person signs in and authorizes it.
 #[tauri::command]
 pub async fn cloud_sign_in_start(app: AppHandle) -> Result<DeviceStart, TranscribeError> {
@@ -145,7 +150,7 @@ pub async fn cloud_sign_in_start(app: AppHandle) -> Result<DeviceStart, Transcri
 }
 
 /// Asks once whether the person authorized this computer. Once they have,
-/// the token is saved, Parler Cloud becomes the service and the window comes
+/// the token is saved, Hablar Cloud becomes the service and the window comes
 /// back to the front.
 #[tauri::command]
 pub async fn cloud_sign_in_poll(
@@ -173,7 +178,7 @@ pub async fn cloud_sign_in_poll(
     })
 }
 
-/// The Parler Cloud account, or `None` when this computer isn't signed in.
+/// The Hablar Cloud account, or `None` when this computer isn't signed in.
 /// A token the service no longer knows is forgotten.
 #[tauri::command]
 pub async fn cloud_account(app: AppHandle) -> Result<Option<Account>, TranscribeError> {
@@ -197,7 +202,7 @@ pub async fn cloud_account(app: AppHandle) -> Result<Option<Account>, Transcribe
     }
 }
 
-/// Unlinks this computer from Parler Cloud and goes back to the service used
+/// Unlinks this computer from Hablar Cloud and goes back to the service used
 /// before it, or Groq.
 #[tauri::command]
 pub async fn cloud_sign_out(app: AppHandle) -> Result<Settings, TranscribeError> {
@@ -231,7 +236,7 @@ fn cloud_token(app: &AppHandle) -> String {
 }
 
 /// The speech models for this computer and where each stands; changes come
-/// as `parler://local-models`.
+/// as `hablar://local-models`.
 #[tauri::command]
 pub fn local_models(store: State<SettingsStore>) -> Vec<LocalModel> {
     local::models(&store.get())
@@ -258,6 +263,28 @@ pub async fn delete_local_model(id: String) -> Result<(), String> {
 #[tauri::command]
 pub async fn local_backend() -> Option<Backend> {
     local::backend().await
+}
+
+/// Model files already on this computer, from the folders dictation apps use.
+#[tauri::command]
+pub async fn find_local_models() -> Vec<FoundModel> {
+    tauri::async_runtime::spawn_blocking(local::find_existing)
+        .await
+        .unwrap_or_default()
+}
+
+/// What a model file holds, before it is picked: name, languages, size.
+#[tauri::command]
+pub async fn inspect_local_model(path: String) -> Result<FoundModel, String> {
+    tauri::async_runtime::spawn_blocking(move || local::inspect_existing(&path))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+/// The setup check for the optional cleanup model: cleans a sample sentence.
+#[tauri::command]
+pub async fn test_cleanup(cleanup: Cleanup) -> Result<String, String> {
+    crate::cleanup::test(&cleanup).await
 }
 
 #[tauri::command]
@@ -294,6 +321,23 @@ pub fn clear_history(app: AppHandle) {
 #[tauri::command]
 pub async fn copy_text(app: AppHandle, text: String) -> Result<(), PasteError> {
     paste::copy(&app, &text)
+}
+
+/// Pastes a history entry's text where the person is typing. Async, and on
+/// a blocking thread: a paste holds the clipboard and frees the main
+/// thread for the keystrokes.
+#[tauri::command]
+pub async fn paste_text(app: AppHandle, text: String) -> Result<(), PasteError> {
+    let app = app.clone();
+    let text = text.clone();
+    let run = tauri::async_runtime::spawn_blocking(move || paste::paste(&app, &text));
+    let result = run
+        .await
+        .map_err(|e| PasteError::Failed {
+            detail: e.to_string(),
+        })?;
+    result?;
+    Ok(())
 }
 
 #[tauri::command]
@@ -371,19 +415,19 @@ pub fn update_status(updates: State<Updates>) -> UpdateStatus {
     updates.status()
 }
 
-/// Checks for a newer Parler now, and says what came of it.
+/// Checks for a newer Hablar now, and says what came of it.
 #[tauri::command]
 pub async fn check_for_update(app: AppHandle) -> UpdateStatus {
     updates::check(&app, true).await
 }
 
-/// Downloads and installs the update found, then restarts Parler.
+/// Downloads and installs the update found, then restarts Hablar.
 #[tauri::command]
 pub async fn install_update(app: AppHandle) -> Result<(), UpdateError> {
     updates::install(&app).await
 }
 
-/// Sends Parler's log to support with the person's note; the reference to
+/// Sends Hablar's log to support with the person's note; the reference to
 /// quote.
 #[tauri::command]
 pub async fn send_diagnostics(app: AppHandle, note: String) -> Result<String, SendError> {
@@ -401,13 +445,13 @@ pub fn reveal_log(app: AppHandle) {
     }
 }
 
-/// Parler's star count on GitHub, for the onboarding; nothing when offline
+/// Hablar's star count on GitHub, for the onboarding; nothing when offline
 /// or when GitHub doesn't answer quickly.
 #[tauri::command]
 pub async fn github_stars() -> Option<u64> {
     let client = providers::http_client(std::time::Duration::from_secs(5)).ok()?;
     let response = client
-        .get("https://api.github.com/repos/Synapsr/Parler")
+        .get("https://api.github.com/repos/Synapsr/Hablar")
         .header("Accept", "application/vnd.github+json")
         .send()
         .await
@@ -419,14 +463,14 @@ pub async fn github_stars() -> Option<u64> {
     repository.get("stargazers_count")?.as_u64()
 }
 
-/// Whether the system lets Parler use the microphone, checked again when
+/// Whether the system lets Hablar use the microphone, checked again when
 /// the window comes back to the front.
 #[tauri::command]
 pub fn microphone_access() -> MicrophoneAccess {
     audio::microphone_access()
 }
 
-/// The system's microphone privacy settings, where Parler is allowed to
+/// The system's microphone privacy settings, where Hablar is allowed to
 /// listen. Linux has no such page.
 #[tauri::command]
 pub fn open_microphone_settings(app: AppHandle) {

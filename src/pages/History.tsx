@@ -4,7 +4,7 @@ import { EmptyHistory, HistoryDays } from "../components/HistoryList";
 import { UnsentList } from "../components/UnsentList";
 import { useT } from "../i18n/context";
 import { api } from "../lib/api";
-import { useParler } from "../state";
+import { useHablar } from "../state";
 import { Button, Input, PageHeader } from "../ui";
 
 /** Dictations drawn at a time; more on demand keeps long histories quick. */
@@ -16,7 +16,7 @@ const fold = (text: string) =>
 
 export function HistoryPage() {
   const { t, locale } = useT();
-  const { history } = useParler();
+  const { history } = useHablar();
   const [query, setQuery] = useState("");
   const [shown, setShown] = useState(PAGE);
 

@@ -1,7 +1,7 @@
-//! A report for support, sent from Settings → About: Parler's version, the
+//! A report for support, sent from Settings → About: Hablar's version, the
 //! system, a few settings, the permissions and the end of the log, with what
 //! the person wrote.
-//! Parler Cloud forwards it by email and keeps nothing (`POST
+//! Hablar Cloud forwards it by email and keeps nothing (`POST
 //! /api/diagnostics`, see docs/architecture.md). The log holds no dictation
 //! and no key; anything shaped like a key is masked here all the same.
 
@@ -21,7 +21,7 @@ const LOG_TAIL: usize = 200 * 1024;
 const NOTE_MAX: usize = 4000;
 /// A report is one small upload; past this, the service is unreachable.
 const TIMEOUT: Duration = Duration::from_secs(30);
-/// Words that start a secret: provider keys, Parler Cloud device tokens.
+/// Words that start a secret: provider keys, Hablar Cloud device tokens.
 const SECRET_PREFIXES: &[&str] = &["sk-", "sk_", "gsk_", "fw_", "pc_", "xai-"];
 
 /// Why a report didn't go.
@@ -64,7 +64,7 @@ pub async fn send(app: &AppHandle, note: &str) -> Result<String, SendError> {
         app: fields,
         log: mask_secrets(&read_tail(&log_files(app), LOG_TAIL)),
     };
-    // Signed in to Parler Cloud: support can answer the account's address.
+    // Signed in to Hablar Cloud: support can answer the account's address.
     let token = settings
         .api_keys
         .get(cloud::ID)
@@ -141,7 +141,7 @@ fn fields(
     fields
 }
 
-/// What the system lets Parler do, the first thing support checks when
+/// What the system lets Hablar do, the first thing support checks when
 /// nothing is heard or nothing is pasted. Only read: nothing here asks.
 // What gets pushed depends on the platform: none on Linux, one on Windows,
 // two on macOS.
@@ -190,7 +190,7 @@ fn os_version() -> Option<String> {
     None
 }
 
-/// Parler's log files, oldest first: archived ones, then the current one.
+/// Hablar's log files, oldest first: archived ones, then the current one.
 fn log_files(app: &AppHandle) -> Vec<PathBuf> {
     let Ok(dir) = app.path().app_log_dir() else {
         return Vec::new();
@@ -307,7 +307,7 @@ mod tests {
 
     #[test]
     fn ordinary_words_are_kept() {
-        let line = "[parler_lib::audio][INFO] Recording from Micro MacBook Air: task-queue-worker-thread, rpc_connection_pool, sk-8";
+        let line = "[hablar_lib::audio][INFO] Recording from Micro MacBook Air: task-queue-worker-thread, rpc_connection_pool, sk-8";
         assert_eq!(mask_secrets(line), line);
     }
 
@@ -318,17 +318,17 @@ mod tests {
             "custom_base_url: \"http://…@box.local:8000/v1\""
         );
         assert_eq!(
-            mask_secrets("Parler Cloud at https://cloud.parler.synapsr.io"),
-            "Parler Cloud at https://cloud.parler.synapsr.io"
+            mask_secrets("Hablar Cloud at https://cloud.hablar.synapsr.io"),
+            "Hablar Cloud at https://cloud.hablar.synapsr.io"
         );
     }
 
-    /// Sends a report to a Parler Cloud running locally:
-    /// `PARLER_CLOUD_URL=http://localhost:3100 cargo test --no-default-features diagnostics_e2e -- --ignored --nocapture`
+    /// Sends a report to a Hablar Cloud running locally:
+    /// `HABLAR_CLOUD_URL=http://localhost:3100 cargo test --no-default-features diagnostics_e2e -- --ignored --nocapture`
     #[test]
     #[ignore]
     fn diagnostics_e2e_against_a_running_service() {
-        let base = std::env::var("PARLER_CLOUD_URL").expect("PARLER_CLOUD_URL");
+        let base = std::env::var("HABLAR_CLOUD_URL").expect("HABLAR_CLOUD_URL");
         let report = Report {
             note: "Sent by the e2e test",
             app: BTreeMap::from([
@@ -336,7 +336,7 @@ mod tests {
                 ("os", "test".to_string()),
             ]),
             log: mask_secrets(
-                "[parler_lib::dictation][INFO] Dictation cancelled\nkey gsk_8f7d6e5c4b3a2910\n",
+                "[hablar_lib::dictation][INFO] Dictation cancelled\nkey gsk_8f7d6e5c4b3a2910\n",
             ),
         };
         let reference = tauri::async_runtime::block_on(post(&base, None, &report)).unwrap();
@@ -378,10 +378,10 @@ mod tests {
 
     #[test]
     fn the_tail_starts_at_a_whole_line() {
-        let dir = std::env::temp_dir().join(format!("parler-log-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("hablar-log-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
-        let old = dir.join("Parler_2026-10-01.log");
-        let current = dir.join("Parler.log");
+        let old = dir.join("Hablar_2026-10-01.log");
+        let current = dir.join("Hablar.log");
         std::fs::write(&old, "first line\nsecond line\n").unwrap();
         std::fs::write(&current, "third line\nfourth é line\n").unwrap();
         let files = vec![old, current];

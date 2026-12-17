@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useT } from "../i18n/context";
 import { api, events, LOCAL, type LocalModel, type LocalModelError, type LocalModelId } from "../lib/api";
-import { useParler } from "../state";
+import { useHablar } from "../state";
 
 /**
  * The models that transcribe on this computer, kept current by the backend,
@@ -9,7 +9,7 @@ import { useParler } from "../state";
  * language.
  */
 export function useLocalModels() {
-  const { settings, update } = useParler();
+  const { settings, update } = useHablar();
   const [models, setModels] = useState<LocalModel[]>([]);
 
   useEffect(() => {
@@ -21,10 +21,19 @@ export function useLocalModels() {
   // Which one is recommended follows the language settings.
   useEffect(() => {
     api.localModels().then(setModels).catch(() => {});
-  }, [settings.language, settings.uiLanguage]);
+  }, [settings.language, settings.uiLanguage, settings.localModelPath]);
 
   const picked = settings.models[LOCAL]?.trim();
-  const chosen = models.find((m) => m.id === picked) ?? models.find((m) => m.recommended) ?? models[0];
+  const importedPath = settings.localModelPath.trim();
+  // A model file picked on this computer wins over the one in `models`; the
+  // backend uses it too (see `chosen` in local.rs).
+  const imported = importedPath
+    ? models.find((m) => m.imported && m.path === importedPath)
+    : undefined;
+  // A file that is gone is shown as missing, but the backend falls back to
+  // one of Hablar's own models (see `chosen` in local.rs): follow it here.
+  const ready = imported?.state.state === "ready" ? imported : undefined;
+  const chosen = ready ?? models.find((m) => m.id === picked) ?? models.find((m) => m.recommended) ?? models[0];
 
   /** Changes a model's state at once, before the backend's event. */
   const patch = (id: LocalModelId, state: LocalModel["state"]) =>
@@ -61,11 +70,24 @@ export function useLocalModels() {
 
   /** Uses another model; a download of the one left behind stops (and can resume later). */
   const choose = (id: LocalModelId) => {
+    const model = models.find((m) => m.id === id);
+    if (model?.imported) {
+      if (model.path && model.path !== settings.localModelPath) {
+        update({ localModelPath: model.path });
+      }
+      return;
+    }
     if (chosen && chosen.id !== id && chosen.state.state === "downloading") cancel(chosen.id);
-    pin(id);
+    update({ localModelPath: "", models: { ...settings.models, [LOCAL]: id } });
   };
 
-  return { models, chosen, download, cancel, remove, choose };
+  /** Points Hablar at a model file already on this computer. */
+  const useFile = (path: string) => update({ localModelPath: path });
+
+  /** Goes back to Hablar's own models. */
+  const forgetFile = () => update({ localModelPath: "" });
+
+  return { models, chosen, download, cancel, remove, choose, useFile, forgetFile };
 }
 
 export type LocalModels = ReturnType<typeof useLocalModels>;

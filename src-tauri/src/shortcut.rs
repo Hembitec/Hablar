@@ -2,7 +2,9 @@
 //!
 //! A shortcut is an accelerator the global-shortcut plugin understands
 //! ("Alt+Space"), or a `Key` used alone (right ⌘, right ⌥, right ⌃, fn),
-//! which only an event tap can follow (macOS only, see `modifier_key`).
+//! which only a listener of its own can follow: an event tap on macOS
+//! (`modifier_key`), a low-level keyboard hook on Windows
+//! (`modifier_key_windows`).
 
 use crate::dictation::{Dictation, Event, Problem, StatusState};
 use tauri::{AppHandle, Emitter, Manager};
@@ -18,14 +20,20 @@ pub enum Key {
     RightCommand,
     RightOption,
     RightControl,
+    /// Windows: the right Shift key.
+    RightShift,
+    /// Windows: Caps Lock.
+    CapsLock,
 }
 
 impl Key {
-    const ALL: [Key; 4] = [
+    const ALL: [Key; 6] = [
         Key::Fn,
         Key::RightCommand,
         Key::RightOption,
         Key::RightControl,
+        Key::RightShift,
+        Key::CapsLock,
     ];
 
     /// The key a shortcut setting names, if it names one.
@@ -39,6 +47,8 @@ impl Key {
             Key::RightCommand => "RightCommand",
             Key::RightOption => "RightOption",
             Key::RightControl => "RightControl",
+            Key::RightShift => "RightShift",
+            Key::CapsLock => "CapsLock",
         }
     }
 }
@@ -64,13 +74,35 @@ pub fn register(app: &AppHandle, accelerator: &str) -> Result<(), String> {
 /// the window says so, and the key works as soon as it is granted.
 #[cfg(target_os = "macos")]
 fn register_key(app: &AppHandle, key: Key) -> Result<(), String> {
-    crate::modifier_key::start(app, key);
-    Ok(())
+    match key {
+        Key::Fn | Key::RightCommand | Key::RightOption | Key::RightControl => {
+            crate::modifier_key::start(app, key);
+            Ok(())
+        }
+        Key::RightShift | Key::CapsLock => Err(format!(
+            "{} alone can only be the shortcut on Windows",
+            key.setting()
+        )),
+    }
+}
+
+/// Windows: a low-level keyboard hook follows the key, no permission needed.
+#[cfg(target_os = "windows")]
+fn register_key(app: &AppHandle, key: Key) -> Result<(), String> {
+    match key {
+        Key::RightOption | Key::RightControl | Key::RightShift | Key::CapsLock => {
+            crate::modifier_key_windows::start(app, key)
+        }
+        Key::Fn | Key::RightCommand => Err(format!(
+            "{} alone can only be the shortcut on macOS",
+            key.setting()
+        )),
+    }
 }
 
 /// Elsewhere a modifier can't be followed alone, and fn never reaches the
 /// system.
-#[cfg(not(target_os = "macos"))]
+#[cfg(all(not(target_os = "macos"), not(target_os = "windows")))]
 fn register_key(_app: &AppHandle, key: Key) -> Result<(), String> {
     Err(format!(
         "{} alone can only be the shortcut on macOS",
@@ -82,6 +114,8 @@ pub fn unregister(app: &AppHandle, accelerator: &str) {
     if Key::from_setting(accelerator).is_some() {
         #[cfg(target_os = "macos")]
         crate::modifier_key::stop();
+        #[cfg(target_os = "windows")]
+        crate::modifier_key_windows::stop();
         return;
     }
     if let Err(e) = app.global_shortcut().unregister(accelerator) {
@@ -101,7 +135,12 @@ fn key_running(key: Key) -> bool {
     crate::modifier_key::is_running(key)
 }
 
-#[cfg(not(target_os = "macos"))]
+#[cfg(target_os = "windows")]
+fn key_running(key: Key) -> bool {
+    crate::modifier_key_windows::is_running(key)
+}
+
+#[cfg(all(not(target_os = "macos"), not(target_os = "windows")))]
 fn key_running(_key: Key) -> bool {
     false
 }
@@ -131,7 +170,7 @@ pub fn report_problem(app: &AppHandle, shortcut: &str, detail: String) {
         shortcut: shortcut.to_string(),
         detail,
     });
-    let _ = app.emit_to("main", "parler://status", status.clone());
+    let _ = app.emit_to("main", "hablar://status", status.clone());
 }
 
 /// The shortcut works now: its problem is out of date.
@@ -140,7 +179,7 @@ pub fn clear_problem(app: &AppHandle) {
     let mut status = state.0.lock().unwrap_or_else(|e| e.into_inner());
     if matches!(status.problem, Some(Problem::Shortcut { .. })) {
         status.problem = None;
-        let _ = app.emit_to("main", "parler://status", status.clone());
+        let _ = app.emit_to("main", "hablar://status", status.clone());
     }
 }
 

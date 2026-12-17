@@ -1,5 +1,6 @@
 //! Puts the transcript where the user is typing: through the clipboard and a
-//! simulated Cmd+V / Ctrl+V, then puts back what the clipboard held before.
+//! simulated Cmd+V (macOS) / Ctrl+Shift+V (Windows and Linux), then puts back
+//! what the clipboard held before.
 //!
 //! The clipboard is saved as fully as the platform allows: every item with
 //! every type on macOS; a file list, text with its HTML, or an image on
@@ -69,7 +70,7 @@ impl ClipboardState {
 #[serde(tag = "kind", rename_all = "camelCase")]
 pub enum PasteError {
     NoClipboard,
-    /// macOS: Parler may not send keystrokes until the user allows it in
+    /// macOS: Hablar may not send keystrokes until the user allows it in
     /// Privacy & Security > Accessibility. The transcript is left on the
     /// clipboard.
     NeedsAccessibility,
@@ -111,7 +112,7 @@ pub fn paste(app: &AppHandle, text: &str) -> Result<(), PasteError> {
 enum Previous<T> {
     Empty,
     Saved(T),
-    /// Content in a format Parler can't read, or a clipboard it couldn't
+    /// Content in a format Hablar can't read, or a clipboard it couldn't
     /// open.
     Unreadable,
 }
@@ -125,7 +126,7 @@ enum Restore<T> {
 
 /// Touch the clipboard only while it still holds the transcript: anything
 /// else was copied meanwhile and is the user's. Then put back what was
-/// saved, or clear a clipboard that was empty. Content Parler couldn't read
+/// saved, or clear a clipboard that was empty. Content Hablar couldn't read
 /// is gone either way, and the transcript beats an empty clipboard.
 fn plan_restore<T>(previous: Previous<T>, still_ours: bool) -> Restore<T> {
     match previous {
@@ -177,13 +178,25 @@ fn press_paste_chord() -> Result<(), PasteError> {
     let failed = |e: enigo::InputError| PasteError::Failed {
         detail: e.to_string(),
     };
-    enigo.key(modifier, Direction::Press).map_err(failed)?;
+    // On Windows and Linux, Ctrl+Shift+V pastes in ordinary text fields and in
+    // terminals alike, where Ctrl+V means something else.
+    #[cfg(not(target_os = "macos"))]
+    if let Err(e) = enigo.key(Key::Shift, Direction::Press) {
+        return Err(failed(e));
+    }
+    if let Err(e) = enigo.key(modifier, Direction::Press) {
+        #[cfg(not(target_os = "macos"))]
+        let _ = enigo.key(Key::Shift, Direction::Release);
+        return Err(failed(e));
+    }
     let clicked = enigo.key(v, Direction::Click).map_err(failed);
-    // Some apps read the modifier from global state when handling the V,
-    // so it stays down a moment; it is released even if the click failed.
+    // Some apps read the modifiers from global state when handling the V,
+    // so they stay down a moment; they are released even if the click failed.
     thread::sleep(Duration::from_millis(60));
-    enigo.key(modifier, Direction::Release).map_err(failed)?;
-    clicked
+    let released = enigo.key(modifier, Direction::Release).map_err(failed);
+    #[cfg(not(target_os = "macos"))]
+    let released = released.and(enigo.key(Key::Shift, Direction::Release).map_err(failed));
+    clicked.and(released)
 }
 
 #[cfg(target_os = "linux")]
@@ -205,8 +218,11 @@ mod linux {
         if std::env::var_os("WAYLAND_DISPLAY").is_none() {
             return false;
         }
-        run("wtype", &["-M", "ctrl", "v", "-m", "ctrl"])
-            || run("ydotool", &["key", "29:1", "47:1", "47:0", "29:0"])
+        run("wtype", &["-M", "ctrl", "-M", "shift", "v", "-m", "shift", "-m", "ctrl"])
+            || run(
+                "ydotool",
+                &["key", "29:1", "42:1", "47:1", "47:0", "42:0", "29:0"],
+            )
     }
 }
 

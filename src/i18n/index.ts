@@ -32,7 +32,7 @@ export const dictionaries: Record<Locale, unknown> = {
 };
 
 /** The interface language closest to `language` (a BCP 47 tag), English
- * when Parler doesn't speak it. */
+ * when Hablar doesn't speak it. */
 export function detectLocale(language?: string): Locale {
   const lang = (
     language ?? (typeof navigator !== "undefined" ? navigator.language : "en")

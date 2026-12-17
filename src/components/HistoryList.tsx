@@ -1,4 +1,4 @@
-import { Check, Copy, Trash2 } from "lucide-react";
+import { Check, ClipboardPaste, Copy, Trash2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useT } from "../i18n/context";
 import { api, type HistoryEntry } from "../lib/api";
@@ -79,12 +79,22 @@ function Row({
 }) {
   const { t } = useT();
   const [copied, setCopied] = useState(false);
+  const [pasteFailed, setPasteFailed] = useState(false);
   const time = new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit" }).format(entry.id);
 
   const copy = async () => {
     await api.copyText(entry.text);
     setCopied(true);
     setTimeout(() => setCopied(false), 1400);
+  };
+
+  const paste = async () => {
+    try {
+      await api.pasteText(entry.text);
+    } catch {
+      setPasteFailed(true);
+      setTimeout(() => setPasteFailed(false), 3000);
+    }
   };
 
   return (
@@ -101,6 +111,9 @@ function Row({
       <div className="-my-1 flex shrink-0 gap-0.5 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
         <IconButton label={copied ? t("common.copied") : t("common.copy")} onClick={copy}>
           {copied ? <Check className="size-4 text-success" /> : <Copy className="size-4" />}
+        </IconButton>
+        <IconButton label={pasteFailed ? t("history.pasteFailed") : t("history.paste")} onClick={paste}>
+          <ClipboardPaste className={`size-4 ${pasteFailed ? "text-accent" : ""}`} />
         </IconButton>
         <IconButton label={t("common.delete")} onClick={() => api.deleteHistoryEntry(entry.id)}>
           <Trash2 className="size-4" />

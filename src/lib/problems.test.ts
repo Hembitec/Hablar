@@ -16,15 +16,15 @@ const problems: Problem[] = [
     error: { kind: "rejected", provider: "Groq", status: 400, message: "bad" },
   },
   { kind: "transcription", error: { kind: "invalidResponse", provider: "Groq" } },
-  { kind: "transcription", error: { kind: "signedOut", provider: "Parler Cloud" } },
+  { kind: "transcription", error: { kind: "signedOut", provider: "Hablar Cloud" } },
   {
     kind: "transcription",
-    error: { kind: "subscriptionRequired", provider: "Parler Cloud", manageUrl: "https://cloud.parler.synapsr.io/account" },
+    error: { kind: "subscriptionRequired", provider: "Hablar Cloud", manageUrl: "https://cloud.hablar.synapsr.io/account" },
   },
-  { kind: "transcription", error: { kind: "fairUseDay", provider: "Parler Cloud" } },
-  { kind: "transcription", error: { kind: "fairUseMonth", provider: "Parler Cloud" } },
-  { kind: "transcription", error: { kind: "modelMissing", provider: "Parler (local)" } },
-  { kind: "transcription", error: { kind: "localFailed", provider: "Parler (local)", detail: "out of memory" } },
+  { kind: "transcription", error: { kind: "fairUseDay", provider: "Hablar Cloud" } },
+  { kind: "transcription", error: { kind: "fairUseMonth", provider: "Hablar Cloud" } },
+  { kind: "transcription", error: { kind: "modelMissing", provider: "Hablar (local)" } },
+  { kind: "transcription", error: { kind: "localFailed", provider: "Hablar (local)", detail: "out of memory" } },
   { kind: "microphone", detail: "gone" },
   { kind: "microphoneDenied" },
   { kind: "noSound" },
@@ -59,12 +59,12 @@ describe("describeProblem", () => {
     expect(describeProblem(problems[5]).needsSettings).toBe(false);
   });
 
-  it("offers the fix for Parler Cloud problems", () => {
+  it("offers the fix for Hablar Cloud problems", () => {
     const signedOut = describeProblem(problems[9]);
     expect(signedOut.needsSignIn).toBe(true);
     expect(signedOut.short).toBe("overlay.signedOut");
     const plan = describeProblem(problems[10]);
-    expect(plan.manageUrl).toBe("https://cloud.parler.synapsr.io/account");
+    expect(plan.manageUrl).toBe("https://cloud.hablar.synapsr.io/account");
     expect(plan.needsSettings).toBe(false);
     expect(describeProblem(problems[11]).params.time).toBeTruthy();
     expect(describeProblem(problems[12]).params.date).toBeTruthy();

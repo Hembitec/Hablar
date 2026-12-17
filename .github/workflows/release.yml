@@ -1,4 +1,4 @@
-name: Release
+﻿name: Release
 
 on:
   push:
@@ -66,7 +66,7 @@ jobs:
 
       # The speech engine's Vulkan backend (see src-tauri/Cargo.toml) is
       # compiled with the Vulkan headers and shader compiler. The bundles
-      # don't ship Vulkan: Parler uses the system's driver when there is one
+      # don't ship Vulkan: Hablar uses the system's driver when there is one
       # and the CPU otherwise.
       - name: Install the Vulkan SDK (Linux)
         if: runner.os == 'Linux'
@@ -131,12 +131,12 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${APPLE_CERTIFICATE:-}" ]; then
-            echo "::notice::No Apple signing secrets configured — building unsigned."
+            echo "::notice::No Apple signing secrets configured â€” building unsigned."
             exit 0
           fi
           {
-            printf 'APPLE_CERTIFICATE<<__PARLER_EOF__\n%s\n__PARLER_EOF__\n' "$APPLE_CERTIFICATE"
-            printf 'APPLE_CERTIFICATE_PASSWORD<<__PARLER_EOF__\n%s\n__PARLER_EOF__\n' "$APPLE_CERTIFICATE_PASSWORD"
+            printf 'APPLE_CERTIFICATE<<__HABLAR_EOF__\n%s\n__HABLAR_EOF__\n' "$APPLE_CERTIFICATE"
+            printf 'APPLE_CERTIFICATE_PASSWORD<<__HABLAR_EOF__\n%s\n__HABLAR_EOF__\n' "$APPLE_CERTIFICATE_PASSWORD"
           } >> "$GITHUB_ENV"
           echo "::notice::Developer ID signing enabled."
 
@@ -160,10 +160,10 @@ jobs:
             } >> "$GITHUB_ENV"
             echo "::notice::Notarization enabled."
           else
-            echo "::warning::Signing without notarization — macOS will still warn users."
+            echo "::warning::Signing without notarization â€” macOS will still warn users."
           fi
 
-      # The in-app updater only installs bundles signed with Parler's key
+      # The in-app updater only installs bundles signed with Hablar's key
       # (its public half is in tauri.conf.json). Like the Apple secrets, the
       # key is exported only when set: a fork without it builds without the
       # updater's bundles instead of failing.
@@ -177,16 +177,16 @@ jobs:
           if [ -z "${TAURI_SIGNING_PRIVATE_KEY:-}" ]; then
             echo "::warning::No updater signing key: building without update bundles."
             printf '{"bundle":{"createUpdaterArtifacts":false}}' > "$RUNNER_TEMP/no-updater.json"
-            echo "PARLER_NO_UPDATER_CONFIG=$RUNNER_TEMP/no-updater.json" >> "$GITHUB_ENV"
+            echo "HABLAR_NO_UPDATER_CONFIG=$RUNNER_TEMP/no-updater.json" >> "$GITHUB_ENV"
             exit 0
           fi
           {
-            printf 'TAURI_SIGNING_PRIVATE_KEY<<__PARLER_EOF__\n%s\n__PARLER_EOF__\n' "$TAURI_SIGNING_PRIVATE_KEY"
-            printf 'TAURI_SIGNING_PRIVATE_KEY_PASSWORD<<__PARLER_EOF__\n%s\n__PARLER_EOF__\n' "$TAURI_SIGNING_PRIVATE_KEY_PASSWORD"
+            printf 'TAURI_SIGNING_PRIVATE_KEY<<__HABLAR_EOF__\n%s\n__HABLAR_EOF__\n' "$TAURI_SIGNING_PRIVATE_KEY"
+            printf 'TAURI_SIGNING_PRIVATE_KEY_PASSWORD<<__HABLAR_EOF__\n%s\n__HABLAR_EOF__\n' "$TAURI_SIGNING_PRIVATE_KEY_PASSWORD"
           } >> "$GITHUB_ENV"
           echo "::notice::Update bundles will be signed."
 
-      # Parler links libtranscribe, which lives in the cargo build tree until
+      # Hablar links libtranscribe, which lives in the cargo build tree until
       # the bundles copy it (build.rs stages it with the ggml modules). The
       # AppImage's linuxdeploy resolves every library the binary needs and
       # fails on one it can't find, so build first and show it where.
@@ -227,12 +227,12 @@ jobs:
         run: |
           set -euo pipefail
           args=(--target "${{ matrix.target }}")
-          if [ -n "${PARLER_NO_UPDATER_CONFIG:-}" ]; then
-            args+=(--config "$PARLER_NO_UPDATER_CONFIG")
+          if [ -n "${HABLAR_NO_UPDATER_CONFIG:-}" ]; then
+            args+=(--config "$HABLAR_NO_UPDATER_CONFIG")
           fi
           pnpm tauri build "${args[@]}"
 
-      # Without the engine's libraries next to it, Parler wouldn't even start
+      # Without the engine's libraries next to it, Hablar wouldn't even start
       # (Linux, Windows): never publish a bundle that lacks them.
       - name: Check the bundles carry the speech engine
         if: runner.os != 'macOS'
@@ -261,15 +261,15 @@ jobs:
             }
             for pkg in "$out"/deb/*.deb; do
               listing=$(dpkg-deb -c "$pkg")
-              need "$listing" 'usr/lib/Parler/libtranscribe\.so' "$pkg"
-              need "$listing" 'usr/lib/Parler/libggml-cpu' "$pkg"
-              need "$listing" 'usr/lib/Parler/libggml-vulkan\.so' "$pkg"
+              need "$listing" 'usr/lib/Hablar/libtranscribe\.so' "$pkg"
+              need "$listing" 'usr/lib/Hablar/libggml-cpu' "$pkg"
+              need "$listing" 'usr/lib/Hablar/libggml-vulkan\.so' "$pkg"
               root="$RUNNER_TEMP/deb-root"
               rm -rf "$root" && dpkg-deb -x "$pkg" "$root"
               loads "$root" "$pkg"
             done
             for pkg in "$out"/rpm/*.rpm; do
-              need "$(rpm -qlp "$pkg")" 'usr/lib/Parler/libtranscribe\.so' "$pkg"
+              need "$(rpm -qlp "$pkg")" 'usr/lib/Hablar/libtranscribe\.so' "$pkg"
             done
             image=$(find "$out/appimage" -name '*.AppImage' | head -1)
             chmod +x "$image"
@@ -344,7 +344,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: parler-${{ matrix.target }}
+          name: hablar-${{ matrix.target }}
           path: ${{ matrix.artifact_glob }}
           if-no-files-found: error
 
@@ -363,8 +363,8 @@ jobs:
           path: dist
           merge-multiple: true
 
-      # Stable names, so https://github.com/Synapsr/Parler/releases/latest/download/<name>
-      # always points at the newest build: the website and Parler Cloud link to them.
+      # Stable names, so https://github.com/Synapsr/Hablar/releases/latest/download/<name>
+      # always points at the newest build: the website and Hablar Cloud link to them.
       - name: Give the downloads stable names
         working-directory: dist
         run: |
@@ -375,28 +375,28 @@ jobs:
             if [ -z "$found" ]; then echo "::error::No $1 to publish."; exit 1; fi
             mv "$found" "./$2"
           }
-          rename '*.dmg' Parler-macOS.dmg
-          rename '*-setup.exe' Parler-Windows-x64-setup.exe
-          rename '*.msi' Parler-Windows-x64.msi
-          rename '*.AppImage' Parler-Linux-x86_64.AppImage
-          rename '*.deb' Parler-Linux-amd64.deb
-          rename '*.rpm' Parler-Linux-x86_64.rpm
+          rename '*.dmg' Hablar-macOS.dmg
+          rename '*-setup.exe' Hablar-Windows-x64-setup.exe
+          rename '*.msi' Hablar-Windows-x64.msi
+          rename '*.AppImage' Hablar-Linux-x86_64.AppImage
+          rename '*.deb' Hablar-Linux-amd64.deb
+          rename '*.rpm' Hablar-Linux-x86_64.rpm
           # What the in-app updater downloads, and the signatures it checks.
-          rename '*.app.tar.gz' Parler-macOS.app.tar.gz
-          rename '*.app.tar.gz.sig' Parler-macOS.app.tar.gz.sig
-          rename '*-setup.exe.sig' Parler-Windows-x64-setup.exe.sig
-          rename '*.msi.sig' Parler-Windows-x64.msi.sig
-          rename '*.AppImage.sig' Parler-Linux-x86_64.AppImage.sig
+          rename '*.app.tar.gz' Hablar-macOS.app.tar.gz
+          rename '*.app.tar.gz.sig' Hablar-macOS.app.tar.gz.sig
+          rename '*-setup.exe.sig' Hablar-Windows-x64-setup.exe.sig
+          rename '*.msi.sig' Hablar-Windows-x64.msi.sig
+          rename '*.AppImage.sig' Hablar-Linux-x86_64.AppImage.sig
           # Signed .deb packages can update in place too, when the bundler made one.
           deb_sig=$(find . -type f -name '*.deb.sig' | head -1)
-          if [ -n "$deb_sig" ]; then mv "$deb_sig" ./Parler-Linux-amd64.deb.sig; fi
+          if [ -n "$deb_sig" ]; then mv "$deb_sig" ./Hablar-Linux-amd64.deb.sig; fi
           ls -la
 
-      # What installed copies of Parler read to find this release:
-      # https://github.com/Synapsr/Parler/releases/latest/download/latest.json
+      # What installed copies of Hablar read to find this release:
+      # https://github.com/Synapsr/Hablar/releases/latest/download/latest.json
       # Each platform points at this release's own files, so an update never
       # mixes versions. The .app.tar.gz is universal: one entry serves both
-      # kinds of Mac. Installers are matched to the way Parler was installed
+      # kinds of Mac. Installers are matched to the way Hablar was installed
       # (`{os}-{arch}-{installer}` first, then `{os}-{arch}`).
       - name: Generate latest.json
         working-directory: dist
@@ -412,11 +412,11 @@ jobs:
             --arg version "${tag#v}" \
             --arg notes "What's new: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}" \
             --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-            --argjson mac "$(entry Parler-macOS.app.tar.gz)" \
-            --argjson nsis "$(entry Parler-Windows-x64-setup.exe)" \
-            --argjson msi "$(entry Parler-Windows-x64.msi)" \
-            --argjson appimage "$(entry Parler-Linux-x86_64.AppImage)" \
-            --argjson deb "$([ -f Parler-Linux-amd64.deb.sig ] && entry Parler-Linux-amd64.deb || echo null)" \
+            --argjson mac "$(entry Hablar-macOS.app.tar.gz)" \
+            --argjson nsis "$(entry Hablar-Windows-x64-setup.exe)" \
+            --argjson msi "$(entry Hablar-Windows-x64.msi)" \
+            --argjson appimage "$(entry Hablar-Linux-x86_64.AppImage)" \
+            --argjson deb "$([ -f Hablar-Linux-amd64.deb.sig ] && entry Hablar-Linux-amd64.deb || echo null)" \
             '{
               version: $version,
               notes: $notes,
@@ -451,14 +451,14 @@ jobs:
           cat SHA256SUMS
 
       # Ties every artifact to this workflow run and commit:
-      #   gh attestation verify <file> --repo Synapsr/Parler
+      #   gh attestation verify <file> --repo Synapsr/Hablar
       - uses: actions/attest-build-provenance@v4
         with:
           subject-checksums: dist/SHA256SUMS
 
       - uses: softprops/action-gh-release@v2
         with:
-          name: Parler ${{ github.ref_name }}
+          name: Hablar ${{ github.ref_name }}
           generate_release_notes: true
           files: |
             dist/SHA256SUMS
@@ -471,3 +471,4 @@ jobs:
             dist/**/*.AppImage
             dist/**/*.app.tar.gz
             dist/**/*.sig
+

@@ -93,7 +93,7 @@
   "local": {
     "title": "このコンピュータで文字起こし",
     "subtitle": "声がコンピュータの外に出ることはありません。オフラインで使え、無料です。",
-    "tradeoff": "文字起こしにはコンピュータの処理能力を使います。コンピュータが忙しいときは遅くなることがあり、精度は Parler Cloud よりやや劣ります。",
+    "tradeoff": "文字起こしにはコンピュータの処理能力を使います。コンピュータが忙しいときは遅くなることがあり、精度は Hablar Cloud よりやや劣ります。",
     "languagesAll": "すべての言語",
     "languagesEuropean": "ヨーロッパの {n} 言語",
     "languagesCount": "{n} 言語",
@@ -124,12 +124,25 @@
       "disk": "ディスクの空き容量が足りないため、モデルを保存できません。",
       "checksum": "ダウンロードしたファイルが壊れていました。もう一度ダウンロードしてください。",
       "other": "ダウンロードに失敗しました：{detail}"
-    }
+    },
+    "importedTitle": "このコンピューターにあるモデルを使う",
+    "importedHint": "同じモデルを再ダウンロードせず、すでにダウンロードした GGUF モデル (HEX、Handy、自分のファイル) を Hablar に指定します。",
+    "findModels": "このコンピューターのモデルを探す",
+    "searching": "検索中…",
+    "noModelsFound": "ここにモデルファイルは見つかりません。上の欄にファイルのパスを貼り付けてください。",
+    "useThisFile": "このファイルを使う",
+    "inUse": "使用中",
+    "forgetModel": "このファイルを使わない",
+    "importedMissing": "このモデルファイルが見つかりません。別のファイルを選ぶか、Hablar のモデルに戻してください。",
+    "imported": "読み込み済み",
+    "pathPlaceholder": "C:\\path\\to\\model.gguf",
+    "languagesUnknown": "言語不明",
+    "chooseFile": "ファイルを選択…"
   },
   "onboarding": {
     "welcome": {
       "title": "あなたの声を、どこでも文字に",
-      "subtitle": "キーを押したまま自然に話して、離すだけ。メール、チャット、ドキュメント、コードなど、どのアプリにも Parler があなたの言葉を入力します。",
+      "subtitle": "キーを押したまま自然に話して、離すだけ。メール、チャット、ドキュメント、コードなど、どのアプリにも Hablar があなたの言葉を入力します。",
       "start": "はじめる",
       "time": "2分ほどで終わります。",
       "document": "新規メッセージ",
@@ -137,10 +150,10 @@
     },
     "provider": {
       "title": "声を文字にするのは、どのサービス？",
-      "subtitle": "Parler は、これらのサービスにあるご自身のアカウントで動作します。あとからいつでも変更できます。",
+      "subtitle": "Hablar は、これらのサービスにあるご自身のアカウントで動作します。あとからいつでも変更できます。",
       "voice": "あなたの声",
       "text": "テキスト",
-      "cloudTitle": "Parler Cloud ではじめる",
+      "cloudTitle": "Hablar Cloud ではじめる",
       "cloudSubtitle": "設定は不要です。一度サインインすれば、すぐに音声入力できます。ご自身の API キーにはいつでも切り替えられます。",
       "trial": "3日間無料",
       "trialThen": "その後は月額 €8 または年額 €49（税抜）。",
@@ -148,11 +161,11 @@
       "startTrial": "無料体験を始める",
       "ownKey": "自分の API キーやサーバーを使う",
       "local": "このコンピュータで文字起こしする",
-      "useCloud": "代わりに Parler Cloud を使う"
+      "useCloud": "代わりに Hablar Cloud を使う"
     },
     "key": {
       "title": "{provider} に接続",
-      "subtitle": "API キーがあれば、Parler があなたの代わりに {provider} を使えます。キーはこのコンピュータにだけ保存されます。",
+      "subtitle": "API キーがあれば、Hablar があなたの代わりに {provider} を使えます。キーはこのコンピュータにだけ保存されます。",
       "customTitle": "自分のサーバーに接続",
       "customSubtitle": "OpenAI の音声 API に対応したサーバーなら、どれでも使えます。",
       "step1": "{provider} のウェブサイトを開いてサインイン",
@@ -163,17 +176,17 @@
       "checking": "キーを確認しています…",
       "valid": "キーを確認しました",
       "connected": "{provider} に接続しました。",
-      "ready": "Parler の準備ができました。",
+      "ready": "Hablar の準備ができました。",
       "card": "API キー",
       "waiting": "キーを待っています"
     },
     "signIn": {
-      "title": "Parler Cloud にサインイン",
+      "title": "Hablar Cloud にサインイン",
       "subtitle": "キーの作成は不要です。ブラウザが開いたらサインインするだけで、このコンピュータがアカウントに連携されます。"
     },
     "permissions": {
       "title": "聞き取りと入力を許可",
-      "subtitle": "macOS が確認するのは一度だけです。Parler が聞き取るのは、ショートカットを押している間だけです。",
+      "subtitle": "macOS が確認するのは一度だけです。Hablar が聞き取るのは、ショートカットを押している間だけです。",
       "microphone": "マイク",
       "microphoneHint": "話した内容を聞き取るため。",
       "accessibility": "アクセシビリティ",
@@ -195,11 +208,11 @@
       "release": "…離す。"
     },
     "star": {
-      "title": "Parler は無料です",
+      "title": "Hablar は無料です",
       "subtitle": "オープンソースで、使うのに費用はかかりません。お支払いは、ご利用のサービスにその料金で直接行うだけです。",
       "subtitleLocal": "オープンソースで費用はかかりません。このコンピュータでの文字起こしも無料です。",
-      "ask": "お願いはひとつだけです。GitHub でスターをつけてください。ほかの人が Parler を見つけやすくなり、プロジェクトの成長にもつながります。私たちにとって、とても大きな励みになります。",
-      "star": "GitHub で Parler にスターをつける",
+      "ask": "お願いはひとつだけです。GitHub でスターをつけてください。ほかの人が Hablar を見つけやすくなり、プロジェクトの成長にもつながります。私たちにとって、とても大きな励みになります。",
+      "star": "GitHub で Hablar にスターをつける",
       "later": "あとで",
       "thanks": "ありがとうございます！本当に助かります。",
       "button": "Star"
@@ -209,8 +222,8 @@
       "holdToSpeak": "入力欄をクリックしてから、{keys} を押しながら話してください。",
       "pressToSpeak": "入力欄をクリックしてから、{keys} を押して話してください。",
       "placeholder": "ここに言葉が現れます…",
-      "done": "完璧です。Parler の準備ができました。",
-      "finish": "Parler を使いはじめる",
+      "done": "完璧です。Hablar の準備ができました。",
+      "finish": "Hablar を使いはじめる",
       "skip": "今はスキップ",
       "ideas": "話してみる例",
       "idea1": "明日の9時にパン屋さんに電話するって、リマインドして。",
@@ -223,7 +236,7 @@
     "morning": "おはようございます",
     "afternoon": "こんにちは",
     "evening": "こんばんは",
-    "subtitle": "Parler はすべてのアプリで使えます。",
+    "subtitle": "Hablar はすべてのアプリで使えます。",
     "holdToSpeak": "{keys} を押しながら話す",
     "pressToSpeak": "{keys} を押して話す",
     "hint": {
@@ -231,7 +244,8 @@
       "hold": "離すと終了します。",
       "toggle": "もう一度押すと終了します。",
       "paste": "テキストはカーソルの位置に入力されます。",
-      "copy": "テキストはクリップボードにコピーされます。"
+      "copy": "テキストはクリップボードにコピーされます。",
+      "pasteAndCopy": "テキストはカーソルの位置に入力され、クリップボードにもコピーされます。"
     },
     "listening": "聞き取り中…",
     "listeningHint": "Esc を2回押してキャンセル",
@@ -260,11 +274,13 @@
     "unsent": {
       "row": "未送信 · {ago} · {length}",
       "note": "音声は送信されるまで、最長7日間このコンピュータに保存されます。"
-    }
+    },
+    "paste": "もう一度貼り付け",
+    "pasteFailed": "貼り付けに失敗"
   },
   "vocabulary": {
     "title": "辞書",
-    "hint": "Parler に正しく書いてほしい名前、ブランド名、専門用語です。音声入力のときにヒントとして渡されます。",
+    "hint": "Hablar に正しく書いてほしい名前、ブランド名、専門用語です。音声入力のときにヒントとして渡されます。",
     "placeholder": "単語や名前を追加…",
     "add": "追加",
     "remove": "{word} を削除",
@@ -288,13 +304,13 @@
     "modelMissing": "このコンピュータで文字起こしするモデルが、まだダウンロードされていません。音声入力するにはダウンロードしてください。",
     "localFailed": "このコンピュータでの文字起こしに失敗しました：{detail}",
     "microphone": "マイクを使用できませんでした：{detail}",
-    "microphoneDenied": "Parler にマイクへのアクセスが許可されていません。音声入力するには、プライバシー設定で許可してください。",
-    "noSound": "マイクから音が届きませんでした。ミュートになっていないか、Parler にマイクへのアクセスが許可されているかを確認してください。",
-    "needsAccessibility": "Parler があなたの代わりに入力するには、アクセシビリティへのアクセスが必要です。テキストはクリップボードにあるので、⌘V で貼り付けてください。",
+    "microphoneDenied": "Hablar にマイクへのアクセスが許可されていません。音声入力するには、プライバシー設定で許可してください。",
+    "noSound": "マイクから音が届きませんでした。ミュートになっていないか、Hablar にマイクへのアクセスが許可されているかを確認してください。",
+    "needsAccessibility": "Hablar があなたの代わりに入力するには、アクセシビリティへのアクセスが必要です。テキストはクリップボードにあるので、⌘V で貼り付けてください。",
     "noClipboard": "このシステムではクリップボードを使用できません。",
     "pasteFailed": "貼り付けに失敗しました（{detail}）。テキストはクリップボードにあります。",
     "shortcut": "{shortcut} はほかのアプリで使われています。別のショートカットを選んでください。",
-    "singleKey": "ショートカットキーを聞き取るには、Parler にアクセシビリティへのアクセスが必要です。システム設定でオンにしてください。許可されるとすぐにキーが使えます。",
+    "singleKey": "ショートカットキーを聞き取るには、Hablar にアクセシビリティへのアクセスが必要です。システム設定でオンにしてください。許可されるとすぐにキーが使えます。",
     "retry": "もう一度試す",
     "openSettings": "設定を開く",
     "openAccessibility": "アクセシビリティ設定を開く",
@@ -303,9 +319,9 @@
   "overlay": {
     "empty": "音声なし",
     "error": "問題が発生しました",
-    "unknownProvider": "Parler を設定",
+    "unknownProvider": "Hablar を設定",
     "missingApiKey": "API キーがありません",
-    "missingBaseUrl": "Parler を設定",
+    "missingBaseUrl": "Hablar を設定",
     "unauthorized": "API キーが無効です",
     "rateLimited": "レート制限中",
     "offline": "オフライン",
@@ -321,7 +337,8 @@
     "microphone": "マイクが使えません",
     "microphoneDenied": "マイクが許可されていません",
     "noSound": "マイクから音が届きません",
-    "escapeAgain": "もう一度 Esc でキャンセル"
+    "escapeAgain": "もう一度 Esc でキャンセル",
+    "cleanupFailed": "整える処理に失敗"
   },
   "settings": {
     "title": "設定",
@@ -355,14 +372,18 @@
         "rightCommand": "右 ⌘ Command",
         "rightOption": "右 ⌥ Option",
         "rightControl": "右 ⌃ Control",
-        "custom": "カスタムショートカット…"
+        "custom": "カスタムショートカット…",
+        "rightShift": "右Shift",
+        "capsLock": "Caps Lock",
+        "rightAlt": "右Alt",
+        "rightCtrl": "右Ctrl"
       },
       "caps": {
         "rightCommand": "右 ⌘",
         "rightOption": "右 ⌥",
         "rightControl": "右 ⌃"
       },
-      "globeHint": "macOS も 🌐 キーが押されるたびに反応します（絵文字、入力ソース、または音声入力）。Parler に任せるには、キーボード設定で「🌐キーを押して」を「何もしない」に設定してください。",
+      "globeHint": "macOS も 🌐 キーが押されるたびに反応します（絵文字、入力ソース、または音声入力）。Hablar に任せるには、キーボード設定で「🌐キーを押して」を「何もしない」に設定してください。",
       "openKeyboard": "キーボード設定を開く",
       "singleKeyHint": "⌘C や fn ← のような組み合わせでは、音声入力は始まりません。",
       "invalid": "{modifiers} などの修飾キーを加えてください。",
@@ -374,11 +395,12 @@
       "smartHint": "押したまま話すか、1回押して開始し、もう1回押して停止します。",
       "holdHint": "ショートカットを押している間だけ録音します。",
       "toggleHint": "押すと開始、もう一度押すと停止します。",
-      "wayland": "Wayland では、グローバルショートカットはデスクトップ環境で設定します。コマンド {command} にショートカットを割り当ててください。"
+      "wayland": "Wayland では、グローバルショートカットはデスクトップ環境で設定します。コマンド {command} にショートカットを割り当ててください。",
+      "singleKeyHintWin": "他のキーと組み合わせると読み取りは始まりません。管理者として実行中のアプリにフォーカスがあるときは動きません。"
     },
     "microphone": {
       "title": "マイク",
-      "description": "Parler が聞き取りに使うマイクです。",
+      "description": "Hablar が聞き取りに使うマイクです。",
       "default": "システムのデフォルト"
     },
     "output": {
@@ -387,7 +409,9 @@
       "paste": "入力する",
       "copy": "コピーする",
       "pasteHint": "カーソルの位置に入力し、そのあとクリップボードを元に戻します。",
-      "copyHint": "クリップボードに入れるので、ご自身で貼り付けてください。"
+      "copyHint": "クリップボードに入れるので、ご自身で貼り付けてください。",
+      "pasteAndCopy": "入力してコピー",
+      "pasteAndCopyHint": "カーソルの位置に入力し、クリップボードにも残すので、もう一度貼り付けられます。"
     },
     "general": {
       "title": "一般",
@@ -397,7 +421,7 @@
       "muteAudio": "音声入力中は消音",
       "muteAudioHint": "話している間は音楽や動画の音を消し、終わると元に戻します。",
       "autostart": "ログイン時に開く",
-      "autostartHint": "Parler はメニューバーで静かに待機します。",
+      "autostartHint": "Hablar はメニューバーで静かに待機します。",
       "theme": "外観",
       "theme_system": "自動",
       "theme_light": "ライト",
@@ -414,7 +438,7 @@
         "open": "問題がありますか？ログを送信",
         "placeholder": "何が起きましたか？（任意）",
         "placeholderEmail": "何が起きましたか？返信をご希望の場合は、メールアドレスも入力してください。",
-        "privacy": "送信されるのは、Parler のバージョン、お使いのシステム、技術ログです。音声入力の内容や API キーは含まれません。",
+        "privacy": "送信されるのは、Hablar のバージョン、お使いのシステム、技術ログです。音声入力の内容や API キーは含まれません。",
         "replyTo": "返信は {email} にお送りします。",
         "send": "送信",
         "sending": "送信中…",
@@ -423,31 +447,50 @@
         "tooMany": "この1時間に、すでに何件かのログが送信されています。しばらくしてから、もう一度お試しください。",
         "showFile": "ファイルを表示"
       }
+    },
+    "cleanup": {
+      "title": "文字起こしを整える (AI)",
+      "description": "任意: 文字起こし後、クラウドの言語モデルがフィラーを除き、句読点を直します。",
+      "enabled": "読み取りを整える",
+      "enabledHint": "設定するまでオフです。文字起こしは下のモデルに送られます。",
+      "privacy": "これをオンにすると、文字起こしは選んだサービスへ送られ、このコンピューターを離れます。Hablar 自体は何も収集しません。",
+      "baseUrl": "API アドレス",
+      "baseUrlHint": "OpenAI 互換、/chat/completions なし: https://api.openai.com/v1、https://api.groq.com/openai/v1…",
+      "model": "モデル",
+      "modelHint": "文章を整えるチャットモデル (gpt-4o-mini、llama-3.3-70b-versatile など)。",
+      "apiKey": "API キー",
+      "apiKeyHint": "文字起こしのキーと同じく、このコンピューターに保存されます。",
+      "apiKeyPlaceholder": "sk-…",
+      "testResult": "整えた結果: {text}",
+      "prompt": "指示",
+      "promptHint": "モデルに毎回伝える指示。空欄なら既定の指示を使います。",
+      "promptPlaceholder": "この読み取りを整える…"
     }
   },
   "updates": {
-    "available": "Parler {version} が利用できます。",
+    "available": "Hablar {version} が利用できます。",
     "update": "アップデート",
-    "downloading": "Parler {version} をダウンロードしています…",
-    "waiting": "この音声入力が終わったら、Parler {version} をインストールします。",
+    "downloading": "Hablar {version} をダウンロードしています…",
+    "waiting": "この音声入力が終わったら、Hablar {version} をインストールします。",
     "restarting": "アップデートを完了するために再起動しています…",
     "check": "アップデートを確認",
     "checking": "確認しています…",
-    "upToDate": "Parler は最新です。",
+    "upToDate": "Hablar は最新です。",
     "offline": "アップデートサーバーに接続できませんでした。接続を確認して、もう一度お試しください。",
-    "unsupported": "この Parler は自動でアップデートできません。ウェブサイトから新しいバージョンをダウンロードしてください。",
-    "signature": "このアップデートには Parler の署名がないため、インストールしませんでした。",
+    "unsupported": "この Hablar は自動でアップデートできません。ウェブサイトから新しいバージョンをダウンロードしてください。",
+    "signature": "このアップデートには Hablar の署名がないため、インストールしませんでした。",
     "failed": "アップデートをインストールできませんでした：{detail}",
-    "disabled": "このシステムでは、アップデートは Parler の外で管理されています。",
+    "disabled": "このシステムでは、アップデートは Hablar の外で管理されています。",
     "whatsNew": "新機能"
   },
   "tray": {
-    "open": "Parler を開く",
+    "open": "Hablar を開く",
     "toggle": "音声入力を開始/停止",
     "copyLast": "最後の文字起こしをコピー",
     "history": "履歴…",
-    "quit": "Parler を終了",
-    "update": "Parler {version} にアップデート",
-    "updating": "Parler {version} にアップデート中…"
+    "quit": "Hablar を終了",
+    "update": "Hablar {version} にアップデート",
+    "updating": "Hablar {version} にアップデート中…",
+    "pasteLast": "最後のテキストを貼り付け"
   }
 }

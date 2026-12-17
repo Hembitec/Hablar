@@ -1,4 +1,4 @@
-// Parler Cloud's account, in words the interface can show.
+// Hablar Cloud's account, in words the interface can show.
 import type { Params } from "../i18n";
 import type { CloudAccount } from "./api";
 import { formatDuration } from "./insights";

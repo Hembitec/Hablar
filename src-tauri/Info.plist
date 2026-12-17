@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
     <key>NSMicrophoneUsageDescription</key>
-    <string>Parler listens to your voice while you hold the dictation shortcut, then turns it into text.</string>
+    <string>Hablar listens to your voice while you hold the dictation shortcut, then turns it into text.</string>
     <key>LSApplicationCategoryType</key>
     <string>public.app-category.productivity</string>
 </dict>

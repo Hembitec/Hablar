@@ -14,7 +14,7 @@ import { useKeycaps } from "../components/useKeycaps";
 import { api, type Problem } from "../lib/api";
 import { formatDuration, minutesSaved, wordsPerMinute } from "../lib/insights";
 import { describeProblem, isMicrophoneProblem } from "../lib/problems";
-import { useParler } from "../state";
+import { useHablar } from "../state";
 import { Banner, Button, FlowPill, Keycaps, PageHeader, Stat } from "../ui";
 
 /** Dictations shown on the home page. */
@@ -50,7 +50,7 @@ export function Home({
 /** The one thing to remember, on an ink card. */
 function Hero() {
   const { t, locale } = useT();
-  const { settings, status } = useParler();
+  const { settings, status } = useHablar();
   const keys = useKeycaps()(settings.shortcut);
 
   let title;
@@ -97,7 +97,7 @@ function Hero() {
  * since then, said once in place of a problem the microphone was behind.
  */
 function Problems({ openSettings, local }: { openSettings: () => void; local: LocalModels }) {
-  const { status, microphone } = useParler();
+  const { status, microphone } = useHablar();
   if (status.state !== "idle") return null;
   const denied = microphone === "denied";
   let last = status.problem;
@@ -137,7 +137,7 @@ function ProblemBanner({
   local: LocalModels;
 }) {
   const { t, locale } = useT();
-  const { info, cloud } = useParler();
+  const { info, cloud } = useHablar();
   const problem = describeProblem(shown, t("providers.customName"), locale);
   // The account knows the plan page best; the error knows it too.
   const manageUrl = problem.manageUrl && (cloud.account?.manageUrl ?? problem.manageUrl);
@@ -194,8 +194,8 @@ function ProblemBanner({
   );
 }
 
-/** A newer Parler, quietly offered; the download and restart follow here. */
-const RELEASES = "https://github.com/Synapsr/Parler/releases";
+/** A newer Hablar, quietly offered; the download and restart follow here. */
+const RELEASES = "https://github.com/Synapsr/Hablar/releases";
 
 function UpdateBanner() {
   const { t } = useT();
@@ -274,7 +274,7 @@ function UpdateBanner() {
 
 function Stats() {
   const { t, locale } = useT();
-  const { stats } = useParler();
+  const { stats } = useHablar();
   const number = new Intl.NumberFormat(locale);
   const speed = wordsPerMinute(stats);
   return (
@@ -289,7 +289,7 @@ function Stats() {
 /** The last few dictations; the History page has them all. */
 function Recent({ openHistory }: { openHistory: () => void }) {
   const { t } = useT();
-  const { history } = useParler();
+  const { history } = useHablar();
 
   return (
     <section className="rise mt-3 flex flex-col gap-3" style={{ animationDelay: "180ms" }}>

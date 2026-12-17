@@ -93,7 +93,7 @@
   "local": {
     "title": "Bu bilgisayarda yazıya dökme",
     "subtitle": "Sesiniz bilgisayarınızdan hiç çıkmaz. Çevrimdışı çalışır ve ücretsizdir.",
-    "tradeoff": "Yazıya dökme, bilgisayarınızın gücünü kullanır: bilgisayar meşgulken daha yavaş olabilir ve Parler Cloud'dan biraz daha az isabetlidir.",
+    "tradeoff": "Yazıya dökme, bilgisayarınızın gücünü kullanır: bilgisayar meşgulken daha yavaş olabilir ve Hablar Cloud'dan biraz daha az isabetlidir.",
     "languagesAll": "Tüm diller",
     "languagesEuropean": "{n} Avrupa dili",
     "languagesCount": "{n} dil",
@@ -113,7 +113,7 @@
     "use": "{model} modelini kullan",
     "vocabularyIgnored": "{model} modeli sözlüğü kullanmaz. Sözlüğü kullanmak için ayarlardan {other} modelini seçin.",
     "homeDownloading": "{model} modeli indiriliyor…",
-    "homeMissing": "Parler'in bu bilgisayarda dikte edebilmesi için {model} modeli gerekiyor ({size}).",
+    "homeMissing": "Hablar'in bu bilgisayarda dikte edebilmesi için {model} modeli gerekiyor ({size}).",
     "tryDownloading": "{model} modeli hâlâ indiriliyor. Hazır olur olmaz deneyebilirsiniz.",
     "scene": {
       "offline": "Çevrimdışı çalışır",
@@ -124,12 +124,25 @@
       "disk": "Diskte model için yeterli boş alan yok.",
       "checksum": "İndirilen dosya bozuktu. Yeniden indirin.",
       "other": "İndirme başarısız oldu: {detail}"
-    }
+    },
+    "importedTitle": "Bu bilgisayarda zaten olan bir modeli kullan",
+    "importedHint": "Aynı modeli yeniden indirmek yerine Hablar'i zaten indirdiğin bir GGUF modeline yönlendir (HEX, Handy veya kendi dosyan).",
+    "findModels": "Bu bilgisayardaki modelleri bul",
+    "searching": "Aranıyor…",
+    "noModelsFound": "Burada model dosyası bulunamadı. Yukarıya bir dosya yolu yapıştır.",
+    "useThisFile": "Bu dosyayı kullan",
+    "inUse": "Kullanılıyor",
+    "forgetModel": "Bu dosyayı kullanmayı bırak",
+    "importedMissing": "Bu model dosyası kaybolmuş. Başka bir dosya seç veya Hablar'in kendi modeline dön.",
+    "imported": "İçe aktarıldı",
+    "pathPlaceholder": "C:\\yol\\model.gguf",
+    "languagesUnknown": "diller bilinmiyor",
+    "chooseFile": "Dosya seç…"
   },
   "onboarding": {
     "welcome": {
       "title": "Sesiniz, her yerde yazıya dönüşür.",
-      "subtitle": "Bir tuşu basılı tutun, doğal konuşun, bırakın. Parler sözlerinizi her uygulamaya yazar: e-posta, sohbet, belge, kod.",
+      "subtitle": "Bir tuşu basılı tutun, doğal konuşun, bırakın. Hablar sözlerinizi her uygulamaya yazar: e-posta, sohbet, belge, kod.",
       "start": "Başlayalım",
       "time": "Yaklaşık iki dakika sürer.",
       "document": "Yeni mesaj",
@@ -137,10 +150,10 @@
     },
     "provider": {
       "title": "Sesinizi kim yazıya dökecek?",
-      "subtitle": "Parler, bu hizmetlerden birindeki kendi hesabınızla çalışır. İstediğiniz zaman değiştirebilirsiniz.",
+      "subtitle": "Hablar, bu hizmetlerden birindeki kendi hesabınızla çalışır. İstediğiniz zaman değiştirebilirsiniz.",
       "voice": "Sesiniz",
       "text": "Metniniz",
-      "cloudTitle": "Parler Cloud ile başlayın",
+      "cloudTitle": "Hablar Cloud ile başlayın",
       "cloudSubtitle": "Ayarlanacak bir şey yok: bir kez oturum açın ve dikte edin. İstediğiniz zaman kendi API anahtarınıza geçebilirsiniz.",
       "trial": "3 gün ücretsiz",
       "trialThen": "Ardından KDV hariç aylık €8 veya yıllık €49.",
@@ -148,11 +161,11 @@
       "startTrial": "Ücretsiz denemeyi başlat",
       "ownKey": "Kendi API anahtarımı veya sunucumu kullan",
       "local": "Bu bilgisayarda yazıya dök",
-      "useCloud": "Bunun yerine Parler Cloud kullan"
+      "useCloud": "Bunun yerine Hablar Cloud kullan"
     },
     "key": {
       "title": "{provider} hesabınızı bağlayın",
-      "subtitle": "Bu API anahtarıyla Parler, {provider} hizmetini sizin adınıza kullanır. Anahtar bu bilgisayarda kalır.",
+      "subtitle": "Bu API anahtarıyla Hablar, {provider} hizmetini sizin adınıza kullanır. Anahtar bu bilgisayarda kalır.",
       "customTitle": "Sunucunuzu bağlayın",
       "customSubtitle": "OpenAI ses API'sini destekleyen her sunucu çalışır.",
       "step1": "{provider} sitesine gidin ve giriş yapın",
@@ -163,17 +176,17 @@
       "checking": "Anahtarınız kontrol ediliyor…",
       "valid": "Anahtar doğrulandı",
       "connected": "{provider} bağlandı.",
-      "ready": "Parler dikte etmeye hazır.",
+      "ready": "Hablar dikte etmeye hazır.",
       "card": "API anahtarı",
       "waiting": "Anahtarınız bekleniyor"
     },
     "signIn": {
-      "title": "Parler Cloud'da oturum açın",
+      "title": "Hablar Cloud'da oturum açın",
       "subtitle": "Oluşturulacak anahtar yok: tarayıcınız açılır, oturum açarsınız ve bu bilgisayar hesabınıza bağlanır."
     },
     "permissions": {
-      "title": "Parler duysun ve yazsın",
-      "subtitle": "macOS bunu yalnızca bir kez sorar. Parler yalnızca kısayolu basılı tuttuğunuz sürece dinler.",
+      "title": "Hablar duysun ve yazsın",
+      "subtitle": "macOS bunu yalnızca bir kez sorar. Hablar yalnızca kısayolu basılı tuttuğunuz sürece dinler.",
       "microphone": "Mikrofon",
       "microphoneHint": "Söylediklerinizi duymak için.",
       "accessibility": "Erişilebilirlik",
@@ -189,16 +202,16 @@
       "pressSentence": "{keys} tuşuna basın, konuşun, sonra yeniden basın.",
       "choose": "Başka bir tuş seç",
       "globe": "macOS da 🌐 tuşuna tepki verir: “Hiçbir Şey Yapma” olarak ayarlayın.",
-      "access": "Bu tuşu duyabilmek için Parler, Erişilebilirlik iznine ihtiyaç duyar.",
+      "access": "Bu tuşu duyabilmek için Hablar, Erişilebilirlik iznine ihtiyaç duyar.",
       "hold": "Basılı tutun…",
       "speak": "…konuşun…",
       "release": "…bırakın."
     },
     "star": {
-      "title": "Parler ücretsiz",
+      "title": "Hablar ücretsiz",
       "subtitle": "Açık kaynaklıdır ve kullanmak hiçbir şeye mal olmaz. Yalnızca seçtiğiniz hizmete, onun fiyatları üzerinden doğrudan ödeme yaparsınız.",
       "subtitleLocal": "Açık kaynaklıdır ve hiçbir şeye mal olmaz; bu bilgisayarda yazıya dökmek de ücretsizdir.",
-      "ask": "Sizden tek bir şey istiyoruz: GitHub'da bir yıldız. Böylece başkaları da Parler'den haberdar olur ve proje büyür. Bizim için çok değerli.",
+      "ask": "Sizden tek bir şey istiyoruz: GitHub'da bir yıldız. Böylece başkaları da Hablar'den haberdar olur ve proje büyür. Bizim için çok değerli.",
       "star": "GitHub'da yıldız ver",
       "later": "Belki sonra",
       "thanks": "Teşekkürler! Gerçekten çok yardımcı oluyor.",
@@ -209,7 +222,7 @@
       "holdToSpeak": "Kutuya tıklayın, sonra {keys} tuşunu basılı tutun ve konuşun.",
       "pressToSpeak": "Kutuya tıklayın, sonra {keys} tuşuna basın ve konuşun.",
       "placeholder": "Sözleriniz burada görünecek…",
-      "done": "Harika. Parler hazır.",
+      "done": "Harika. Hablar hazır.",
       "finish": "Kullanmaya başla",
       "skip": "Şimdilik geç",
       "ideas": "Şunu söylemeyi deneyin",
@@ -223,7 +236,7 @@
     "morning": "Günaydın",
     "afternoon": "İyi günler",
     "evening": "İyi akşamlar",
-    "subtitle": "Parler tüm uygulamalarınızda hazır.",
+    "subtitle": "Hablar tüm uygulamalarınızda hazır.",
     "holdToSpeak": "{keys} tuşunu basılı tutun *ve konuşun*",
     "pressToSpeak": "{keys} tuşuna basın *ve konuşun*",
     "hint": {
@@ -231,7 +244,8 @@
       "hold": "Bitirmek için bırakın.",
       "toggle": "Bitirmek için yeniden basın.",
       "paste": "Metin, imlecin olduğu yere yazılır.",
-      "copy": "Metin panoya kopyalanır."
+      "copy": "Metin panoya kopyalanır.",
+      "pasteAndCopy": "Metin imlecin olduğu yere yazılır ve panoya kopyalanır."
     },
     "listening": "Dinliyorum…",
     "listeningHint": "İptal etmek için iki kez Esc",
@@ -260,7 +274,9 @@
     "unsent": {
       "row": "Gönderilmedi · {ago} · {length}",
       "note": "Ses kaydı, gönderilene kadar en fazla 7 gün bu bilgisayarda kalır."
-    }
+    },
+    "paste": "Tekrar yapıştır",
+    "pasteFailed": "Yapıştırılamadı"
   },
   "vocabulary": {
     "title": "Sözlük",
@@ -288,13 +304,13 @@
     "modelMissing": "Bu bilgisayarda yazıya döken model henüz indirilmedi. Dikte etmek için modeli indirin.",
     "localFailed": "Bu bilgisayarda yazıya dökme başarısız oldu: {detail}",
     "microphone": "Mikrofon kullanılamadı: {detail}",
-    "microphoneDenied": "Parler'in mikrofonu kullanma izni yok. Dikte etmek için gizlilik ayarlarından izin verin.",
-    "noSound": "Parler mikrofondan hiç ses alamadı: mikrofonun sessize alınmadığını ve Parler'in onu kullanma izni olduğunu kontrol edin.",
-    "needsAccessibility": "Sizin yerinize yazabilmek için Parler, Erişilebilirlik iznine ihtiyaç duyar. Metniniz panoda: ⌘V ile yapıştırın.",
+    "microphoneDenied": "Hablar'in mikrofonu kullanma izni yok. Dikte etmek için gizlilik ayarlarından izin verin.",
+    "noSound": "Hablar mikrofondan hiç ses alamadı: mikrofonun sessize alınmadığını ve Hablar'in onu kullanma izni olduğunu kontrol edin.",
+    "needsAccessibility": "Sizin yerinize yazabilmek için Hablar, Erişilebilirlik iznine ihtiyaç duyar. Metniniz panoda: ⌘V ile yapıştırın.",
     "noClipboard": "Bu sistemde pano kullanılamıyor.",
     "pasteFailed": "Yapıştırma başarısız oldu ({detail}). Metniniz panoda.",
     "shortcut": "{shortcut} başka bir uygulama tarafından kullanılıyor. Başka bir kısayol seçin.",
-    "singleKey": "Kısayol tuşunuzu dinleyebilmek için Parler, Erişilebilirlik iznine ihtiyaç duyar. Sistem Ayarları'nda açın: izin verilir verilmez tuş çalışır.",
+    "singleKey": "Kısayol tuşunuzu dinleyebilmek için Hablar, Erişilebilirlik iznine ihtiyaç duyar. Sistem Ayarları'nda açın: izin verilir verilmez tuş çalışır.",
     "retry": "Yeniden dene",
     "openSettings": "Ayarları aç",
     "openAccessibility": "Erişilebilirlik ayarlarını aç",
@@ -321,7 +337,8 @@
     "microphone": "Mikrofon kullanılamıyor",
     "microphoneDenied": "Mikrofon izni yok",
     "noSound": "Mikrofondan ses gelmiyor",
-    "escapeAgain": "İptal için yeniden Esc"
+    "escapeAgain": "İptal için yeniden Esc",
+    "cleanupFailed": "Temizleme başarısız"
   },
   "settings": {
     "title": "Ayarlar",
@@ -355,14 +372,18 @@
         "rightCommand": "Sağ ⌘ Komut",
         "rightOption": "Sağ ⌥ Seçenek",
         "rightControl": "Sağ ⌃ Kontrol",
-        "custom": "Özel kısayol…"
+        "custom": "Özel kısayol…",
+        "rightShift": "Sağ Shift",
+        "capsLock": "Caps Lock",
+        "rightAlt": "Sağ Alt",
+        "rightCtrl": "Sağ Ctrl"
       },
       "caps": {
         "rightCommand": "Sağ ⌘",
         "rightOption": "Sağ ⌥",
         "rightControl": "Sağ ⌃"
       },
-      "globeHint": "macOS da 🌐 tuşuna her basışta bir işlem yapar (emoji, giriş kaynağı veya Dikte). Tuşu yalnızca Parler kullansın istiyorsanız Klavye ayarlarında “🌐 tuşuna basıldığında” seçeneğini “Hiçbir Şey Yapma” olarak ayarlayın.",
+      "globeHint": "macOS da 🌐 tuşuna her basışta bir işlem yapar (emoji, giriş kaynağı veya Dikte). Tuşu yalnızca Hablar kullansın istiyorsanız Klavye ayarlarında “🌐 tuşuna basıldığında” seçeneğini “Hiçbir Şey Yapma” olarak ayarlayın.",
       "openKeyboard": "Klavye ayarlarını aç",
       "singleKeyHint": "⌘C veya fn ← gibi başka bir tuşla birlikte kullanıldığında dikteyi başlatmaz.",
       "invalid": "{modifiers} gibi bir değiştirici tuş ekleyin.",
@@ -374,11 +395,12 @@
       "smartHint": "Konuşmak için basılı tutun ya da başlatmak için bir kez, durdurmak için bir kez daha basın.",
       "holdHint": "Kısayolu basılı tuttuğunuz sürece kaydeder.",
       "toggleHint": "Başlatmak için basın, durdurmak için yeniden basın.",
-      "wayland": "Wayland'de genel kısayollar masaüstü ortamınıza bağlıdır: {command} komutuna bir kısayol atayın."
+      "wayland": "Wayland'de genel kısayollar masaüstü ortamınıza bağlıdır: {command} komutuna bir kısayol atayın.",
+      "singleKeyHintWin": "Başka bir tuşla birlikte kullanıldığında dikte başlatmaz. Yönetici olarak çalışan bir uygulama odaktayken çalışmaz."
     },
     "microphone": {
       "title": "Mikrofon",
-      "description": "Parler bu mikrofonu dinler.",
+      "description": "Hablar bu mikrofonu dinler.",
       "default": "Sistem varsayılanı"
     },
     "output": {
@@ -387,7 +409,9 @@
       "paste": "Yaz",
       "copy": "Kopyala",
       "pasteHint": "İmlecin olduğu yere yazılır; panonuz ardından eski haline döner.",
-      "copyHint": "Panoya kopyalanır, istediğiniz yere yapıştırırsınız."
+      "copyHint": "Panoya kopyalanır, istediğiniz yere yapıştırırsınız.",
+      "pasteAndCopy": "Yaz ve kopyala",
+      "pasteAndCopyHint": "İmlecin olduğu yere yazılır ve panoda bırakılır, tekrar yapıştırmaya hazır."
     },
     "general": {
       "title": "Genel",
@@ -397,7 +421,7 @@
       "muteAudio": "Dikte sırasında sesi kapat",
       "muteAudioHint": "Siz konuşurken müzik ve videolar susar, sonra geri gelir.",
       "autostart": "Oturum açınca başlat",
-      "autostartHint": "Parler, menü çubuğunda sessizce bekler.",
+      "autostartHint": "Hablar, menü çubuğunda sessizce bekler.",
       "theme": "Görünüm",
       "theme_system": "Sistem",
       "theme_light": "Açık",
@@ -414,7 +438,7 @@
         "open": "Bir sorun mu var? Günlüğü gönder",
         "placeholder": "Ne oldu? (isteğe bağlı)",
         "placeholderEmail": "Ne oldu? Yanıt almak isterseniz e-posta adresinizi ekleyin.",
-        "privacy": "Parler sürümünü, sistem bilgilerinizi ve teknik günlüğü gönderir. Dikteleriniz ve anahtarlarınız asla dahil edilmez.",
+        "privacy": "Hablar sürümünü, sistem bilgilerinizi ve teknik günlüğü gönderir. Dikteleriniz ve anahtarlarınız asla dahil edilmez.",
         "replyTo": "{email} adresine yanıt vereceğiz.",
         "send": "Gönder",
         "sending": "Gönderiliyor…",
@@ -423,31 +447,50 @@
         "tooMany": "Son bir saatte günlük zaten birkaç kez gönderildi. Daha sonra yeniden deneyin.",
         "showFile": "Dosyayı göster"
       }
+    },
+    "cleanup": {
+      "title": "Transkripti temizle (AI)",
+      "description": "İsteğe bağlı: transkripsiyondan sonra bulut dil modeli dolgu sözcükleri kaldırıp noktalama işaretlerini düzeltebilir.",
+      "enabled": "Diktelerimi temizle",
+      "enabledHint": "Ayarlanana kadar kapalı. Her transkript aşağıdaki modele gönderilir.",
+      "privacy": "Bu açıkken transkript, seçtiğin hizmete gitmek üzere bu bilgisayardan ayrılır. Hablar'in kendisi hâlâ hiçbir şey toplamaz.",
+      "baseUrl": "API adresi",
+      "baseUrlHint": "OpenAI uyumlu, /chat/completions olmadan: https://api.openai.com/v1, https://api.groq.com/openai/v1…",
+      "model": "Model",
+      "modelHint": "Metni temizleyen sohbet modeli, örneğin gpt-4o-mini veya llama-3.3-70b-versatile.",
+      "apiKey": "API anahtarı",
+      "apiKeyHint": "Transkripsiyon anahtarların gibi bu bilgisayarda saklanır.",
+      "apiKeyPlaceholder": "sk-…",
+      "testResult": "Temizlenmiş: {text}",
+      "prompt": "Talimat",
+      "promptHint": "Modelin her transkriptle ne yapacağı. Varsayılan için boş bırak.",
+      "promptPlaceholder": "Bu dikteyi temizle…"
     }
   },
   "updates": {
-    "available": "Parler {version} kullanıma sunuldu.",
+    "available": "Hablar {version} kullanıma sunuldu.",
     "update": "Güncelle",
-    "downloading": "Parler {version} indiriliyor…",
-    "waiting": "Parler {version}, bu dikte bittiğinde yüklenecek.",
+    "downloading": "Hablar {version} indiriliyor…",
+    "waiting": "Hablar {version}, bu dikte bittiğinde yüklenecek.",
     "restarting": "Güncellemeyi tamamlamak için yeniden başlatılıyor…",
     "check": "Güncellemeleri denetle",
     "checking": "Denetleniyor…",
-    "upToDate": "Parler güncel.",
+    "upToDate": "Hablar güncel.",
     "offline": "Güncelleme sunucusuna ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.",
-    "unsupported": "Bu Parler kopyası kendini güncelleyemez. Yeni sürümü web sitesinden indirin.",
-    "signature": "Güncelleme Parler tarafından imzalanmadığı için yüklenmedi.",
+    "unsupported": "Bu Hablar kopyası kendini güncelleyemez. Yeni sürümü web sitesinden indirin.",
+    "signature": "Güncelleme Hablar tarafından imzalanmadığı için yüklenmedi.",
     "failed": "Güncelleme yüklenemedi: {detail}",
-    "disabled": "Bu sistemde güncellemeler Parler dışında yönetiliyor.",
+    "disabled": "Bu sistemde güncellemeler Hablar dışında yönetiliyor.",
     "whatsNew": "Yenilikler"
   },
   "tray": {
-    "open": "Parler penceresini aç",
+    "open": "Hablar penceresini aç",
     "toggle": "Dikteyi başlat veya durdur",
     "copyLast": "Son dikteyi kopyala",
     "history": "Geçmiş…",
-    "quit": "Parler'den çık",
-    "update": "Parler {version} sürümüne güncelle",
-    "updating": "Parler {version} sürümüne güncelleniyor…"
+    "quit": "Hablar'den çık",
+    "update": "Hablar {version} sürümüne güncelle",
+    "updating": "Hablar {version} sürümüne güncelleniyor…",
+    "pasteLast": "Son metni yapıştır"
   }
 }

@@ -1,12 +1,12 @@
-name: Bug report
-description: Something in Parler doesn't work as it should.
+﻿name: Bug report
+description: Something in Hablar doesn't work as it should.
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to report this. Please search the [existing issues](https://github.com/Synapsr/Parler/issues) first.
-        **Security problem?** Don't post it here: email parler@synapsr.io (see [SECURITY.md](https://github.com/Synapsr/Parler/blob/main/SECURITY.md)).
+        Thanks for taking the time to report this. Please search the [existing issues](https://github.com/Synapsr/Hablar/issues) first.
+        **Security problem?** Don't post it here: email hablar@synapsr.io (see [SECURITY.md](https://github.com/Synapsr/Hablar/blob/main/SECURITY.md)).
         **Never paste an API key.**
 
   - type: textarea
@@ -24,16 +24,16 @@ body:
     attributes:
       label: Steps to reproduce
       placeholder: |
-        1. Open …
-        2. Hold the shortcut and say …
-        3. …
+        1. Open â€¦
+        2. Hold the shortcut and say â€¦
+        3. â€¦
     validations:
       required: true
 
   - type: input
     id: version
     attributes:
-      label: Parler version
+      label: Hablar version
       description: Shown at the bottom of the sidebar, e.g. 0.1.0. If you built from source, the commit.
       placeholder: "0.1.0"
     validations:
@@ -56,7 +56,7 @@ body:
     attributes:
       label: OS version
       description: And, on Linux, your distribution and desktop.
-      placeholder: "macOS 15.4, Windows 11 24H2, Ubuntu 24.04 with GNOME…"
+      placeholder: "macOS 15.4, Windows 11 24H2, Ubuntu 24.04 with GNOMEâ€¦"
     validations:
       required: true
 
@@ -84,7 +84,7 @@ body:
     id: shortcut-mode
     attributes:
       label: Shortcut behaviour
-      description: Settings → Shortcut.
+      description: Settings â†’ Shortcut.
       options:
         - Smart (default)
         - Hold
@@ -96,17 +96,17 @@ body:
     attributes:
       label: App you were dictating into
       description: If the problem is about pasting or focus.
-      placeholder: "Slack, VS Code, Chrome, Terminal…"
+      placeholder: "Slack, VS Code, Chrome, Terminalâ€¦"
 
   - type: textarea
     id: logs
     attributes:
       label: Logs
       description: |
-        Optional but very helpful. Parler writes a log file to:
-        - macOS: `~/Library/Logs/app.synapsr.parler/`
-        - Windows: `%LOCALAPPDATA%\app.synapsr.parler\logs\`
-        - Linux: `~/.local/share/app.synapsr.parler/logs/`
+        Optional but very helpful. Hablar writes a log file to:
+        - macOS: `~/Library/Logs/app.synapsr.hablar/`
+        - Windows: `%LOCALAPPDATA%\app.synapsr.hablar\logs\`
+        - Linux: `~/.local/share/app.synapsr.hablar/logs/`
 
         API keys are never logged, but check for anything private before pasting.
       render: text
@@ -116,3 +116,4 @@ body:
     attributes:
       label: Anything else?
       description: Screenshots, a screen recording, or what you already tried.
+

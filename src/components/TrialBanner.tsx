@@ -2,14 +2,14 @@ import { X } from "lucide-react";
 import { useState } from "react";
 import { useT } from "../i18n/context";
 import { daysUntil } from "../lib/cloud";
-import { useParler } from "../state";
+import { useHablar } from "../state";
 import { Banner, IconButton } from "../ui";
 import { PlanButton } from "./Cloud";
 
 /** A trial ending today or tomorrow gets a word on Home. */
 const SOON_DAYS = 1;
 
-const dismissedKey = (trialEndsAt: string) => `parler.trialBanner.${trialEndsAt}`;
+const dismissedKey = (trialEndsAt: string) => `hablar.trialBanner.${trialEndsAt}`;
 
 function wasDismissed(trialEndsAt: string): boolean {
   try {
@@ -20,13 +20,13 @@ function wasDismissed(trialEndsAt: string): boolean {
 }
 
 /**
- * Parler Cloud's trial ends soon: say what happens next before it does. The
+ * Hablar Cloud's trial ends soon: say what happens next before it does. The
  * plan takes over with nothing to do, or, when the trial was cancelled,
  * dictation stops. Dismissed once per trial, so it never nags.
  */
 export function TrialBanner() {
   const { t, locale } = useT();
-  const { cloud } = useParler();
+  const { cloud } = useHablar();
   const account = cloud.account;
   const trialEndsAt = account?.status === "trialing" ? account.trialEndsAt : null;
   const [dismissed, setDismissed] = useState(() => (trialEndsAt ? wasDismissed(trialEndsAt) : false));

@@ -31,6 +31,58 @@ pub enum Output {
     Paste,
     /// Only copied to the clipboard.
     Copy,
+    /// Typed into the focused app, and left on the clipboard besides.
+    PasteAndCopy,
+}
+
+/// The instruction the cloud language model gets for every dictation, until
+/// it is changed in Settings.
+pub const DEFAULT_CLEANUP_PROMPT: &str = "Clean up this dictation: remove filler words, false starts and repeated words; fix punctuation, capitalisation and obvious speech-recognition mistakes. Keep the speaker's meaning, wording and language. Do not add content, answer questions, or translate. Return only the cleaned text.";
+
+/// The optional cloud language model that tidies each transcript.
+#[derive(Serialize, Deserialize, Clone, PartialEq)]
+#[serde(default, rename_all = "camelCase")]
+pub struct Cleanup {
+    pub enabled: bool,
+    /// The OpenAI-compatible API it speaks, without `/chat/completions`.
+    pub base_url: String,
+    pub model: String,
+    /// What the model is told to do with the transcript.
+    pub prompt: String,
+    /// The cloud model's API key. Never reaches the logs.
+    pub api_key: String,
+}
+
+impl Default for Cleanup {
+    fn default() -> Self {
+        Self {
+            enabled: false,
+            base_url: "https://api.openai.com/v1".to_string(),
+            model: "gpt-4o-mini".to_string(),
+            prompt: DEFAULT_CLEANUP_PROMPT.to_string(),
+            api_key: String::new(),
+        }
+    }
+}
+
+/// API keys never reach the logs.
+impl fmt::Debug for Cleanup {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Cleanup")
+            .field("enabled", &self.enabled)
+            .field("base_url", &self.base_url)
+            .field("model", &self.model)
+            .field("prompt_chars", &self.prompt.chars().count())
+            .field(
+                "api_key",
+                &if self.api_key.is_empty() {
+                    "<unset>"
+                } else {
+                    "<set>"
+                },
+            )
+            .finish()
+    }
 }
 
 /// The interface's colours.
@@ -50,10 +102,10 @@ pub struct Settings {
     /// Set once the first-run setup is done.
     pub onboarded: bool,
     pub provider: String,
-    /// API key per provider id. Parler Cloud's is the device token from
+    /// API key per provider id. Hablar Cloud's is the device token from
     /// signing in, which only the backend writes.
     pub api_keys: HashMap<String, String>,
-    /// The service in use before Parler Cloud was picked, to go back to on
+    /// The service in use before Hablar Cloud was picked, to go back to on
     /// signing out. Kept by the backend.
     pub provider_before_cloud: Option<String>,
     /// Model per provider id; a provider without one uses its default.
@@ -71,6 +123,11 @@ pub struct Settings {
     /// An input device id; `None` follows the system default.
     pub microphone: Option<String>,
     pub output: Output,
+    /// A speech model file already on this computer, used in place. Empty:
+    /// the models Hablar downloads itself (see `local.rs`).
+    pub local_model_path: String,
+    /// The optional cloud language model that tidies each transcript.
+    pub cleanup: Cleanup,
     pub sounds: bool,
     /// Mutes the computer's sound while recording (see `mute.rs`).
     pub mute_audio: bool,
@@ -93,7 +150,7 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             onboarded: false,
-            // A first launch suggests Parler Cloud; a settings file always
+            // A first launch suggests Hablar Cloud; a settings file always
             // names its provider, so this never changes an existing setup.
             provider: crate::cloud::ID.to_string(),
             api_keys: HashMap::new(),
@@ -106,6 +163,8 @@ impl Default for Settings {
             shortcut_mode: ShortcutMode::default(),
             microphone: None,
             output: Output::default(),
+            local_model_path: String::new(),
+            cleanup: Cleanup::default(),
             sounds: true,
             mute_audio: false,
             ui_language: "auto".to_string(),
@@ -135,6 +194,8 @@ impl fmt::Debug for Settings {
             .field("shortcut_mode", &self.shortcut_mode)
             .field("microphone", &self.microphone)
             .field("output", &self.output)
+            .field("local_model_path", &self.local_model_path)
+            .field("cleanup", &self.cleanup)
             .field("sounds", &self.sounds)
             .field("mute_audio", &self.mute_audio)
             .field("ui_language", &self.ui_language)
@@ -287,6 +348,33 @@ mod tests {
         assert_eq!(settings.provider, "openai");
         assert_eq!(settings.language, "auto");
         assert!(settings.sounds);
+        assert_eq!(settings.output, Output::Paste);
+        assert!(settings.local_model_path.is_empty());
+        assert!(!settings.cleanup.enabled);
+    }
+
+    #[test]
+    fn a_transcript_can_be_pasted_and_copied() {
+        let settings: Settings = serde_json::from_str(r#"{"output":"pasteAndCopy"}"#).unwrap();
+        assert_eq!(settings.output, Output::PasteAndCopy);
+        assert_eq!(
+            serde_json::to_value(Output::PasteAndCopy).unwrap(),
+            serde_json::json!("pasteAndCopy")
+        );
+        assert_eq!(
+            serde_json::from_str::<Output>(r#""copy""#).unwrap(),
+            Output::Copy
+        );
+    }
+
+    #[test]
+    fn cleanup_is_off_with_a_sensible_default_setup() {
+        let cleanup = Settings::default().cleanup;
+        assert!(!cleanup.enabled);
+        assert!(cleanup.base_url.starts_with("https://"));
+        assert!(!cleanup.model.is_empty());
+        assert!(!cleanup.prompt.is_empty());
+        assert!(cleanup.api_key.is_empty());
     }
 
     #[test]
@@ -302,7 +390,7 @@ mod tests {
     }
 
     #[test]
-    fn a_first_launch_suggests_parler_cloud_but_keeps_existing_choices() {
+    fn a_first_launch_suggests_hablar_cloud_but_keeps_existing_choices() {
         assert_eq!(Settings::default().provider, crate::cloud::ID);
         let existing: Settings = serde_json::from_str(r#"{"provider":"groq"}"#).unwrap();
         assert_eq!(existing.provider, "groq");
@@ -311,7 +399,7 @@ mod tests {
     /// A fresh directory for one test.
     fn scratch(name: &str) -> PathBuf {
         let dir =
-            std::env::temp_dir().join(format!("parler-settings-{name}-{}", std::process::id()));
+            std::env::temp_dir().join(format!("hablar-settings-{name}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         dir
@@ -392,8 +480,10 @@ mod tests {
         settings
             .api_keys
             .insert("groq".to_string(), "gsk_secret".to_string());
+        settings.cleanup.api_key = "sk_cleanup_secret".to_string();
         let debug = format!("{settings:?}");
         assert!(!debug.contains("gsk_secret"));
+        assert!(!debug.contains("sk_cleanup_secret"));
         assert!(debug.contains("groq"));
     }
 }

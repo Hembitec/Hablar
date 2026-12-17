@@ -20,7 +20,7 @@ body,
 
 .pill {
   --cream: #f6f2ea;
-  --vermilion: #ff5a3c;
+  --accent: #6cc79b;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -51,7 +51,7 @@ body,
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--vermilion);
+  background: var(--accent);
   flex: none;
 }
 
@@ -122,10 +122,10 @@ body,
 @keyframes glow {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgb(255 90 60 / 0.55);
+    box-shadow: 0 0 0 0 rgb(108 199 155 / 0.55);
   }
   50% {
-    box-shadow: 0 0 0 5px rgb(255 90 60 / 0);
+    box-shadow: 0 0 0 5px rgb(108 199 155 / 0);
   }
 }
 

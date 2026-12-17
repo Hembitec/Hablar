@@ -1,4 +1,4 @@
-// Parler Cloud in the interface: the code to check while signing in, and the
+// Hablar Cloud in the interface: the code to check while signing in, and the
 // account once signed in.
 import { ArrowUpRight, ChevronDown, LoaderCircle, RotateCw } from "lucide-react";
 import { openUrl } from "@tauri-apps/plugin-opener";
@@ -8,13 +8,13 @@ import { useT } from "../i18n/context";
 import { api, type CloudAccount } from "../lib/api";
 import { accountStatus, codeHalves, monthUsage, needsPlan, type AccountTone } from "../lib/cloud";
 import { describeProblem } from "../lib/problems";
-import { useParler } from "../state";
+import { useHablar } from "../state";
 import { Banner, Button, Keycaps } from "../ui";
 import { useCloudSignIn, type CloudSignIn } from "./useCloudSignIn";
 
 const open = (url: string) => openUrl(url).catch(() => {});
 
-/** Whether the usage is unfolded: kept while Parler runs, folded at launch. */
+/** Whether the usage is unfolded: kept while Hablar runs, folded at launch. */
 let usageShown = false;
 
 /** "Check that your browser shows" ABCD – EFGH, drawn as keys. */
@@ -214,7 +214,7 @@ function AccountDetails({ account }: { account: CloudAccount }) {
 /** Settings: the account when signed in, the sign-in itself otherwise. */
 export function CloudAccountPanel() {
   const { t, locale } = useT();
-  const { cloud } = useParler();
+  const { cloud } = useHablar();
   const signIn = useCloudSignIn();
 
   if (!cloud.signedIn) {

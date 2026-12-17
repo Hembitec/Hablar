@@ -9,9 +9,11 @@ import {
   Keyboard,
   Mic,
   SlidersHorizontal,
+  Sparkles,
   Type,
 } from "lucide-react";
 import { disable, enable, isEnabled } from "@tauri-apps/plugin-autostart";
+import { open } from "@tauri-apps/plugin-dialog";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { useEffect, useState, type ReactNode } from "react";
 import { CloudAccountPanel } from "../components/Cloud";
@@ -26,6 +28,8 @@ import {
   api,
   CLOUD,
   LOCAL,
+  type Cleanup,
+  type FoundModel,
   type Microphone,
   type Output,
   type ShortcutMode,
@@ -38,7 +42,7 @@ import { LANGUAGES } from "../lib/languages";
 import { providerName } from "../lib/look";
 import { describeProblem } from "../lib/problems";
 import type { Check as TestCheck } from "../components/useProviderForm";
-import { useParler } from "../state";
+import { useHablar } from "../state";
 import {
   Banner,
   Button,
@@ -50,12 +54,13 @@ import {
   SectionHeader,
   Segmented,
   Select,
+  TextArea,
   Toggle,
   type Tint,
 } from "../ui";
 import type { LucideIcon } from "lucide-react";
 
-const REPOSITORY = "https://github.com/Synapsr/Parler";
+const REPOSITORY = "https://github.com/Synapsr/Hablar";
 
 function Section({
   icon,
@@ -91,6 +96,7 @@ export function SettingsPage() {
       <Shortcut />
       <MicrophoneSection />
       <TextSection />
+      <CleanupSection />
       <General />
       <About />
     </div>
@@ -99,18 +105,18 @@ export function SettingsPage() {
 
 function Transcription() {
   const { t } = useT();
-  const { settings, providers, update } = useParler();
+  const { settings, providers, update } = useHablar();
   const form = useProviderForm();
   const local = useLocalModels();
   const [revealed, setRevealed] = useState(false);
   const provider = form.provider;
   if (!provider) return null;
   const custom = provider.id === "custom";
-  // Parler Cloud has an account instead of a key, and picks its own model.
+  // Hablar Cloud has an account instead of a key, and picks its own model.
   const cloud = provider.id === CLOUD;
   // On this computer: a model to download, no key at all.
   const onLocal = provider.id === LOCAL;
-  // Parler's own two ways first, then the services that take a key.
+  // Hablar's own two ways first, then the services that take a key.
   const ordered = [
     ...providers.filter((p) => p.id === CLOUD || p.id === LOCAL),
     ...providers.filter((p) => p.id !== CLOUD && p.id !== LOCAL),
@@ -147,7 +153,10 @@ function Transcription() {
       )}
 
       {onLocal ? (
-        <LocalModelField local={local} />
+        <>
+          <LocalModelField local={local} />
+          <ImportedModel local={local} />
+        </>
       ) : cloud ? (
         <Field label={t("cloud.account")}>
           <CloudAccountPanel />
@@ -253,17 +262,18 @@ function Transcription() {
 /** The model on this computer: its state, the honest trade-off, and a test once it's here. */
 function LocalModelField({ local }: { local: LocalModels }) {
   const { t, locale } = useT();
-  const { settings } = useParler();
+  const { settings } = useHablar();
   const [check, setCheck] = useState<TestCheck>({ state: "idle" });
   const [confirming, setConfirming] = useState(false);
   const model = local.chosen;
   const ready = model?.state.state === "ready";
+  const imported = model?.imported ?? false;
 
   // A new model, or one gone, needs testing again.
   useEffect(() => {
     setCheck({ state: "idle" });
     setConfirming(false);
-  }, [model?.id, ready]);
+  }, [model?.id, model?.path, ready]);
 
   if (!model) return null;
 
@@ -295,21 +305,30 @@ function LocalModelField({ local }: { local: LocalModels }) {
   return (
     <Field label={t("settings.transcription.model")} hint={t("local.tradeoff")}>
       <LocalModelCard local={local} model={model} inset showBackend />
+      {imported && model.state.state === "missing" && (
+        <Banner tone="warning">{t("local.importedMissing")}</Banner>
+      )}
       {ready && (
         <div className="flex items-center gap-2">
           <Button size="sm" onClick={test} busy={check.state === "checking"}>
             {check.state === "checking" ? t("common.testing") : t("common.test")}
           </Button>
           <div className="flex-1" />
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={remove}
-            onBlur={() => setConfirming(false)}
-            className={confirming ? "text-accent-text hover:text-accent-text" : ""}
-          >
-            {confirming ? t("local.confirmDelete") : t("common.delete")}
-          </Button>
+          {imported ? (
+            <Button size="sm" variant="ghost" onClick={() => local.forgetFile()}>
+              {t("local.forgetModel")}
+            </Button>
+          ) : (
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={remove}
+              onBlur={() => setConfirming(false)}
+              className={confirming ? "text-accent-text hover:text-accent-text" : ""}
+            >
+              {confirming ? t("local.confirmDelete") : t("common.delete")}
+            </Button>
+          )}
         </div>
       )}
       {check.state === "ok" && <Banner tone="success">{t("common.works")}</Banner>}
@@ -345,7 +364,7 @@ function LocalAdvanced({ local }: { local: LocalModels }) {
 /** The chosen model doesn't know the spoken language: say which one does. */
 function LanguageMismatch({ local }: { local: LocalModels }) {
   const { t } = useT();
-  const { settings } = useParler();
+  const { settings } = useHablar();
   const model = local.chosen;
   if (!model?.languages || settings.language === "auto" || model.languages.includes(settings.language)) {
     return null;
@@ -366,9 +385,259 @@ function LanguageMismatch({ local }: { local: LocalModels }) {
   );
 }
 
+/**
+ * "Use a model already on this computer": finds the GGUF files other
+ * dictation apps keep (HEX, Handy), or takes a path, and points the engine at
+ * it instead of downloading the same model again.
+ */
+function ImportedModel({ local }: { local: LocalModels }) {
+  const { t } = useT();
+  const { settings } = useHablar();
+  const size = useSize();
+  const [found, setFound] = useState<FoundModel[] | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [path, setPath] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const inUse = settings.localModelPath.trim();
+  const imported = local.models.find((m) => m.imported && m.path === inUse);
+  // Once the list has loaded: a file that is gone (the backend then falls
+  // back to one of Hablar's own models).
+  const missing = imported !== undefined && imported.state.state !== "ready";
+
+  const find = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      setFound(await api.findLocalModels());
+    } catch (e) {
+      setError(String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const use = async (file: string) => {
+    setError(null);
+    const refused = await local.useFile(file);
+    if (refused) setError(refused);
+  };
+
+  /** A file from the system dialog, instead of typing a path. */
+  const choose = async () => {
+    try {
+      const picked = await open({
+        filters: [
+          {
+            name: "Speech models",
+            extensions: ["gguf", "bin"],
+          },
+          { name: "All files", extensions: ["*"] },
+        ],
+      });
+      if (picked) setPath(picked);
+    } catch {
+      // The dialog was refused; the typed path still works.
+    }
+  };
+
+  /** A path typed by hand: checked first, so a typo says why. */
+  const useTyped = async () => {
+    const candidate = path.trim();
+    if (!candidate) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await api.inspectLocalModel(candidate);
+      const refused = await local.useFile(candidate);
+      if (refused) setError(refused);
+      else setPath("");
+    } catch (e) {
+      setError(String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Field label={t("local.importedTitle")} hint={t("local.importedHint")}>
+      {inUse && (
+        <div className="flex flex-wrap items-center gap-2 text-[12px]">
+          <span className="min-w-0 flex-1 truncate font-mono text-text-2" title={inUse}>
+            {inUse}
+          </span>
+          <Button size="sm" variant="ghost" onClick={() => local.forgetFile()}>
+            {t("local.forgetModel")}
+          </Button>
+        </div>
+      )}
+      {missing && <Banner tone="warning">{t("local.importedMissing")}</Banner>}
+      <div className="flex flex-col gap-2">
+        <div className="flex gap-2">
+          <Input
+            value={path}
+            onChange={(e) => setPath(e.target.value)}
+            placeholder={t("local.pathPlaceholder")}
+            className="font-mono text-[13px]"
+          />
+          <Button size="sm" onClick={useTyped} disabled={!path.trim()} busy={busy}>
+            {t("local.useThisFile")}
+          </Button>
+        </div>
+        <Button size="sm" variant="ghost" onClick={choose}>
+          {t("local.chooseFile")}
+        </Button>
+        <Button size="sm" onClick={find} busy={busy}>
+          {busy ? t("local.searching") : t("local.findModels")}
+        </Button>
+      </div>
+      {error && <Banner tone="error">{error}</Banner>}
+      {found && found.length === 0 && (
+        <p className="text-[12.5px] leading-snug text-text-3">{t("local.noModelsFound")}</p>
+      )}
+      {found && found.length > 0 && (
+        <div className="flex flex-col gap-2">
+          {found.map((model) => (
+            <div
+              key={model.path}
+              className="flex items-center gap-3 rounded-xl bg-surface-2 px-3 py-2"
+            >
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2 text-[13px] font-medium text-text">
+                  <span className="truncate">{model.name}</span>
+                  {model.source && (
+                    <span className="rounded-full bg-success-soft px-2 py-0.5 text-[10.5px] font-medium whitespace-nowrap text-success">
+                      {model.source}
+                    </span>
+                  )}
+                </div>
+                <div className="truncate text-[11.5px] text-text-3" title={model.path}>
+                  {size(model.sizeBytes)} · {model.architecture ?? t("local.languagesUnknown")} ·{" "}
+                  {model.path}
+                </div>
+              </div>
+              <Button
+                size="sm"
+                onClick={() => use(model.path)}
+                disabled={model.path === inUse}
+              >
+                {model.path === inUse ? t("local.inUse") : t("local.useThisFile")}
+              </Button>
+            </div>
+          ))}
+        </div>
+      )}
+    </Field>
+  );
+}
+
+/** The optional cloud language model that tidies each transcript before it is delivered. */
+function CleanupSection() {
+  const { t } = useT();
+  const { settings, update } = useHablar();
+  const cleanup = settings.cleanup;
+  const [revealed, setRevealed] = useState(false);
+  const [check, setCheck] = useState<
+    | { state: "idle" }
+    | { state: "checking" }
+    | { state: "ok"; text: string }
+    | { state: "failed"; message: string }
+  >({ state: "idle" });
+
+  const patch = (change: Partial<Cleanup>) => update({ cleanup: { ...cleanup, ...change } });
+
+  const test = async () => {
+    setCheck({ state: "checking" });
+    try {
+      const text = await api.testCleanup(cleanup);
+      setCheck({ state: "ok", text });
+    } catch (e) {
+      setCheck({ state: "failed", message: String(e) });
+    }
+  };
+
+  return (
+    <Section
+      icon={Sparkles}
+      tint="violet"
+      title={t("settings.cleanup.title")}
+      description={t("settings.cleanup.description")}
+      delay={160}
+    >
+      <Field inline label={t("settings.cleanup.enabled")} hint={t("settings.cleanup.enabledHint")}>
+        <Toggle
+          checked={cleanup.enabled}
+          onChange={(enabled) => patch({ enabled })}
+          label={t("settings.cleanup.enabled")}
+        />
+      </Field>
+      <p className="py-3 text-[12.5px] leading-snug text-text-3 last:pb-0">
+        {t("settings.cleanup.privacy")}
+      </p>
+      <Field label={t("settings.cleanup.baseUrl")} hint={t("settings.cleanup.baseUrlHint")}>
+        <Input
+          value={cleanup.baseUrl}
+          onChange={(e) => patch({ baseUrl: e.target.value })}
+          placeholder="https://api.openai.com/v1"
+          className="font-mono text-[13px]"
+        />
+      </Field>
+      <Field label={t("settings.cleanup.model")} hint={t("settings.cleanup.modelHint")}>
+        <Input
+          value={cleanup.model}
+          onChange={(e) => patch({ model: e.target.value })}
+          placeholder="gpt-4o-mini"
+          className="font-mono text-[13px]"
+        />
+      </Field>
+      <Field label={t("settings.cleanup.apiKey")} hint={t("settings.cleanup.apiKeyHint")}>
+        <div className="flex gap-2">
+          <Input
+            type={revealed ? "text" : "password"}
+            value={cleanup.apiKey}
+            onChange={(e) => patch({ apiKey: e.target.value })}
+            placeholder={t("settings.cleanup.apiKeyPlaceholder")}
+            className="font-mono text-[13px]"
+            trailing={
+              <button
+                type="button"
+                onClick={() => setRevealed((r) => !r)}
+                aria-label={revealed ? t("common.hide") : t("common.show")}
+                className="flex size-8 items-center justify-center rounded-lg text-text-3 hover:text-text"
+              >
+                {revealed ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+              </button>
+            }
+          />
+          <Button
+            className="h-11"
+            onClick={test}
+            busy={check.state === "checking"}
+            disabled={!cleanup.apiKey.trim() || !cleanup.model.trim() || !cleanup.baseUrl.trim()}
+          >
+            {check.state === "checking" ? t("common.testing") : t("common.test")}
+          </Button>
+        </div>
+        {check.state === "ok" && (
+          <Banner tone="success">{t("settings.cleanup.testResult", { text: check.text })}</Banner>
+        )}
+        {check.state === "failed" && <Banner tone="error">{check.message}</Banner>}
+      </Field>
+      <Field label={t("settings.cleanup.prompt")} hint={t("settings.cleanup.promptHint")}>
+        <TextArea
+          rows={5}
+          value={cleanup.prompt}
+          onChange={(e) => patch({ prompt: e.target.value })}
+          placeholder={t("settings.cleanup.promptPlaceholder")}
+          className="font-mono text-[12.5px] leading-relaxed"
+        />
+      </Field>
+    </Section>
+  );
+}
+
 function Shortcut() {
   const { t } = useT();
-  const { settings, info, update } = useParler();
+  const { settings, info, update } = useHablar();
   const modes: ShortcutMode[] = ["smart", "hold", "toggle"];
   return (
     <Section
@@ -390,7 +659,7 @@ function Shortcut() {
       </Field>
       {info.platform === "linux" && (
         <p className="py-3.5 text-[12.5px] text-text-3 last:pb-0">
-          {t("settings.shortcut.wayland", { command: "parler --toggle" })}
+          {t("settings.shortcut.wayland", { command: "hablar --toggle" })}
         </p>
       )}
     </Section>
@@ -399,7 +668,7 @@ function Shortcut() {
 
 function MicrophoneSection() {
   const { t } = useT();
-  const { settings, update } = useParler();
+  const { settings, update } = useHablar();
   const [microphones, setMicrophones] = useState<Microphone[]>([]);
   useEffect(() => {
     api.listMicrophones().then(setMicrophones);
@@ -432,8 +701,8 @@ function MicrophoneSection() {
 
 function TextSection() {
   const { t } = useT();
-  const { settings, update } = useParler();
-  const outputs: Output[] = ["paste", "copy"];
+  const { settings, update } = useHablar();
+  const outputs: Output[] = ["paste", "copy", "pasteAndCopy"];
   return (
     <Section
       icon={Type}
@@ -456,7 +725,7 @@ function TextSection() {
 
 function General() {
   const { t } = useT();
-  const { settings, update } = useParler();
+  const { settings, update } = useHablar();
   const [autostart, setAutostart] = useState(false);
 
   useEffect(() => {
@@ -478,7 +747,7 @@ function General() {
       tint="stone"
       title={t("settings.general.title")}
       description={t("settings.general.description")}
-      delay={160}
+      delay={200}
     >
       <Field inline label={t("settings.general.sounds")} hint={t("settings.general.soundsHint")}>
         <Toggle
@@ -527,9 +796,9 @@ function General() {
 
 function About() {
   const { t } = useT();
-  const { info } = useParler();
+  const { info } = useHablar();
   return (
-    <Section icon={Info} tint="stone" title={t("settings.about.title")} description={t("settings.about.version", { version: info.version })} delay={200}>
+    <Section icon={Info} tint="stone" title={t("settings.about.title")} description={t("settings.about.version", { version: info.version })} delay={240}>
       <div className="flex flex-col items-start gap-3">
         <Updates />
         <p className="text-[13px] leading-relaxed text-text-2">{t("settings.about.thanks")}</p>

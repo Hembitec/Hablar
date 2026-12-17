@@ -4,7 +4,7 @@ import { useT } from "../i18n/context";
 import { api, type Unsent } from "../lib/api";
 import { describeProblem } from "../lib/problems";
 import { ago, clock } from "../lib/unsent";
-import { useParler } from "../state";
+import { useHablar } from "../state";
 import { Button, Card, IconButton, IconTile } from "../ui";
 
 /**
@@ -13,7 +13,7 @@ import { Button, Card, IconButton, IconTile } from "../ui";
  */
 export function UnsentList() {
   const { t } = useT();
-  const { pending, status } = useParler();
+  const { pending, status } = useHablar();
   // The row being sent again, until the dictation is over or the row gone.
   const [sending, setSending] = useState<number | null>(null);
   useEffect(() => {

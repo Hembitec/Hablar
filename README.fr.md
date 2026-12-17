@@ -1,43 +1,43 @@
 <div align="center">
 
-<a href="https://parler.synapsr.io"><img src="src-tauri/icons/128x128@2x.png" width="96" height="96" alt="Icône de l'app Parler" /></a>
+<a href="https://hablar.synapsr.io"><img src="src-tauri/icons/128x128@2x.png" width="96" height="96" alt="Icône de l'app Hablar" /></a>
 
-# Parler
+# Hablar
 
 **La dictée vocale open source pour Mac, Windows et Linux.**<br />
 Maintenez un raccourci, parlez, relâchez : vos mots s'écrivent dans n'importe quelle app.
 
-[![Dernière version](https://img.shields.io/github/v/release/Synapsr/Parler?include_prereleases&sort=semver&label=version)](https://github.com/Synapsr/Parler/releases)
-[![CI](https://img.shields.io/github/actions/workflow/status/Synapsr/Parler/ci.yml?branch=main&label=CI)](https://github.com/Synapsr/Parler/actions/workflows/ci.yml)
+[![Dernière version](https://img.shields.io/github/v/release/Synapsr/Hablar?include_prereleases&sort=semver&label=version)](https://github.com/Synapsr/Hablar/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/Synapsr/Hablar/ci.yml?branch=main&label=CI)](https://github.com/Synapsr/Hablar/actions/workflows/ci.yml)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 [![Systèmes : macOS, Windows, Linux](https://img.shields.io/badge/syst%C3%A8mes-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)](#installer)
 [![Fait avec Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://tauri.app)
 [![Contributions bienvenues](https://img.shields.io/badge/PR-bienvenues-brightgreen)](docs/contributing.md)
 
-[**Site web**](https://parler.synapsr.io) · [**Télécharger**](https://github.com/Synapsr/Parler/releases) · [**Documentation**](docs/) · [**Contribuer**](docs/contributing.md) · [English](README.md)
+[**Site web**](https://hablar.synapsr.io) · [**Télécharger**](https://github.com/Synapsr/Hablar/releases) · [**Documentation**](docs/) · [**Contribuer**](docs/contributing.md) · [English](README.md)
 
 </div>
 
 <p align="center">
-  <a href="https://parler.synapsr.io/videos/parler-open-source-fr.v1.mp4">
-    <img src="docs/media/parler-open-source-fr.webp" width="760" alt="Parler en action : maintenir fn, parler, et les mots s'écrivent dans un terminal. La dictée vocale, open source." />
+  <a href="https://hablar.synapsr.io/videos/hablar-open-source-fr.v1.mp4">
+    <img src="docs/media/hablar-open-source-fr.webp" width="760" alt="Hablar en action : maintenir fn, parler, et les mots s'écrivent dans un terminal. La dictée vocale, open source." />
   </a>
   <br />
-  <sub><a href="https://parler.synapsr.io/videos/parler-open-source-fr.v1.mp4">▶ Voir la vidéo complète, avec le son (54 s)</a></sub>
+  <sub><a href="https://hablar.synapsr.io/videos/hablar-open-source-fr.v1.mp4">▶ Voir la vidéo complète, avec le son (54 s)</a></sub>
 </p>
 
-## Parler, c'est quoi ?
+## Hablar, c'est quoi ?
 
-Parler est une app de dictée libre et gratuite pour votre ordinateur : **la saisie vocale qui marche dans toutes vos apps**, vos mails, votre messagerie, vos documents, votre navigateur ou votre éditeur de code. Maintenez un raccourci, parlez naturellement, relâchez. Parler transcrit votre voix, sur votre ordinateur ou avec un service de transcription, et écrit le texte là où se trouve votre curseur.
+Hablar est une app de dictée libre et gratuite pour votre ordinateur : **la saisie vocale qui marche dans toutes vos apps**, vos mails, votre messagerie, vos documents, votre navigateur ou votre éditeur de code. Maintenez un raccourci, parlez naturellement, relâchez. Hablar transcrit votre voix, sur votre ordinateur ou avec un service de transcription, et écrit le texte là où se trouve votre curseur.
 
-Vous choisissez qui transcrit : **Parler Cloud**, sans rien à configurer ; **cet ordinateur**, en privé et hors ligne, avec un modèle à télécharger ; ou votre propre clé d'API chez **Groq** (inscription gratuite), **OpenAI**, **Fireworks** ou **votre propre serveur**, qui reste sur votre ordinateur. Aucune télémétrie.
+Vous choisissez qui transcrit : **Hablar Cloud**, sans rien à configurer ; **cet ordinateur**, en privé et hors ligne, avec un modèle à télécharger ; ou votre propre clé d'API chez **Groq** (inscription gratuite), **OpenAI**, **Fireworks** ou **votre propre serveur**, qui reste sur votre ordinateur. Aucune télémétrie.
 
-Vous cherchez une alternative open source à Wispr Flow, SuperWhisper ou à la dictée intégrée de votre système, qui marche pareil sous macOS, Windows et Linux ? C'est exactement ce que fait Parler.
+Vous cherchez une alternative open source à Wispr Flow, SuperWhisper ou à la dictée intégrée de votre système, qui marche pareil sous macOS, Windows et Linux ? C'est exactement ce que fait Hablar.
 
 ## Comment ça marche
 
 1. **Maintenez** <kbd>fn</kbd> sur macOS, ou <kbd>Ctrl</kbd> + <kbd>Espace</kbd> sous Windows et Linux, et parlez. Une petite pastille en bas de l'écran montre le niveau de votre voix.
-2. **Relâchez.** Parler retire les silences et ne transcrit que votre voix, sur votre ordinateur ou chez le service choisi.
+2. **Relâchez.** Hablar retire les silences et ne transcrit que votre voix, sur votre ordinateur ou chez le service choisi.
 3. **C'est écrit.** Le texte apparaît là où se trouve votre curseur, et votre presse-papiers est remis comme il était.
 
 Un appui bref au lieu d'un appui long garde l'écoute ouverte jusqu'au suivant. Vous pouvez cliquer et changer de fenêtre pendant que vous parlez : le texte s'écrit là où se trouve votre curseur quand vous relâchez. Appuyez deux fois sur <kbd>Échap</kbd> pour annuler. Le raccourci se change dans les réglages.
@@ -45,7 +45,7 @@ Un appui bref au lieu d'un appui long garde l'écoute ouverte jusqu'au suivant. 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.webp" />
-    <img src="docs/images/home-light.webp" width="760" alt="Écran d'accueil de Parler : maintenir Option + Espace et parler, avec les mots dictés, le temps gagné et les dernières dictées" />
+    <img src="docs/images/home-light.webp" width="760" alt="Écran d'accueil de Hablar : maintenir Option + Espace et parler, avec les mots dictés, le temps gagné et les dernières dictées" />
   </picture>
 </p>
 
@@ -59,7 +59,7 @@ Un appui bref au lieu d'un appui long garde l'écoute ouverte jusqu'au suivant. 
 | **Fonctionne aussi sur votre ordinateur** | Transcrivez hors ligne et gratuitement, avec un modèle téléchargé une fois. Rien ne quitte votre machine. |
 | **Vocabulaire** | Noms, marques et jargon bien orthographiés. |
 | **Historique avec recherche** | Retrouvez une dictée et recopiez-la si elle a atterri dans la mauvaise fenêtre. Réessayez quand le réseau a lâché. |
-| **Prise en main guidée** | Se connecter à Parler Cloud, télécharger le modèle ou coller sa clé, puis faire sa première dictée. Environ deux minutes. |
+| **Prise en main guidée** | Se connecter à Hablar Cloud, télécharger le modèle ou coller sa clé, puis faire sa première dictée. Environ deux minutes. |
 | **Barre des menus et zone de notification** | Lancer une dictée, copier la dernière transcription, ouvrir l'historique. Peut se lancer à l'ouverture de session. |
 | **Plus de 30 langues parlées** | Détection automatique, ou choisissez la vôtre pour une transcription plus rapide et plus juste. |
 | **Clair ou sombre** | Ou selon votre système. Interface en 12 langues. |
@@ -68,7 +68,7 @@ Un appui bref au lieu d'un appui long garde l'écoute ouverte jusqu'au suivant. 
 
 ## Services de transcription et tarifs
 
-Parler est gratuit. Il transcrit sur votre ordinateur, ou avec tout service compatible avec l'API audio d'OpenAI (`POST /audio/transcriptions`), que vous payez directement, à ses tarifs. Parler ne prend aucune commission.
+Hablar est gratuit. Il transcrit sur votre ordinateur, ou avec tout service compatible avec l'API audio d'OpenAI (`POST /audio/transcriptions`), que vous payez directement, à ses tarifs. Hablar ne prend aucune commission.
 
 | Service | Modèle par défaut | Autres suggestions | Clé d'API |
 | --- | --- | --- | --- |
@@ -81,22 +81,22 @@ Tout autre modèle proposé par un service peut être saisi dans les réglages, 
 
 ### Sur cet ordinateur
 
-Choisissez **Sur cet ordinateur** et Parler transcrit en local, avec [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp) : rien n'est envoyé nulle part, ça fonctionne hors ligne, et c'est gratuit. La première fois, Parler télécharge un modèle :
+Choisissez **Sur cet ordinateur** et Hablar transcrit en local, avec [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp) : rien n'est envoyé nulle part, ça fonctionne hors ligne, et c'est gratuit. La première fois, Hablar télécharge un modèle :
 
 | Modèle | Taille | Langues | Vocabulaire |
 | --- | --- | --- | --- |
 | **Parakeet Ultra** (recommandé pour les langues européennes) | 740 Mo | 25 langues européennes | Non |
 | **Whisper Large v3 Turbo** (recommandé pour les autres, ou dans *Options avancées*) | 620 Mo | Toutes les langues | Oui |
 
-La transcription utilise la puissance de votre ordinateur : elle peut être plus lente quand il est occupé, et elle est un peu moins précise que Parler Cloud. Les modèles viennent de [Hugging Face](https://huggingface.co/handy-computer), à une version précise, et leur empreinte SHA-256 est vérifiée avant usage.
+La transcription utilise la puissance de votre ordinateur : elle peut être plus lente quand il est occupé, et elle est un peu moins précise que Hablar Cloud. Les modèles viennent de [Hugging Face](https://huggingface.co/handy-computer), à une version précise, et leur empreinte SHA-256 est vérifiée avant usage.
 
 > [!TIP]
-> **Pas envie de créer une clé d'API ? Choisissez Parler Cloud.** Sélectionnez-le à la configuration de Parler, connectez-vous une fois depuis votre navigateur, et dictez. Transcription illimitée pour l'usage normal d'une personne ([usage raisonnable](https://parler.synapsr.io/fair-use)), pour 8 € HT par mois ou 49 € HT par an, après 3 jours d'essai gratuit. Votre compte : [cloud.parler.synapsr.io](https://cloud.parler.synapsr.io). Une question : [parler@synapsr.io](mailto:parler@synapsr.io).
+> **Pas envie de créer une clé d'API ? Choisissez Hablar Cloud.** Sélectionnez-le à la configuration de Hablar, connectez-vous une fois depuis votre navigateur, et dictez. Transcription illimitée pour l'usage normal d'une personne ([usage raisonnable](https://hablar.synapsr.io/fair-use)), pour 8 € HT par mois ou 49 € HT par an, après 3 jours d'essai gratuit. Votre compte : [cloud.hablar.synapsr.io](https://cloud.hablar.synapsr.io). Une question : [hablar@synapsr.io](mailto:hablar@synapsr.io).
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-dark.webp" />
-    <img src="docs/images/settings-light.webp" width="600" alt="Réglages de Parler : choisir Groq, OpenAI, Fireworks ou son propre serveur, coller une clé d'API, la tester et choisir la langue parlée" />
+    <img src="docs/images/settings-light.webp" width="600" alt="Réglages de Hablar : choisir Groq, OpenAI, Fireworks ou son propre serveur, coller une clé d'API, la tester et choisir la langue parlée" />
   </picture>
 </p>
 
@@ -106,18 +106,18 @@ La transcription utilise la puissance de votre ordinateur : elle peut être plus
 
 | Système | Dernière version |
 | --- | --- |
-| macOS 11 ou plus récent (Apple Silicon et Intel) | [Parler-macOS.dmg](https://github.com/Synapsr/Parler/releases/latest/download/Parler-macOS.dmg), universel, notarisé par Apple |
-| Windows 10 et 11 | [Installeur (.exe)](https://github.com/Synapsr/Parler/releases/latest/download/Parler-Windows-x64-setup.exe) ou [.msi](https://github.com/Synapsr/Parler/releases/latest/download/Parler-Windows-x64.msi) |
-| Linux (x64) | [.AppImage](https://github.com/Synapsr/Parler/releases/latest/download/Parler-Linux-x86_64.AppImage), [.deb](https://github.com/Synapsr/Parler/releases/latest/download/Parler-Linux-amd64.deb) ou [.rpm](https://github.com/Synapsr/Parler/releases/latest/download/Parler-Linux-x86_64.rpm) |
+| macOS 11 ou plus récent (Apple Silicon et Intel) | [Hablar-macOS.dmg](https://github.com/Synapsr/Hablar/releases/latest/download/Hablar-macOS.dmg), universel, notarisé par Apple |
+| Windows 10 et 11 | [Installeur (.exe)](https://github.com/Synapsr/Hablar/releases/latest/download/Hablar-Windows-x64-setup.exe) ou [.msi](https://github.com/Synapsr/Hablar/releases/latest/download/Hablar-Windows-x64.msi) |
+| Linux (x64) | [.AppImage](https://github.com/Synapsr/Hablar/releases/latest/download/Hablar-Linux-x86_64.AppImage), [.deb](https://github.com/Synapsr/Hablar/releases/latest/download/Hablar-Linux-amd64.deb) ou [.rpm](https://github.com/Synapsr/Hablar/releases/latest/download/Hablar-Linux-x86_64.rpm) |
 
-Ensuite, Parler se met à jour seul : il cherche une nouvelle version au lancement puis toutes les quelques heures, et l'installe entre deux dictées. Une mise à jour doit porter la signature du projet, sinon Parler la refuse. Seul le `.rpm` fait exception : installez les nouvelles versions depuis ici. Toutes les versions sont sur la [page des versions](https://github.com/Synapsr/Parler/releases).
+Ensuite, Hablar se met à jour seul : il cherche une nouvelle version au lancement puis toutes les quelques heures, et l'installe entre deux dictées. Une mise à jour doit porter la signature du projet, sinon Hablar la refuse. Seul le `.rpm` fait exception : installez les nouvelles versions depuis ici. Toutes les versions sont sur la [page des versions](https://github.com/Synapsr/Hablar/releases).
 
-Les versions produites par le [workflow de publication](.github/workflows/release.yml) fournissent un fichier `SHA256SUMS` et une [attestation de build](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations) vérifiable avec `gh attestation verify <fichier> --repo Synapsr/Parler`.
+Les versions produites par le [workflow de publication](.github/workflows/release.yml) fournissent un fichier `SHA256SUMS` et une [attestation de build](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations) vérifiable avec `gh attestation verify <fichier> --repo Synapsr/Hablar`.
 
 <details>
 <summary><b>Autorisations sur macOS</b></summary>
 
-Parler demande deux autorisations : **Micro** (pour vous entendre) et **Accessibilité** (pour écrire le texte à votre place). Il n'écoute que pendant la dictée.
+Hablar demande deux autorisations : **Micro** (pour vous entendre) et **Accessibilité** (pour écrire le texte à votre place). Il n'écoute que pendant la dictée.
 
 </details>
 
@@ -134,7 +134,7 @@ Si SmartScreen signale un éditeur inconnu, cliquez sur **Informations compléme
 Les raccourcis globaux fonctionnent sous X11. Sous Wayland, associez un raccourci dans les réglages de votre bureau à cette commande :
 
 ```sh
-parler --toggle
+hablar --toggle
 ```
 
 Sous Wayland, le collage passe par `wtype` ou `ydotool` si l'un des deux est installé. Sinon, le texte reste dans le presse-papiers, à vous de le coller.
@@ -146,8 +146,8 @@ Sous Wayland, le collage passe par `wtype` ou `ydotool` si l'un des deux est ins
 Nécessite [Rust](https://rustup.rs) 1.88+, [Node.js](https://nodejs.org) 20+ et [pnpm](https://pnpm.io) 10.
 
 ```sh
-git clone https://github.com/Synapsr/Parler.git
-cd Parler
+git clone https://github.com/Synapsr/Hablar.git
+cd Hablar
 pnpm install
 pnpm tauri dev      # lancer en développement
 pnpm tauri build    # produire un installeur pour votre système
@@ -161,30 +161,30 @@ Sous Linux, installez aussi les [prérequis de Tauri](https://tauri.app/start/pr
 - Les enregistrements sans parole ne sont jamais envoyés.
 - Votre clé d'API et vos réglages restent dans un fichier local lisible par votre seul compte utilisateur.
 - Vos transcriptions (les 5 000 dernières) restent sur votre ordinateur pour pouvoir les retrouver et les recopier. Effacez-les quand vous voulez.
-- Ni statistiques, ni télémétrie. Votre audio ne va qu'au service choisi : votre fournisseur directement, ou Parler Cloud si vous l'avez choisi. Sur cet ordinateur, il ne va nulle part : Parler ne se connecte à Hugging Face qu'une fois, pour télécharger le modèle. Parler Cloud garde l'audio en mémoire le temps de la requête, le fait transcrire par Groq, et ne conserve ni l'audio ni le texte.
-- Parler cherche les nouvelles versions sur GitHub et les télécharge depuis GitHub (les empaqueteurs peuvent le désactiver avec `PARLER_DISABLE_UPDATER=1`).
-- **Réglages → À propos → Envoyer le journal** envoie au support la version de Parler, votre système et son journal technique, seulement quand vous le demandez. Parler Cloud le transmet par e-mail et ne garde rien.
+- Ni statistiques, ni télémétrie. Votre audio ne va qu'au service choisi : votre fournisseur directement, ou Hablar Cloud si vous l'avez choisi. Sur cet ordinateur, il ne va nulle part : Hablar ne se connecte à Hugging Face qu'une fois, pour télécharger le modèle. Hablar Cloud garde l'audio en mémoire le temps de la requête, le fait transcrire par Groq, et ne conserve ni l'audio ni le texte.
+- Hablar cherche les nouvelles versions sur GitHub et les télécharge depuis GitHub (les empaqueteurs peuvent le désactiver avec `HABLAR_DISABLE_UPDATER=1`).
+- **Réglages → À propos → Envoyer le journal** envoie au support la version de Hablar, votre système et son journal technique, seulement quand vous le demandez. Hablar Cloud le transmet par e-mail et ne garde rien.
 - Ce que le service fait de votre audio dépend de sa propre politique. Avec votre propre serveur, rien ne sort de votre réseau.
 
 ## Langues
 
-**Parlées :** Parler détecte la langue dans laquelle vous parlez, ou vous en choisissez une parmi 31 : anglais, français, espagnol, allemand, italien, portugais, néerlandais, breton, catalan, basque, polonais, tchèque, roumain, hongrois, suédois, danois, norvégien, finnois, grec, turc, ukrainien, russe, arabe, hébreu, hindi, indonésien, vietnamien, thaï, chinois, japonais et coréen. La qualité dépend du service et du modèle. Sur cet ordinateur, Parakeet Ultra connaît 25 langues européennes ; pour les autres, Parler recommande Whisper Large v3 Turbo.
+**Parlées :** Hablar détecte la langue dans laquelle vous parlez, ou vous en choisissez une parmi 31 : anglais, français, espagnol, allemand, italien, portugais, néerlandais, breton, catalan, basque, polonais, tchèque, roumain, hongrois, suédois, danois, norvégien, finnois, grec, turc, ukrainien, russe, arabe, hébreu, hindi, indonésien, vietnamien, thaï, chinois, japonais et coréen. La qualité dépend du service et du modèle. Sur cet ordinateur, Parakeet Ultra connaît 25 langues européennes ; pour les autres, Hablar recommande Whisper Large v3 Turbo.
 
 **Interface :** anglais, français, espagnol, allemand, italien, portugais, néerlandais, polonais, turc, japonais, chinois et coréen. [Ajoutez la vôtre](docs/contributing.md#conventions).
 
 ## Questions fréquentes
 
 <details>
-<summary><b>Parler est-il gratuit ?</b></summary>
+<summary><b>Hablar est-il gratuit ?</b></summary>
 
-Oui. L'app est libre et gratuite, sous licence MIT. Vous la reliez à votre propre compte chez un service de transcription et vous payez ce service directement, à ses tarifs ; Groq propose une inscription gratuite pour démarrer. Transcrire sur cet ordinateur ne coûte rien du tout. Parler Cloud est l'offre payante facultative pour ceux qui préfèrent ne pas gérer de clé d'API : 8 € HT par mois ou 49 € HT par an, après 3 jours d'essai gratuit.
+Oui. L'app est libre et gratuite, sous licence MIT. Vous la reliez à votre propre compte chez un service de transcription et vous payez ce service directement, à ses tarifs ; Groq propose une inscription gratuite pour démarrer. Transcrire sur cet ordinateur ne coûte rien du tout. Hablar Cloud est l'offre payante facultative pour ceux qui préfèrent ne pas gérer de clé d'API : 8 € HT par mois ou 49 € HT par an, après 3 jours d'essai gratuit.
 
 </details>
 
 <details>
 <summary><b>Quel service choisir ?</b></summary>
 
-Parler Cloud si vous ne voulez rien configurer. Sur cet ordinateur si vous tenez à la confidentialité et au hors-ligne, quitte à un peu moins de précision. Avec votre propre clé, Groq est le choix par défaut : il fait tourner Whisper large-v3 turbo, répond vite et propose une inscription gratuite. Prenez OpenAI ou Fireworks si vous y avez déjà un compte, ou votre propre serveur pour tout maîtriser. Vous pouvez en changer à tout moment dans les réglages.
+Hablar Cloud si vous ne voulez rien configurer. Sur cet ordinateur si vous tenez à la confidentialité et au hors-ligne, quitte à un peu moins de précision. Avec votre propre clé, Groq est le choix par défaut : il fait tourner Whisper large-v3 turbo, répond vite et propose une inscription gratuite. Prenez OpenAI ou Fireworks si vous y avez déjà un compte, ou votre propre serveur pour tout maîtriser. Vous pouvez en changer à tout moment dans les réglages.
 
 </details>
 
@@ -198,32 +198,33 @@ Oui, si vous choisissez **Sur cet ordinateur** : après un seul téléchargement
 <details>
 <summary><b>Quelle différence avec Wispr Flow, SuperWhisper ou la dictée de macOS ?</b></summary>
 
-Même idée : parler plutôt que taper, dans n'importe quelle app. L'approche de Parler : le code est ouvert (MIT), l'app est gratuite, elle tourne sous macOS, Windows et Linux, et vous choisissez qui transcrit votre voix : votre propre ordinateur, hors ligne, ou Groq, OpenAI, Fireworks ou un serveur que vous hébergez. Parler écrit ce que vous avez dit ; il ne le réécrit pas.
+Même idée : parler plutôt que taper, dans n'importe quelle app. L'approche de Hablar : le code est ouvert (MIT), l'app est gratuite, elle tourne sous macOS, Windows et Linux, et vous choisissez qui transcrit votre voix : votre propre ordinateur, hors ligne, ou Groq, OpenAI, Fireworks ou un serveur que vous hébergez. Hablar écrit ce que vous avez dit ; il ne le réécrit pas.
 
 </details>
 
 <details>
 <summary><b>Ma voix est-elle conservée ou utilisée pour entraîner des modèles ?</b></summary>
 
-Parler ne conserve pas votre audio, sauf celui d'une dictée qui n'a pas pu être envoyée : il attend sur votre ordinateur jusqu'à son envoi ou sa suppression, 7 jours au plus. Pour le reste, Parler ne garde que le texte de vos dictées, que vous pouvez effacer à tout moment. Ce que le service fait de l'audio dépend de sa propre politique : lisez-la avant de choisir. Sur cet ordinateur, il n'y a pas de service : l'audio reste chez vous.
+Hablar ne conserve pas votre audio, sauf celui d'une dictée qui n'a pas pu être envoyée : il attend sur votre ordinateur jusqu'à son envoi ou sa suppression, 7 jours au plus. Pour le reste, Hablar ne garde que le texte de vos dictées, que vous pouvez effacer à tout moment. Ce que le service fait de l'audio dépend de sa propre politique : lisez-la avant de choisir. Sur cet ordinateur, il n'y a pas de service : l'audio reste chez vous.
 
 </details>
 
 ## Contribuer
 
-Signalements de bugs, traductions et pull requests sont bienvenus. Commencez par [docs/contributing.md](docs/contributing.md) (installation, vérifications, conventions), puis lisez l'[architecture](docs/architecture.md) et le [design system](docs/design-system.md). Parler veut rester simple et évident : avant d'ajouter un réglage, demandez-vous si un meilleur choix par défaut suffirait.
+Signalements de bugs, traductions et pull requests sont bienvenus. Commencez par [docs/contributing.md](docs/contributing.md) (installation, vérifications, conventions), puis lisez l'[architecture](docs/architecture.md) et le [design system](docs/design-system.md). Hablar veut rester simple et évident : avant d'ajouter un réglage, demandez-vous si un meilleur choix par défaut suffirait.
 
-- [Signaler un bug](https://github.com/Synapsr/Parler/issues/new?template=bug_report.yml)
-- [Proposer une amélioration](https://github.com/Synapsr/Parler/issues/new?template=feature_request.yml)
+- [Signaler un bug](https://github.com/Synapsr/Hablar/issues/new?template=bug_report.yml)
+- [Proposer une amélioration](https://github.com/Synapsr/Hablar/issues/new?template=feature_request.yml)
 - Une faille de sécurité ? Voir [SECURITY.md](SECURITY.md).
-- Pour tout le reste : [parler@synapsr.io](mailto:parler@synapsr.io)
+- Pour tout le reste : [hablar@synapsr.io](mailto:hablar@synapsr.io)
 
-Si Parler vous fait gagner du temps, une étoile aide d'autres personnes à le trouver.
+Si Hablar vous fait gagner du temps, une étoile aide d'autres personnes à le trouver.
 
 ## Remerciements
 
-Parler s'appuie sur [Handy](https://github.com/cjpais/Handy), l'app de dictée open source de CJ Pais : la capture du micro vient de sa bibliothèque [`handy-recorder`](https://crates.io/crates/handy-recorder), et la pastille qui ne vole pas le focus ainsi que le collage adapté à la disposition du clavier en sont adaptés. Voir [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Hablar s'appuie sur [Handy](https://github.com/cjpais/Handy), l'app de dictée open source de CJ Pais : la capture du micro vient de sa bibliothèque [`handy-recorder`](https://crates.io/crates/handy-recorder), et la pastille qui ne vole pas le focus ainsi que le collage adapté à la disposition du clavier en sont adaptés. Voir [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Licence
 
 [MIT](LICENSE) © Synapsr
+

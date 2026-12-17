@@ -1,6 +1,6 @@
-# Parler design system
+﻿# Hablar design system
 
-Parler should feel obvious to someone who has never heard of an API key, and
+Hablar should feel obvious to someone who has never heard of an API key, and
 calm enough to live on screen all day. Everything below serves that.
 
 The tokens live in [`src/styles.css`](../src/styles.css); the components in
@@ -16,8 +16,8 @@ and open <http://localhost:1420/preview.html> (see
    settings card covers one subject.
 3. **Plain words.** "Your key", not "credentials"; "Type it", not "Paste
    mode". Technical options fold away under *Advanced options*.
-4. **Calm until you speak.** The interface is paper and ink. Vermilion, the
-   recording light, means *Parler is listening* (and marks the brand). It is
+4. **Calm until you speak.** The interface is paper and ink. Green, the
+   recording light, means *Hablar is listening* (and marks the brand). It is
    never decoration.
 5. **Every problem comes with its fix.** An error names what happened in a
    sentence and offers the button that solves it.
@@ -34,8 +34,9 @@ and open <http://localhost:1420/preview.html> (see
 | `surface-2` | `#f7f5f0` | `#262421` | Fields, hovered rows, chips |
 | `text` / `text-2` / `text-3` | `#1a1815` / `#57524a` / `#736d63` | `#f3f0ea` / `#bdb7ac` / `#8f897d` | Primary, secondary, tertiary text |
 | `primary` | ink | paper | Primary buttons |
-| `accent` | `#e8452c` | `#ff5a3c` | Recording, errors, brand mark (fills and icons) |
-| `accent-text` | `#c4371f` | `#ff8a72` | Vermilion text and links, dark enough to read |
+| `accent` | `#2f7d5b` | `#6cc79b` | Recording, errors, brand mark (fills and icons) |
+| `accent-text` | `#1d5c40` | `#9fe3bd` | Green text and links, dark enough to read |
+| `on-accent` | `#ffffff` | `#0c0b0a` | Text on an accent fill (buttons, the cloud badge), readable on both |
 | `success` | `#25774a` | `#5fc48a` | Done, allowed, switches on |
 | `warning` | `#b7791f` | `#e0a94a` | Working, tips |
 | `ink` / `on-ink` | `#1e1c19` / `#f6f2ea` | `#0c0b0a` / `#f6f2ea` | Hero card, key card, the dictation pill |
@@ -43,8 +44,8 @@ and open <http://localhost:1420/preview.html> (see
 **Tints** colour the icon tiles; each area keeps its own so people learn where
 they are: transcription violet, shortcut amber, microphone red, text blue,
 general stone. Services: Groq amber, OpenAI green, Fireworks red, custom blue.
-Services are shown with an icon and tint, never a borrowed logo; Parler Cloud,
-being Parler's own, wears the Parler mark with a cloud badge (`CloudMark`).
+Services are shown with an icon and tint, never a borrowed logo; Hablar Cloud,
+being Hablar's own, wears the Hablar mark with a cloud badge (`CloudMark`).
 `ProviderMark` picks the right one for a service.
 
 ### Type
@@ -55,23 +56,23 @@ being Parler's own, wears the Parler mark with a cloud badge (`CloudMark`).
 | Page and step titles | Instrument Serif | 32 px (`text-title`) |
 | Section titles | Instrument Serif | 22 px (`text-heading`) |
 | Interface | Schibsted Grotesk | 14 px body, 13 px hints, 12 px captions |
-| Keys, models, times | IBM Plex Mono | 10.5–13 px |
+| Keys, models, times | IBM Plex Mono | 10.5â€“13 px |
 
 Serif titles may put their second half in *italics* ("Your voice, *typed
-anywhere*."). Fonts are bundled, so Parler looks the same offline.
+anywhere*."). Fonts are bundled, so Hablar looks the same offline.
 
-**Theme**: light and dark follow the system by default; *Settings → General
-→ Appearance* can force either (`data-theme` on the root element, which the
+**Theme**: light and dark follow the system by default; *Settings â†’ General
+â†’ Appearance* can force either (`data-theme` on the root element, which the
 tokens and Tailwind's `dark:` variant both honour).
 
 ### Shape, depth, motion
 
-- Radius: fields 12 px, cards 18 px (`rounded-card`), hero and stage 22–26 px,
+- Radius: fields 12 px, cards 18 px (`rounded-card`), hero and stage 22â€“26 px,
   buttons and pills fully round.
 - Depth: `shadow-card` is a hairline; `shadow-raised` lifts the hero, the
   onboarding scenes and anything floating.
 - Motion: entrances rise 10 px and fade in over 0.55 s (`rise`), staggered by
-  40–60 ms. The voice bars `dance`, the caret blinks, connectors `flow`.
+  40â€“60 ms. The voice bars `dance`, the caret blinks, connectors `flow`.
   Everything stops under *Reduce motion*.
 
 ## Components (`src/ui`)
@@ -79,7 +80,7 @@ tokens and Tailwind's `dark:` variant both honour).
 | Component | Use |
 | --- | --- |
 | `LogoMark`, `Wordmark` | The brand. `LogoMark live` moves its bars while listening. |
-| `CloudMark` | Parler Cloud: the mark with a cloud badge, on surface cards. |
+| `CloudMark` | Hablar Cloud: the mark with a cloud badge, on surface cards. |
 | `Button` | `primary` for the one main action of a screen, `secondary` otherwise, `ghost` for skip (onboarding's back is a round arrow `IconButton`), `accent` sparingly. Sizes `sm`, `md`, `lg` (onboarding). |
 | `IconButton` | Icon-only actions; always labelled. |
 | `Card` | Every group of content. |
@@ -104,12 +105,12 @@ tokens and Tailwind's `dark:` variant both honour).
 - **Onboarding**: words on the left (title, one decision, the main action at
   the bottom right), a *stage* on the right where the scene plays.
 - **The pill**: a dark capsule centred at the bottom of the screen, never
-  focusable: a vermilion dot and live bars while listening, a spinner and a
+  focusable: a green dot and live bars while listening, a spinner and a
   wave while writing, a few words when something went wrong.
 
 ## Writing
 
-- Speak to the person: "Hold ⌥ Space and speak", "Your words will appear
+- Speak to the person: "Hold âŒ¥ Space and speak", "Your words will appear
   here". French uses *vous*.
 - Buttons are verbs: *Continue*, *Try again*, *Open settings*.
 - Errors say what happened and what to do, in one or two sentences, without
@@ -122,7 +123,8 @@ tokens and Tailwind's `dark:` variant both honour).
 ## Accessibility
 
 - Text meets WCAG AA contrast (4.5:1) on its surfaces in both themes; that is
-  why vermilion text uses `accent-text` rather than `accent`.
-- Focus is visible everywhere (a vermilion ring; fields use their own).
+  why green text uses `accent-text` rather than `accent`.
+- Focus is visible everywhere (a green ring; fields use their own).
 - Click targets are at least 32 px; icon-only buttons carry labels.
 - Animations respect *Reduce motion*.
+

@@ -10,7 +10,8 @@ const VARIANTS: Record<ButtonVariant, string> = {
     "bg-surface text-text shadow-card hover:bg-surface-2 disabled:opacity-45",
   ghost: "text-text-2 hover:bg-text/5 hover:text-text disabled:opacity-40",
   accent:
-    "bg-accent text-white hover:brightness-105 disabled:opacity-40 shadow-[0_1px_2px_rgb(0_0_0/0.18)]",
+    "bg-accent text-on-accent hover:brightness-105 disabled:opacity-40 shadow-[0_1px_2px_rgb(0_0_0/0.18)]",
+
 };
 
 const SIZES = {

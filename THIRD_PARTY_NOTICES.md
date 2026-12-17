@@ -1,11 +1,11 @@
-# Third-party notices
+﻿# Third-party notices
 
-Parler is MIT-licensed (see [LICENSE](LICENSE)). It builds on the following
+Hablar is MIT-licensed (see [LICENSE](LICENSE)). It builds on the following
 open-source work.
 
 ## Handy
 
-Parts of Parler are adapted from [Handy](https://github.com/cjpais/Handy):
+Parts of Hablar are adapted from [Handy](https://github.com/cjpais/Handy):
 the non-activating overlay window (`src-tauri/src/overlay.rs`) and the
 keyboard-layout-aware paste shortcut (`src-tauri/src/paste.rs`). Microphone
 capture uses [`handy-recorder`](https://crates.io/crates/handy-recorder),
@@ -40,7 +40,7 @@ SOFTWARE.
 Transcription on this computer runs on
 [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp), through
 its Rust bindings ([`transcribe-cpp`](https://crates.io/crates/transcribe-cpp)),
-built into Parler (macOS) or shipped next to it (Windows, Linux). It includes
+built into Hablar (macOS) or shipped next to it (Windows, Linux). It includes
 [ggml](https://github.com/ggml-org/ggml), [miniz](https://github.com/richgel999/miniz)
 and code translated from [Silero VAD](https://github.com/snakers4/silero-vad),
 all under the MIT licence.
@@ -75,7 +75,7 @@ SOFTWARE.
 
 ## Speech models
 
-Parler doesn't ship a model: one is downloaded when transcription on this
+Hablar doesn't ship a model: one is downloaded when transcription on this
 computer is turned on, from the GGUF conversions published by
 [handy-computer](https://huggingface.co/handy-computer) on Hugging Face.
 
@@ -93,3 +93,4 @@ computer is turned on, from the GGUF conversions published by
   [whisper-large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo),
   released under the MIT licence (the conversion is published under
   Apache-2.0); converted to GGUF and quantized by handy-computer.
+

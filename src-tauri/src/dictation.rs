@@ -3,6 +3,7 @@
 //! finished transcription) arrives on its channel, so nothing races.
 
 use crate::audio::{self, CaptureEvent, CaptureSink, MicrophoneError};
+use crate::cleanup;
 use crate::history::{self, History};
 use crate::overlay::{self, Hint, Phase as OverlayPhase};
 use crate::paste::{self, PasteError};
@@ -41,7 +42,7 @@ pub enum Event {
     Press,
     /// The dictation shortcut came up.
     Release,
-    /// Start or stop, from the tray, the window or `parler --toggle`.
+    /// Start or stop, from the tray, the window or `hablar --toggle`.
     Toggle,
     /// Esc, while dictating: twice in a row cancels.
     Escape,
@@ -82,6 +83,8 @@ pub enum Outcome {
         text: String,
         duration_ms: u64,
         provider: String,
+        /// The cloud cleanup was on but failed: the raw transcript was used.
+        cleanup_failed: bool,
     },
     /// Nobody spoke, or the model heard nothing.
     Silence,
@@ -116,10 +119,10 @@ pub enum Problem {
     Microphone {
         detail: String,
     },
-    /// The system's privacy settings keep Parler from the microphone.
+    /// The system's privacy settings keep Hablar from the microphone.
     MicrophoneDenied,
     /// A whole recording of digital silence: a muted microphone, or one the
-    /// system lets Parler open but not hear.
+    /// system lets Hablar open but not hear.
     NoSound,
     Paste {
         error: PasteError,
@@ -219,7 +222,7 @@ struct Controller {
     /// Dictations that couldn't be sent, on disk.
     pending: Arc<Pending>,
     /// The unsent dictation being sent again from the window: its text is
-    /// copied rather than pasted into Parler itself, and once sent it
+    /// copied rather than pasted into Hablar itself, and once sent it
     /// leaves the store.
     resending: Option<u64>,
     /// The unsent dictation the current problem is about, which the
@@ -232,7 +235,7 @@ struct Controller {
 impl Controller {
     fn run(mut self, rx: Receiver<Event>) {
         for event in rx {
-            // A bug in one event mustn't end dictation until Parler restarts:
+            // A bug in one event mustn't end dictation until Hablar restarts:
             // the panic is logged (see lib.rs), and the loop starts afresh.
             if panic::catch_unwind(AssertUnwindSafe(|| self.handle(event))).is_err() {
                 self.recover();
@@ -437,7 +440,7 @@ impl Controller {
             Err(error) => {
                 log::warn!("Could not start recording: {error}");
                 shortcut::set_cancel_active(&self.app, false);
-                // Only the system settings can let Parler in.
+                // Only the system settings can let Hablar in.
                 let denied = matches!(error, MicrophoneError::Denied);
                 self.fail(error.into(), denied);
             }
@@ -528,9 +531,21 @@ impl Controller {
                 text,
                 duration_ms,
                 provider,
+                cleanup_failed,
             } => {
                 self.end();
-                overlay::hide(&self.app);
+                // A failed cleanup leaves the pill up a moment longer, to say
+                // the raw transcript was used.
+                if cleanup_failed {
+                    overlay::hide_after_hint(
+                        &self.app,
+                        Hint::CleanupFailed,
+                        Duration::from_secs(4),
+                        self.sounds(),
+                    );
+                } else {
+                    overlay::hide(&self.app);
+                }
                 self.forget_kept(kept);
                 self.forget_resent();
                 self.app
@@ -617,22 +632,33 @@ impl Controller {
     fn pending_changed(&self) {
         let _ = self
             .app
-            .emit_to("main", "parler://pending", self.pending.list());
+            .emit_to("main", "hablar://pending", self.pending.list());
     }
 
     fn deliver(&self, text: String, output: Output) {
-        // A retry is started from Parler's own window: pasting would type
-        // into Parler, so the text goes to the clipboard.
+        // A retry is started from Hablar's own window: pasting would type
+        // into Hablar, so the text goes to the clipboard.
         if self.resending.is_some() || output == Output::Copy {
             if let Err(error) = paste::copy(&self.app, &text) {
                 let _ = self.tx.send(Event::PasteFailed(error));
             }
             return;
         }
+        let also_copy = output == Output::PasteAndCopy;
         let app = self.app.clone();
         let tx = self.tx.clone();
         thread::spawn(move || {
-            if let Err(error) = paste::paste(&app, &with_trailing_space(&text)) {
+            let pasted = paste::paste(&app, &with_trailing_space(&text));
+            // A combined paste leaves the transcript on the clipboard, as a
+            // plain copy: paste's own restore has run by now, and doing this
+            // before it would only be undone.
+            if also_copy {
+                if let Err(error) = paste::copy(&app, &text) {
+                    log::warn!("Copy after paste failed: {error:?}");
+                    let _ = tx.send(Event::PasteFailed(error));
+                }
+            }
+            if let Err(error) = pasted {
                 log::warn!("Paste failed: {error:?}");
                 let _ = tx.send(Event::PasteFailed(error));
             }
@@ -748,7 +774,7 @@ impl Controller {
             current.clone()
         };
         tray::set_recording(&self.app, state != State::Idle);
-        let _ = self.app.emit_to("main", "parler://status", status);
+        let _ = self.app.emit_to("main", "hablar://status", status);
     }
 }
 
@@ -773,11 +799,14 @@ fn prepare(samples: &[f32]) -> Result<Speech, Outcome> {
 }
 
 /// On this computer, a native crash (a GPU driver, the model) would end
-/// Parler and the dictation with it. So the speech is kept first, among the
+/// Hablar and the dictation with it. So the speech is kept first, among the
 /// dictations that couldn't be sent, which survive a restart; it leaves the
 /// store once transcribed or cancelled. Its id.
 fn keep_while_local(settings: &Settings, pending: &Pending, speech: &Speech) -> Option<u64> {
-    if settings.provider != local::ID {
+    // Transcribed on this computer now, or about to be: the cloud may fall
+    // back to the local model, so the rescue is armed either way.
+    let transcribes_here = settings.provider == local::ID || local_fallback(settings).is_some();
+    if !transcribes_here {
         return None;
     }
     Some(pending.save(speech.wav.clone(), speech.duration_ms, local::interrupted()))
@@ -794,6 +823,19 @@ async fn send(settings: &Settings, speech: Speech, retry_after: Option<Duration>
     match providers::transcribe(&request, speech.wav.clone()).await {
         Ok(text) if text.is_empty() => Outcome::Silence,
         Ok(text) => {
+            let mut text = text;
+            let mut cleanup_failed = false;
+            if settings.cleanup.enabled {
+                match cleanup::tidy(settings, &text).await {
+                    Ok(Some(cleaned)) => text = cleaned,
+                    // Off, or nothing to clean.
+                    Ok(None) => {}
+                    Err(error) => {
+                        log::warn!("Cleanup failed; using the raw transcript: {error}");
+                        cleanup_failed = true;
+                    }
+                }
+            }
             log::info!(
                 "Transcribed {:.1}s of speech in {:.2}s",
                 speech.duration_ms as f64 / 1000.0,
@@ -803,6 +845,60 @@ async fn send(settings: &Settings, speech: Speech, retry_after: Option<Duration>
                 text,
                 duration_ms: speech.duration_ms,
                 provider: request.provider_label().to_string(),
+                cleanup_failed,
+            }
+        }
+        Err(error) => {
+            // The service may be down; a model on this computer can take
+            // the dictation instead.
+            if !request.is_local() {
+                if let Some(fallback) = local_fallback(settings) {
+                    return transcribe_locally(&fallback, speech, retry_after).await;
+                }
+            }
+            match retry_after {
+                Some(wait) if error.is_transient() => {
+                    let _ = tauri::async_runtime::spawn_blocking(move || thread::sleep(wait)).await;
+                    Outcome::TryAgain { error, speech }
+                }
+                _ => Outcome::Failed { error, speech },
+            }
+        }
+    }
+}
+
+/// Sends the speech through the model on this computer. The fallback of
+/// `send`: the provider can't be the local one, and the request is known
+/// to succeed, so nothing here falls back again.
+async fn transcribe_locally(
+    settings: &Settings,
+    speech: Speech,
+    retry_after: Option<Duration>,
+) -> Outcome {
+    let request = match Request::from_settings(settings) {
+        Ok(request) => request,
+        Err(error) => return Outcome::Failed { error, speech },
+    };
+    match providers::transcribe(&request, speech.wav.clone()).await {
+        Ok(text) if text.is_empty() => Outcome::Silence,
+        Ok(text) => {
+            let mut text = text;
+            let mut cleanup_failed = false;
+            if settings.cleanup.enabled {
+                match cleanup::tidy(settings, &text).await {
+                    Ok(Some(cleaned)) => text = cleaned,
+                    Ok(None) => {}
+                    Err(error) => {
+                        log::warn!("Cleanup failed; using the raw transcript: {error}");
+                        cleanup_failed = true;
+                    }
+                }
+            }
+            Outcome::Text {
+                text,
+                duration_ms: speech.duration_ms,
+                provider: request.provider_label().to_string(),
+                cleanup_failed,
             }
         }
         Err(error) => match retry_after {
@@ -813,6 +909,21 @@ async fn send(settings: &Settings, speech: Speech, retry_after: Option<Duration>
             _ => Outcome::Failed { error, speech },
         },
     }
+}
+
+/// When the current request is not local, a local model set up on this
+/// computer can take the dictation instead: the same settings with the
+/// local provider, which is refused when no model is usable.
+fn local_fallback(settings: &Settings) -> Option<Settings> {
+    if settings.provider == local::ID {
+        return None;
+    }
+    let mut fallback = settings.clone();
+    fallback.provider = local::ID.to_string();
+    if Request::from_settings(&fallback).is_err() {
+        return None;
+    }
+    Some(fallback)
 }
 
 /// Closing quotes and brackets that may follow the end of a sentence.
@@ -863,12 +974,12 @@ mod tests {
             ("هل أنت هنا؟", "هل أنت هنا؟ "),
             // No closing mark: the text may go on.
             ("meet at 14:00", "meet at 14:00"),
-            ("parler.app", "parler.app"),
+            ("hablar.app", "hablar.app"),
             ("He said “yes”", "He said “yes”"),
             ("", ""),
             // Written without spaces between sentences.
             ("谢谢你的反馈。", "谢谢你的反馈。"),
-            ("我们用 Parler.", "我们用 Parler."),
+            ("我们用 Hablar.", "我们用 Hablar."),
             ("ありがとう!", "ありがとう!"),
             ("ขอบคุณครับ.", "ขอบคุณครับ."),
         ] {
@@ -950,8 +1061,17 @@ mod tests {
     }
 
     #[test]
+    fn without_a_usable_local_model_the_cloud_is_not_fallen_back_to() {
+        // No model downloaded on this computer: the local request is
+        // refused, so a failing cloud dictation is reported rather than
+        // sent nowhere.
+        let settings = custom(String::new());
+        assert!(local_fallback(&settings).is_none());
+    }
+
+    #[test]
     fn a_local_dictation_is_kept_until_transcribed() {
-        let dir = std::env::temp_dir().join(format!("parler-kept-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("hablar-kept-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let pending = Pending::load(dir.clone());
         assert_eq!(

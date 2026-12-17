@@ -36,7 +36,7 @@ export interface Snapshot {
   pending: Unsent[];
 }
 
-/** The Parler Cloud account of this computer. */
+/** The Hablar Cloud account of this computer. */
 export interface CloudValue {
   signedIn: boolean;
   /** The last account the service sent, while signed in. */
@@ -49,16 +49,16 @@ export interface CloudValue {
   received: (account: CloudAccount) => void;
 }
 
-interface ParlerValue extends Snapshot {
+interface HablarValue extends Snapshot {
   provider: Provider | undefined;
   /** Saves a change; resolves to an error message when it was refused. */
   update: (patch: Partial<Settings>) => Promise<string | null>;
   cloud: CloudValue;
-  /** Whether the system lets Parler use the microphone. */
+  /** Whether the system lets Hablar use the microphone. */
   microphone: MicrophoneAccess;
 }
 
-const ParlerContext = createContext<ParlerValue | null>(null);
+const HablarContext = createContext<HablarValue | null>(null);
 
 export async function loadSnapshot(): Promise<Snapshot> {
   const [info, settings, providers, status, history, stats, pending] = await Promise.all([
@@ -73,7 +73,7 @@ export async function loadSnapshot(): Promise<Snapshot> {
   return { info, settings, providers, status, history, stats, pending };
 }
 
-export function ParlerProvider({
+export function HablarProvider({
   initial,
   children,
 }: {
@@ -91,7 +91,7 @@ export function ParlerProvider({
 
   useEffect(() => {
     const subscriptions = [
-      // Signing in or out of Parler Cloud changes the settings from the
+      // Signing in or out of Hablar Cloud changes the settings from the
       // backend: later saves build on that.
       events.settings((next) => {
         latest.current = next;
@@ -128,7 +128,7 @@ export function ParlerProvider({
   const cloud = useCloudAccount(settings);
   const microphone = useMicrophoneAccess(initial.info.platform);
 
-  const value = useMemo<ParlerValue>(
+  const value = useMemo<HablarValue>(
     () => ({
       info: initial.info,
       providers: initial.providers,
@@ -146,12 +146,12 @@ export function ParlerProvider({
   );
 
   return (
-    <ParlerContext.Provider value={value}>{children}</ParlerContext.Provider>
+    <HablarContext.Provider value={value}>{children}</HablarContext.Provider>
   );
 }
 
 /**
- * Follows the Parler Cloud account while it is the service: loaded at once,
+ * Follows the Hablar Cloud account while it is the service: loaded at once,
  * then again whenever the window comes back to the front, so a plan bought
  * in the browser shows up.
  */
@@ -211,7 +211,7 @@ function useCloudAccount(settings: Settings): CloudValue {
 }
 
 /**
- * Whether the system lets Parler use the microphone, checked again whenever
+ * Whether the system lets Hablar use the microphone, checked again whenever
  * the window comes back to the front: access taken away in the system
  * settings shows on Home before a dictation runs into it. Linux doesn't say.
  */
@@ -237,8 +237,8 @@ function useMicrophoneAccess(platform: string): MicrophoneAccess {
   return access;
 }
 
-export function useParler(): ParlerValue {
-  const value = useContext(ParlerContext);
-  if (!value) throw new Error("useParler outside ParlerProvider");
+export function useHablar(): HablarValue {
+  const value = useContext(HablarContext);
+  if (!value) throw new Error("useHablar outside HablarProvider");
   return value;
 }

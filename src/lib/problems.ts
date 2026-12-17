@@ -14,7 +14,7 @@ export interface ProblemText {
   needsAccessibility: boolean;
   /** Fixing it may mean the system's microphone privacy settings. */
   needsMicrophone: boolean;
-  /** Fixing it means signing in to Parler Cloud again. */
+  /** Fixing it means signing in to Hablar Cloud again. */
   needsSignIn: boolean;
   /** Fixing it means downloading the model that transcribes on this computer. */
   needsModel: boolean;

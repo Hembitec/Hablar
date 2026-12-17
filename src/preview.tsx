@@ -13,7 +13,7 @@ const params = new URLSearchParams(location.search);
 const view = params.get("view") ?? "main";
 const onboarded = params.get("onboarded") === "1";
 const platform = params.get("platform") ?? "macos";
-// Parler Cloud: `cloud=signed-out|trial|active|canceling|past-due|inactive|canceled|offline`
+// Hablar Cloud: `cloud=signed-out|trial|active|canceling|past-due|inactive|canceled|offline`
 // (`signed-in` is `active`) picks it as the service, in that state.
 // `signin=wait|approve|deny|expire` decides how a sign-in ends (default: approve).
 const cloudMode = params.get("cloud");
@@ -28,7 +28,7 @@ const localMode = params.get("local");
 
 let settings: Record<string, unknown> & { apiKeys: Record<string, string>; provider: string } = {
   onboarded,
-  // A first launch suggests Parler Cloud; an existing setup keeps Groq here.
+  // A first launch suggests Hablar Cloud; an existing setup keeps Groq here.
   provider: cloudMode || !onboarded ? "cloud" : localMode ? "local" : "groq",
   apiKeys: {
     ...(onboarded || params.get("key") ? { groq: "gsk_demo" } : {}),
@@ -47,6 +47,15 @@ let settings: Record<string, unknown> & { apiKeys: Record<string, string>; provi
   shortcutMode: "smart",
   microphone: null,
   output: "paste",
+  localModelPath: "",
+  cleanup: {
+    enabled: false,
+    baseUrl: "https://api.openai.com/v1",
+    model: "gpt-4o-mini",
+    prompt:
+      "Clean up this dictation: remove filler words, false starts and repeated words; fix punctuation, capitalisation and obvious speech-recognition mistakes. Keep the speaker's meaning, wording and language. Do not add content, answer questions, or translate. Return only the cleaned text.",
+    apiKey: "",
+  },
   sounds: true,
   muteAudio: false,
   uiLanguage: params.get("lang") ?? "fr",
@@ -162,7 +171,7 @@ const usage = (monthHours: number, dayHours = 0.4) => ({
   monthLimitSeconds: 144_000,
 });
 const trialDays = Number(params.get("trialDays") ?? 2.4);
-const MANAGE_URL = "https://cloud.parler.synapsr.io/account";
+const MANAGE_URL = "https://cloud.hablar.synapsr.io/account";
 const account = (mode: string | null) => {
   const base = {
     email: params.get("email") ?? "camille@example.com",
@@ -199,15 +208,15 @@ const account = (mode: string | null) => {
   }
 };
 const CLOUD_ERRORS: Record<string, object> = {
-  subscription: { kind: "subscriptionRequired", provider: "Parler Cloud", manageUrl: MANAGE_URL },
-  fairday: { kind: "fairUseDay", provider: "Parler Cloud" },
-  fairmonth: { kind: "fairUseMonth", provider: "Parler Cloud" },
-  signedout: { kind: "signedOut", provider: "Parler Cloud" },
+  subscription: { kind: "subscriptionRequired", provider: "Hablar Cloud", manageUrl: MANAGE_URL },
+  fairday: { kind: "fairUseDay", provider: "Hablar Cloud" },
+  fairmonth: { kind: "fairUseMonth", provider: "Hablar Cloud" },
+  signedout: { kind: "signedOut", provider: "Hablar Cloud" },
 };
 // Transcribing on this computer: `problem=modelMissing` or `problem=localFailed`.
 const LOCAL_ERRORS: Record<string, object> = {
-  modelMissing: { kind: "modelMissing", provider: "Parler (local)" },
-  localFailed: { kind: "localFailed", provider: "Parler (local)", detail: "the model couldn't be loaded" },
+  modelMissing: { kind: "modelMissing", provider: "Hablar (local)" },
+  localFailed: { kind: "localFailed", provider: "Hablar (local)", detail: "the model couldn't be loaded" },
 };
 Object.assign(CLOUD_ERRORS, LOCAL_ERRORS);
 // The models that transcribe on this computer, and their downloads.
@@ -218,9 +227,21 @@ type LocalState =
   | { state: "verifying" }
   | { state: "ready" }
   | { state: "failed"; error: { kind: string; detail?: string } };
+type PreviewLocal = {
+  id: string;
+  name: string;
+  sizeBytes: number;
+  languages: string[] | null;
+  supportsVocabulary: boolean;
+  recommended: boolean;
+  state: LocalState;
+  backend: string | null;
+  imported: boolean;
+  path: string | null;
+};
 const LOCAL_MODELS = [
-  { id: "parakeet-ultra", name: "Parakeet Ultra", sizeBytes: 740_363_168, languages: PARAKEET_LANGUAGES, supportsVocabulary: false },
-  { id: "whisper-large-v3-turbo", name: "Whisper Large v3 Turbo", sizeBytes: 619_628_128, languages: null, supportsVocabulary: true },
+  { id: "parakeet-ultra", name: "Parakeet Ultra", sizeBytes: 740_363_168, languages: PARAKEET_LANGUAGES, supportsVocabulary: false, imported: false, path: null },
+  { id: "whisper-large-v3-turbo", name: "Whisper Large v3 Turbo", sizeBytes: 619_628_128, languages: null, supportsVocabulary: true, imported: false, path: null },
 ];
 const initialLocal = (): LocalState => {
   switch (localMode) {
@@ -244,7 +265,7 @@ const downloads: Record<string, ReturnType<typeof setInterval>> = {};
 const localModels = () => {
   const spoken = settings.language === "auto" ? (settings.uiLanguage as string) : (settings.language as string);
   const parakeet = PARAKEET_LANGUAGES.includes(spoken);
-  return LOCAL_MODELS.map((m) => ({
+  const listed: PreviewLocal[] = LOCAL_MODELS.map((m) => ({
     ...m,
     recommended: (m.id === "parakeet-ultra") === parakeet,
     state: localStates[m.id],
@@ -253,11 +274,33 @@ const localModels = () => {
         ? (params.get("backend") ?? "Metal · Apple M4")
         : null,
   }));
+  // A model file picked on this computer: the preview shows it as ready.
+  const importedPath = String(settings.localModelPath ?? "").trim();
+  if (importedPath) {
+    listed.push({
+      id: "imported:preview",
+      name: "Parakeet Unified EN 0.6B",
+      sizeBytes: 731_357_568,
+      languages: ["en"],
+      supportsVocabulary: true,
+      recommended: false,
+      state: { state: "ready" } as LocalState,
+      backend: null,
+      imported: true,
+      path: importedPath,
+    });
+  }
+  return listed;
 };
-const localChanged = () => setTimeout(() => emit("parler://local-models", localModels()), 0);
+const localChanged = () => setTimeout(() => emit("hablar://local-models", localModels()), 0);
 const chosenLocal = () => {
   const models = localModels();
-  return models.find((m) => m.id === (settings.models as Record<string, string>).local) ?? models.find((m) => m.recommended)!;
+  const importedPath = String(settings.localModelPath ?? "").trim();
+  return (
+    models.find((m) => m.imported && m.path === importedPath) ??
+    models.find((m) => m.id === (settings.models as Record<string, string>).local) ??
+    models.find((m) => m.recommended)!
+  );
 };
 const startDownload = (id: string) => {
   const model = LOCAL_MODELS.find((m) => m.id === id)!;
@@ -293,7 +336,7 @@ const MICROPHONE_PROBLEMS: Record<string, object> = {
   nosound: { kind: "noSound" },
   micdenied: { kind: "microphoneDenied" },
 };
-// `problem=1` (offline), a Parler Cloud one (`subscription`, `fairday`,
+// `problem=1` (offline), a Hablar Cloud one (`subscription`, `fairday`,
 // `fairmonth`, `signedout`), a microphone one (`nosound`, `micdenied`), or
 // `key`: a key alone waiting for Accessibility.
 const problemParam = params.get("problem");
@@ -332,7 +375,7 @@ let status = {
 };
 const statusChanged = (next: Partial<typeof status>) => {
   status = { ...status, ...next };
-  emit("parler://status", status);
+  emit("hablar://status", status);
 };
 // Updates: `update=available|downloading|waiting|restarting|error|offline|uptodate|disabled`.
 // `error` is a failed install (on Home and in Settings), `offline` a failed check.
@@ -350,7 +393,7 @@ const updateMode = params.get("update");
 // `log=offline|tooMany|failed` makes sending the log to support fail that way.
 const logMode = params.get("log");
 let polls = 0;
-const settingsChanged = () => setTimeout(() => emit("parler://settings", settings), 0);
+const settingsChanged = () => setTimeout(() => emit("hablar://settings", settings), 0);
 
 mockWindows(view === "overlay" ? "overlay" : "main");
 mockIPC(
@@ -362,7 +405,7 @@ mockIPC(
       case "get_settings":
         return settings;
       case "save_settings": {
-        // As in the backend, the window never writes the Parler Cloud token.
+        // As in the backend, the window never writes the Hablar Cloud token.
         const next = a.settings as typeof settings;
         const apiKeys = { ...next.apiKeys };
         delete apiKeys.cloud;
@@ -378,7 +421,7 @@ mockIPC(
               resolve({
                 deviceCode: "dc_preview",
                 userCode: "K7PM-Q2XW",
-                verificationUrl: "https://cloud.parler.synapsr.io/link?code=K7PM-Q2XW",
+                verificationUrl: "https://cloud.hablar.synapsr.io/link?code=K7PM-Q2XW",
                 expiresIn: 600,
                 interval: 2,
                 deviceName: "MacBook Pro",
@@ -398,7 +441,7 @@ mockIPC(
         if (!settings.apiKeys.cloud) return null;
         if (cloudMode === "offline") {
           return new Promise((_, reject) =>
-            setTimeout(() => reject({ kind: "offline", provider: "Parler Cloud" }), 400),
+            setTimeout(() => reject({ kind: "offline", provider: "Hablar Cloud" }), 400),
           );
         }
         return new Promise((resolve) =>
@@ -413,15 +456,56 @@ mockIPC(
       }
       case "get_providers":
         return [
-          { id: "cloud", label: "Parler Cloud", baseUrl: "https://cloud.parler.synapsr.io/v1", defaultModel: "whisper-large-v3-turbo", models: [], requiresApiKey: true, apiKeyUrl: null },
+          { id: "cloud", label: "Hablar Cloud", baseUrl: "https://cloud.hablar.synapsr.io/v1", defaultModel: "whisper-large-v3-turbo", models: [], requiresApiKey: true, apiKeyUrl: null },
           { id: "groq", label: "Groq", baseUrl: "", defaultModel: "whisper-large-v3-turbo", models: ["whisper-large-v3-turbo", "whisper-large-v3"], requiresApiKey: true, apiKeyUrl: "https://console.groq.com/keys" },
           { id: "openai", label: "OpenAI", baseUrl: "", defaultModel: "gpt-4o-mini-transcribe", models: ["gpt-4o-mini-transcribe", "gpt-4o-transcribe", "whisper-1"], requiresApiKey: true, apiKeyUrl: "https://platform.openai.com/api-keys" },
           { id: "fireworks", label: "Fireworks", baseUrl: "", defaultModel: "whisper-v3-turbo", models: ["whisper-v3-turbo", "whisper-v3"], requiresApiKey: true, apiKeyUrl: "https://app.fireworks.ai" },
           { id: "custom", label: "Custom", baseUrl: "", defaultModel: "whisper-1", models: [], requiresApiKey: false, apiKeyUrl: null },
-          { id: "local", label: "Parler (local)", baseUrl: "", defaultModel: "parakeet-ultra", models: ["parakeet-ultra", "whisper-large-v3-turbo"], requiresApiKey: false, apiKeyUrl: null },
+          { id: "local", label: "Hablar (local)", baseUrl: "", defaultModel: "parakeet-ultra", models: ["parakeet-ultra", "whisper-large-v3-turbo"], requiresApiKey: false, apiKeyUrl: null },
         ];
       case "local_models":
         return localModels();
+      case "find_local_models":
+        // `found=0` shows the empty state.
+        return params.get("found") === "0"
+          ? []
+          : [
+              {
+                path: "C:\\Users\\demo\\AppData\\Local\\hex\\models\\parakeet-unified-en-0.6b-Q8_0.gguf",
+                name: "Parakeet Unified EN 0.6B",
+                sizeBytes: 731_357_568,
+                languages: ["en"],
+                architecture: "parakeet",
+                source: "HEX",
+              },
+              {
+                path: "C:\\Users\\demo\\Downloads\\whisper-large-v3-turbo-Q5_K_M.gguf",
+                name: "Whisper Large v3 Turbo",
+                sizeBytes: 619_628_128,
+                languages: null,
+                architecture: "whisper",
+                source: null,
+              },
+            ];
+      case "inspect_local_model":
+        return {
+          path: String(a.path),
+          name: "Imported model",
+          sizeBytes: 731_357_568,
+          languages: ["en"],
+          architecture: "parakeet",
+          source: "HEX",
+        };
+      case "test_cleanup":
+        return new Promise((resolve, reject) =>
+          setTimeout(
+            () =>
+              params.get("cleanup") === "fail"
+                ? reject("the cleanup model answered HTTP 401: invalid API key")
+                : resolve("This is a test."),
+            700,
+          ),
+        );
       case "local_backend": {
         const [name, device] = (params.get("backend") ?? "Metal · Apple M4").split(" · ");
         return { kind: name.toLowerCase(), device: device ?? "" };
@@ -446,7 +530,7 @@ mockIPC(
         return unsent;
       case "delete_pending":
         unsent = unsent.filter((u) => u.id !== a.id);
-        setTimeout(() => emit("parler://pending", unsent), 0);
+        setTimeout(() => emit("hablar://pending", unsent), 0);
         return null;
       case "retry_dictation": {
         // `null` is the one the banner is about: the newest.
@@ -458,7 +542,7 @@ mockIPC(
             return;
           }
           unsent = unsent.filter((u) => u.id !== id);
-          emit("parler://pending", unsent);
+          emit("hablar://pending", unsent);
           statusChanged({ state: "idle", problem: null, canRetry: false });
         }, 1400);
         return null;
@@ -497,10 +581,10 @@ mockIPC(
         let progress = 0;
         const step = setInterval(() => {
           progress = Math.min(1, progress + 0.1);
-          emit("parler://update", { state: "downloading", version: "0.1.3", progress });
+          emit("hablar://update", { state: "downloading", version: "0.1.3", progress });
           if (progress >= 1) {
             clearInterval(step);
-            setTimeout(() => emit("parler://update", { state: "restarting", version: "0.1.3", waiting: false }), 300);
+            setTimeout(() => emit("hablar://update", { state: "restarting", version: "0.1.3", waiting: false }), 300);
           }
         }, 250);
         return null;
@@ -525,7 +609,7 @@ mockIPC(
               () =>
                 chosenLocal().state.state === "ready"
                   ? resolve(null)
-                  : reject({ kind: "modelMissing", provider: "Parler (local)" }),
+                  : reject({ kind: "modelMissing", provider: "Hablar (local)" }),
               1200,
             ),
           );
@@ -551,19 +635,19 @@ if (view === "overlay") {
   createRoot(document.getElementById("root")!).render(<Overlay />);
   const phase = params.get("phase") ?? "recording";
   setTimeout(async () => {
-    // `error=subscription|fairday|fairmonth|signedout` shows a Parler Cloud
+    // `error=subscription|fairday|fairmonth|signedout` shows a Hablar Cloud
     // problem, `error=nosound|micdenied` a microphone one.
     const errorParam = params.get("error") ?? "";
     const error = CLOUD_ERRORS[errorParam] ?? { kind: "unauthorized", provider: "Groq" };
     const shown = MICROPHONE_PROBLEMS[errorParam] ?? { kind: "transcription", error };
-    await emit("parler://overlay", { phase, sounds: false, problem: phase === "error" ? shown : null });
+    await emit("hablar://overlay", { phase, sounds: false, problem: phase === "error" ? shown : null });
     // `hint=escapeAgain` shows what a first Esc says; `hint=noSound`, what a
     // silent microphone does, kept until signal comes back.
     const hint = params.get("hint");
     const kept = hint === "noSound";
     if (hint) {
       setTimeout(
-        () => emit("parler://overlay-hint", { hint, durationMs: kept ? null : 60_000, sounds: false }),
+        () => emit("hablar://overlay-hint", { hint, durationMs: kept ? null : 60_000, sounds: false }),
         400,
       );
     }
@@ -571,7 +655,7 @@ if (view === "overlay") {
     setInterval(() => {
       t += 1;
       // A silent microphone draws flat bars.
-      emit("parler://level", kept ? 0 : Math.abs(Math.sin(t / 3)) * 0.8 * Math.random() + 0.1);
+      emit("hablar://level", kept ? 0 : Math.abs(Math.sin(t / 3)) * 0.8 * Math.random() + 0.1);
     }, 60);
   }, 300);
 } else {

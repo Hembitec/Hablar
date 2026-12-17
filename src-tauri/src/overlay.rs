@@ -42,6 +42,8 @@ pub enum Hint {
     EscapeAgain,
     /// Nothing at all has come from the microphone yet.
     NoSound,
+    /// The cloud cleanup was on, but failed: the raw transcript was used.
+    CleanupFailed,
 }
 
 #[derive(Serialize, Clone)]
@@ -79,7 +81,7 @@ pub fn create(app: &AppHandle) {
 
     match PanelBuilder::<_, OverlayPanel>::new(app, LABEL)
         .url(WebviewUrl::App("overlay.html".into()))
-        .title("Parler")
+        .title("Hablar")
         .level(PanelLevel::Status)
         .size(tauri::Size::Logical(tauri::LogicalSize {
             width: WIDTH,
@@ -107,7 +109,7 @@ pub fn create(app: &AppHandle) {
 pub fn create(app: &AppHandle) {
     let built =
         tauri::WebviewWindowBuilder::new(app, LABEL, WebviewUrl::App("overlay.html".into()))
-            .title("Parler")
+            .title("Hablar")
             .inner_size(WIDTH, HEIGHT)
             .resizable(false)
             .maximizable(false)
@@ -146,7 +148,7 @@ fn show_with(app: &AppHandle, phase: Phase, sounds: bool, problem: Option<Proble
         #[cfg(target_os = "windows")]
         keep_on_top_without_focus(&window);
         let _ = window.emit(
-            "parler://overlay",
+            "hablar://overlay",
             OverlayEvent {
                 phase,
                 sounds,
@@ -196,13 +198,20 @@ pub fn clear_hint(app: &AppHandle) {
 
 fn emit_hint(app: &AppHandle, event: HintEvent) {
     if let Some(window) = app.get_webview_window(LABEL) {
-        let _ = window.emit("parler://overlay-hint", event);
+        let _ = window.emit("hablar://overlay-hint", event);
     }
 }
 
 /// Fades the pill out, then hides its window.
 pub fn hide(app: &AppHandle) {
     hide_after(app, Duration::ZERO);
+}
+
+/// Says `hint` for `duration`, then fades the pill out: a last word before a
+/// finished dictation goes.
+pub fn hide_after_hint(app: &AppHandle, hint_kind: Hint, duration: Duration, sounds: bool) {
+    hint(app, hint_kind, duration, sounds);
+    hide_after(app, duration + Duration::from_millis(500));
 }
 
 /// Shows a short-lived phase (nothing heard, an error) and hides it again.
@@ -223,7 +232,7 @@ fn hide_after(app: &AppHandle, delay: Duration) {
             return;
         };
         let _ = window.emit(
-            "parler://overlay",
+            "hablar://overlay",
             OverlayEvent {
                 phase: Phase::Hidden,
                 sounds: false,

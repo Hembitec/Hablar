@@ -1,6 +1,6 @@
 //! Dictations that couldn't be sent, kept on this computer until they are.
-//! Parler transcribes in the cloud only: without this, a dropped network or
-//! quitting Parler would lose minutes of speech.
+//! Hablar transcribes in the cloud only: without this, a dropped network or
+//! quitting Hablar would lose minutes of speech.
 //!
 //! Each one is two files under `<app data>/pending/`, readable by the user
 //! only: its speech as WAV, and a few facts in JSON (when, how long, why it
@@ -51,7 +51,7 @@ pub struct Unsent {
 struct Kept {
     unsent: Unsent,
     bytes: u64,
-    /// The audio itself when the disk refused it, kept until Parler quits.
+    /// The audio itself when the disk refused it, kept until Hablar quits.
     in_memory: Option<Vec<u8>>,
 }
 
@@ -115,7 +115,7 @@ impl Pending {
             Ok(()) => None,
             Err(e) => {
                 log::warn!(
-                    "Could not keep the unsent dictation on disk, only until Parler quits: {e}"
+                    "Could not keep the unsent dictation on disk, only until Hablar quits: {e}"
                 );
                 self.delete_files(id);
                 Some(wav)
@@ -298,7 +298,7 @@ mod tests {
     /// An empty folder of its own for each test.
     fn folder(name: &str) -> PathBuf {
         let dir =
-            std::env::temp_dir().join(format!("parler-pending-{name}-{}", std::process::id()));
+            std::env::temp_dir().join(format!("hablar-pending-{name}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         dir
     }

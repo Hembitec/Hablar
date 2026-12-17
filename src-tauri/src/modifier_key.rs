@@ -16,7 +16,7 @@
 //! Presses and releases go to the dictation loop like the plugin's, so every
 //! shortcut mode behaves the same.
 //!
-//! The tap needs the Accessibility permission Parler already asks for. Until
+//! The tap needs the Accessibility permission Hablar already asks for. Until
 //! it has it, the window says so and the tap is retried every few seconds,
 //! so the key works as soon as the permission is granted.
 
@@ -59,6 +59,10 @@ impl Key {
             Key::RightCommand => 54,
             Key::RightOption => 61,
             Key::RightControl => 62,
+            // Windows-only keys: never registered here (see `shortcut`), but
+            // the variants must still answer.
+            Key::RightShift => 60,
+            Key::CapsLock => 57,
         }
     }
 
@@ -70,6 +74,8 @@ impl Key {
             Key::RightCommand => 0x10,
             Key::RightOption => 0x40,
             Key::RightControl => 0x2000,
+            Key::RightShift => 0x4,
+            Key::CapsLock => 0x0001_0000,
         }
     }
 
@@ -80,6 +86,8 @@ impl Key {
             Key::RightCommand => 0x0010_0000,
             Key::RightOption => 0x0008_0000,
             Key::RightControl => 0x0004_0000,
+            Key::RightShift => 0x0002_0000,
+            Key::CapsLock => 0x0001_0000,
         }
     }
 

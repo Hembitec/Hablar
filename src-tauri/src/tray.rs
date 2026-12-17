@@ -10,7 +10,7 @@ use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIcon, TrayIconBuilder, TrayIconEvent};
 use tauri::{AppHandle, Emitter, Manager};
 
-const ID: &str = "parler";
+const ID: &str = "hablar";
 const IDLE_ICON: &[u8] = include_bytes!("../icons/tray.png");
 const RECORDING_ICON: &[u8] = include_bytes!("../icons/tray-recording.png");
 
@@ -21,25 +21,27 @@ const RECORDING_ICON: &[u8] = include_bytes!("../icons/tray-recording.png");
 pub struct Labels {
     open: String,
     toggle: String,
+    paste_last: String,
     copy_last: String,
     history: String,
     quit: String,
-    /// "Update to Parler {version}".
+    /// "Update to Hablar {version}".
     update: String,
-    /// "Updating to Parler {version}…".
+    /// "Updating to Hablar {version}…".
     updating: String,
 }
 
 impl Default for Labels {
     fn default() -> Self {
         Self {
-            open: "Open Parler".into(),
+            open: "Open Hablar".into(),
             toggle: "Start or stop dictation".into(),
+            paste_last: "Paste last transcript".into(),
             copy_last: "Copy last transcript".into(),
             history: "History…".into(),
-            quit: "Quit Parler".into(),
-            update: "Update to Parler {version}".into(),
-            updating: "Updating to Parler {version}…".into(),
+            quit: "Quit Hablar".into(),
+            update: "Update to Hablar {version}".into(),
+            updating: "Updating to Hablar {version}…".into(),
         }
     }
 }
@@ -52,7 +54,7 @@ fn menu(app: &AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
         .unwrap_or_else(|e| e.into_inner())
         .clone()
         .unwrap_or_default();
-    // Nothing to copy before the first dictation.
+    // Nothing to paste or copy before the first dictation.
     let has_history = app
         .try_state::<History>()
         .is_some_and(|history| !history.entries().is_empty());
@@ -62,6 +64,13 @@ fn menu(app: &AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
             &MenuItem::with_id(app, "open", &labels.open, true, None::<&str>)?,
             &MenuItem::with_id(app, "toggle", &labels.toggle, true, None::<&str>)?,
             &PredefinedMenuItem::separator(app)?,
+            &MenuItem::with_id(
+                app,
+                "paste_last",
+                &labels.paste_last,
+                has_history,
+                None::<&str>,
+            )?,
             &MenuItem::with_id(
                 app,
                 "copy_last",
@@ -128,17 +137,37 @@ fn copy_last(app: &AppHandle) {
     }
 }
 
+/// Pastes the last transcript where the person is typing.
+fn paste_last(app: &AppHandle) {
+    let last = app
+        .state::<History>()
+        .entries()
+        .into_iter()
+        .next()
+        .map(|entry| entry.text);
+    if let Some(text) = last {
+        // A paste blocks for a moment and needs the main thread free for
+        // the keystrokes, so it runs on its own thread.
+        let app = app.clone();
+        std::thread::spawn(move || {
+            if let Err(e) = paste::paste(&app, &text) {
+                log::warn!("Could not paste the last transcript: {e:?}");
+            }
+        });
+    }
+}
+
 /// Opens the window on its History page.
 fn show_history(app: &AppHandle) {
     crate::show_main_window(app);
-    let _ = app.emit_to("main", "parler://navigate", "history");
+    let _ = app.emit_to("main", "hablar://navigate", "history");
 }
 
 pub fn create(app: &AppHandle) -> tauri::Result<TrayIcon> {
     TrayIconBuilder::with_id(ID)
         .icon(Image::from_bytes(IDLE_ICON)?)
         .icon_as_template(true)
-        .tooltip("Parler")
+        .tooltip("Hablar")
         .menu(&menu(app)?)
         // Elsewhere a left click opens the window; on macOS it opens the
         // menu, as menu bar items do.
@@ -146,6 +175,7 @@ pub fn create(app: &AppHandle) -> tauri::Result<TrayIcon> {
         .on_menu_event(|app, event| match event.id.as_ref() {
             "open" => crate::show_main_window(app),
             "toggle" => app.state::<Dictation>().send(Event::Toggle),
+            "paste_last" => paste_last(app),
             "copy_last" => copy_last(app),
             "history" => show_history(app),
             "update" => install_update(app),

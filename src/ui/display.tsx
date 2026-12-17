@@ -135,7 +135,7 @@ export function Banner({
 
 export type DotTone = "ready" | "listening" | "busy" | "attention";
 
-/** Where Parler stands, as a coloured light. */
+/** Where Hablar stands, as a coloured light. */
 export function StatusDot({ tone }: { tone: DotTone }) {
   const color = {
     ready: "bg-success",

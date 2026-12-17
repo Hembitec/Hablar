@@ -129,8 +129,8 @@ impl History {
 /// Tells the main window the list or the totals changed.
 pub fn notify(app: &AppHandle) {
     let history = app.state::<History>();
-    let _ = app.emit_to("main", "parler://history", history.entries());
-    let _ = app.emit_to("main", "parler://stats", history.stats());
+    let _ = app.emit_to("main", "hablar://history", history.entries());
+    let _ = app.emit_to("main", "hablar://stats", history.stats());
     // The tray's "copy last transcript" depends on there being one.
     crate::tray::refresh(app);
 }
@@ -142,7 +142,7 @@ fn count_words(text: &str) -> u64 {
     let mut wide = 0;
     for token in text.split_whitespace() {
         wide += token.chars().filter(|&c| is_cjk(c)).count() as u64;
-        // Latin words, numbers and the like count once ("Parler", "14:00").
+        // Latin words, numbers and the like count once ("Hablar", "14:00").
         if token.chars().any(|c| c.is_alphanumeric() && !is_cjk(c)) {
             words += 1;
         }
@@ -169,7 +169,7 @@ mod tests {
     #[test]
     fn an_unreadable_history_is_kept_aside_not_overwritten() {
         let dir =
-            std::env::temp_dir().join(format!("parler-history-broken-{}", std::process::id()));
+            std::env::temp_dir().join(format!("hablar-history-broken-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         let path = dir.join("history.json");
@@ -185,7 +185,7 @@ mod tests {
 
     #[test]
     fn keeps_the_newest_entries_first_and_bounded() {
-        let dir = std::env::temp_dir().join(format!("parler-history-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("hablar-history-{}", std::process::id()));
         let limit = 20;
         let history = History::load_with_limit(dir.join("history.json"), limit);
         for i in 0..(limit + 5) {
@@ -212,7 +212,7 @@ mod tests {
 
     #[test]
     fn totals_survive_clearing_the_history() {
-        let dir = std::env::temp_dir().join(format!("parler-stats-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("hablar-stats-{}", std::process::id()));
         let history = History::load(dir.join("history.json"));
         history.add("bonjour tout le monde".into(), 1500, "Groq".into());
         history.add("à demain".into(), 800, "Groq".into());

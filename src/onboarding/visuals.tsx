@@ -244,7 +244,7 @@ export function KeyScene({
           <span className="rise flex items-center gap-1.5 text-[#6fd39a]"><Check className="size-4" />{t("onboarding.key.valid")}</span>
         )}
         {check.state === "failed" && (
-          <span className="rise flex items-center gap-1.5 text-[#ff8a72]"><X className="size-4" />{t("overlay.unauthorized")}</span>
+          <span className="rise flex items-center gap-1.5 text-[#9fe3bd]"><X className="size-4" />{t("overlay.unauthorized")}</span>
         )}
         {check.state === "idle" && <span className="text-on-ink-2">{t("onboarding.key.waiting")}</span>}
       </div>
@@ -253,7 +253,7 @@ export function KeyScene({
 }
 
 /**
- * The page the browser opens on, as a miniature: the same code as in Parler,
+ * The page the browser opens on, as a miniature: the same code as in Hablar,
  * the button to press, then the computer linked.
  */
 export function SignInScene({
@@ -327,7 +327,7 @@ export function GitHubMark({ className = "" }: { className?: string }) {
 
 const STAR_CYCLE = [2000, 2600];
 
-/** Parler's page on GitHub, its star lighting up now and then. */
+/** Hablar's page on GitHub, its star lighting up now and then. */
 export function StarScene({ stars }: { stars: number | null }) {
   const { t, locale } = useT();
   const starred = useCycle(STAR_CYCLE) === 1;
@@ -340,7 +340,7 @@ export function StarScene({ stars }: { stars: number | null }) {
         <span className="min-w-0 flex-1 truncate text-[14px] text-text">
           <span className="text-text-2">Synapsr</span>
           <span className="px-1 text-text-3">/</span>
-          <span className="font-semibold">Parler</span>
+          <span className="font-semibold">Hablar</span>
         </span>
         <GitHubMark className="size-5 text-text-3" />
       </div>
@@ -393,7 +393,7 @@ export function PermissionsScene({ microphone, accessibility }: { microphone: bo
               }`}
             >
               <LogoMark size={22} />
-              <span className="text-[13px] font-medium text-text">Parler</span>
+              <span className="text-[13px] font-medium text-text">Hablar</span>
               <span className={`relative ml-auto h-5 w-8 rounded-full transition-colors duration-300 ${on ? "bg-success" : "bg-text/15"}`}>
                 <span className={`absolute top-0.5 left-0.5 size-4 rounded-full bg-white shadow transition-transform duration-300 ${on ? "translate-x-3" : ""}`} />
               </span>

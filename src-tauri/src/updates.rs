@@ -1,13 +1,13 @@
 //! Updates, through Tauri's updater plugin.
 //!
 //! A release publishes `latest.json` next to signed bundles (see
-//! `.github/workflows/release.yml`). Parler reads it a few seconds after
+//! `.github/workflows/release.yml`). Hablar reads it a few seconds after
 //! launch and every six hours, without a word unless there is something new:
 //! then the window offers it. Installing downloads and checks the signature,
-//! waits for any dictation to end, and restarts Parler.
+//! waits for any dictation to end, and restarts Hablar.
 //!
-//! `PARLER_DISABLE_UPDATER=1` turns all of this off, for packagers that update
-//! Parler themselves (Nix, distributions).
+//! `HABLAR_DISABLE_UPDATER=1` turns all of this off, for packagers that update
+//! Hablar themselves (Nix, distributions).
 
 use crate::dictation::{State as DictationState, StatusState};
 use serde::Serialize;
@@ -53,7 +53,7 @@ pub enum UpdateStatus {
         /// `None` when checking failed.
         version: Option<String>,
     },
-    /// Turned off by `PARLER_DISABLE_UPDATER`.
+    /// Turned off by `HABLAR_DISABLE_UPDATER`.
     Disabled,
 }
 
@@ -65,7 +65,7 @@ pub enum UpdateError {
     Offline,
     /// No update is published for this kind of install.
     Unsupported,
-    /// The download isn't signed by Parler's key: it was not installed.
+    /// The download isn't signed by Hablar's key: it was not installed.
     Signature,
     Failed {
         detail: String,
@@ -111,7 +111,7 @@ impl Updates {
 
     fn set(&self, app: &AppHandle, status: UpdateStatus) {
         let previous = std::mem::replace(&mut *lock(&self.status), status.clone());
-        let _ = app.emit_to("main", "parler://update", status.clone());
+        let _ = app.emit_to("main", "hablar://update", status.clone());
         // The tray menu offers the update too; progress ticks don't change it.
         if std::mem::discriminant(&previous) != std::mem::discriminant(&status) {
             crate::tray::refresh(app);
@@ -119,7 +119,7 @@ impl Updates {
     }
 }
 
-/// Whether `PARLER_DISABLE_UPDATER` asks for no updates.
+/// Whether `HABLAR_DISABLE_UPDATER` asks for no updates.
 fn disabled_by(value: Option<&str>) -> bool {
     value
         .map(|v| v.trim().to_ascii_lowercase())
@@ -135,7 +135,7 @@ pub fn progress(downloaded: u64, total: Option<u64>) -> Option<f64> {
 
 /// Keeps track of updates and checks for them in the background.
 pub fn start(app: &AppHandle) {
-    let disabled = disabled_by(std::env::var("PARLER_DISABLE_UPDATER").ok().as_deref());
+    let disabled = disabled_by(std::env::var("HABLAR_DISABLE_UPDATER").ok().as_deref());
     app.manage(Updates {
         status: Mutex::new(if disabled {
             UpdateStatus::Disabled
@@ -145,7 +145,7 @@ pub fn start(app: &AppHandle) {
         pending: Mutex::new(None),
     });
     if disabled {
-        log::info!("Updates are turned off (PARLER_DISABLE_UPDATER)");
+        log::info!("Updates are turned off (HABLAR_DISABLE_UPDATER)");
         return;
     }
     let app = app.clone();
@@ -163,7 +163,7 @@ pub fn start(app: &AppHandle) {
     }
 }
 
-/// Asks whether a newer Parler is published. A check from the window shows
+/// Asks whether a newer Hablar is published. A check from the window shows
 /// its outcome, failures included; a background one only reports news.
 pub async fn check(app: &AppHandle, manual: bool) -> UpdateStatus {
     let updates = app.state::<Updates>();
@@ -183,7 +183,7 @@ pub async fn check(app: &AppHandle, manual: bool) -> UpdateStatus {
     };
     let next = match found {
         Ok(Some(update)) => {
-            log::info!("Parler {} is available", update.version);
+            log::info!("Hablar {} is available", update.version);
             let version = update.version.clone();
             *lock(&updates.pending) = Some(update);
             UpdateStatus::Available { version }
@@ -208,7 +208,7 @@ pub async fn check(app: &AppHandle, manual: bool) -> UpdateStatus {
 }
 
 /// Downloads the update found by the last check, installs it once no
-/// dictation is under way, and restarts Parler.
+/// dictation is under way, and restarts Hablar.
 pub async fn install(app: &AppHandle) -> Result<(), UpdateError> {
     let updates = app.state::<Updates>();
     let Some(update) = lock(&updates.pending).take() else {
@@ -255,7 +255,7 @@ pub async fn install(app: &AppHandle) -> Result<(), UpdateError> {
     while dictating(app) {
         if !waiting {
             waiting = true;
-            log::info!("Parler {version} will install once this dictation ends");
+            log::info!("Hablar {version} will install once this dictation ends");
             updates.set(
                 app,
                 UpdateStatus::Restarting {
@@ -276,7 +276,7 @@ pub async fn install(app: &AppHandle) -> Result<(), UpdateError> {
     if let Err(e) = update.install(&bytes) {
         return Err(fail(app, &updates, update, &e));
     }
-    log::info!("Installed Parler {version}; restarting");
+    log::info!("Installed Hablar {version}; restarting");
     app.restart();
 }
 
@@ -352,14 +352,14 @@ mod tests {
     /// The shape `.github/workflows/release.yml` writes to `latest.json`.
     const LATEST: &str = r#"{
         "version": "0.1.3",
-        "notes": "What's new: https://github.com/Synapsr/Parler/releases/tag/v0.1.3",
+        "notes": "What's new: https://github.com/Synapsr/Hablar/releases/tag/v0.1.3",
         "pub_date": "2026-10-24T15:43:32Z",
         "platforms": {
-            "darwin-aarch64": {"signature": "c2lnLW1hYw==", "url": "https://github.com/Synapsr/Parler/releases/download/v0.1.3/Parler-macOS.app.tar.gz"},
-            "darwin-x86_64": {"signature": "c2lnLW1hYw==", "url": "https://github.com/Synapsr/Parler/releases/download/v0.1.3/Parler-macOS.app.tar.gz"},
-            "windows-x86_64-nsis": {"signature": "c2lnLW5zaXM=", "url": "https://github.com/Synapsr/Parler/releases/download/v0.1.3/Parler-Windows-x64-setup.exe"},
-            "windows-x86_64-msi": {"signature": "c2lnLW1zaQ==", "url": "https://github.com/Synapsr/Parler/releases/download/v0.1.3/Parler-Windows-x64.msi"},
-            "linux-x86_64-appimage": {"signature": "c2lnLWFp", "url": "https://github.com/Synapsr/Parler/releases/download/v0.1.3/Parler-Linux-x86_64.AppImage"}
+            "darwin-aarch64": {"signature": "c2lnLW1hYw==", "url": "https://github.com/Synapsr/Hablar/releases/download/v0.1.3/Hablar-macOS.app.tar.gz"},
+            "darwin-x86_64": {"signature": "c2lnLW1hYw==", "url": "https://github.com/Synapsr/Hablar/releases/download/v0.1.3/Hablar-macOS.app.tar.gz"},
+            "windows-x86_64-nsis": {"signature": "c2lnLW5zaXM=", "url": "https://github.com/Synapsr/Hablar/releases/download/v0.1.3/Hablar-Windows-x64-setup.exe"},
+            "windows-x86_64-msi": {"signature": "c2lnLW1zaQ==", "url": "https://github.com/Synapsr/Hablar/releases/download/v0.1.3/Hablar-Windows-x64.msi"},
+            "linux-x86_64-appimage": {"signature": "c2lnLWFp", "url": "https://github.com/Synapsr/Hablar/releases/download/v0.1.3/Hablar-Linux-x86_64.AppImage"}
         }
     }"#;
 
@@ -373,7 +373,7 @@ mod tests {
                 .download_url(mac)
                 .unwrap()
                 .as_str()
-                .ends_with("/v0.1.3/Parler-macOS.app.tar.gz"));
+                .ends_with("/v0.1.3/Hablar-macOS.app.tar.gz"));
             assert_eq!(release.signature(mac).unwrap(), "c2lnLW1hYw==");
         }
         assert!(release

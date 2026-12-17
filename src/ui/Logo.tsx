@@ -1,6 +1,6 @@
 import { Cloud } from "lucide-react";
 
-/** The Parler mark: the recording light and four bars of a voice. */
+/** The Hablar mark: the recording light and four bars of a voice. */
 export function LogoMark({
   size = 28,
   live = false,
@@ -33,7 +33,7 @@ export function LogoMark({
         fill="none"
         stroke="rgb(255 255 255 / 0.08)"
       />
-      <circle cx="308" cy="512" r="66" fill="#FF5A3C" />
+      <circle cx="308" cy="512" r="66" fill="#2f7d5b" />
       {bars.map((bar, i) => (
         <rect
           key={bar.x}
@@ -58,13 +58,13 @@ export function LogoMark({
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <span className={`font-display text-[22px] leading-none text-text ${className}`}>
-      Parler
+      Hablar
     </span>
   );
 }
 
-/** Parler Cloud: the Parler mark with a cloud badge, so the service reads as
- * Parler's own rather than a third party's. Made for surface cards. */
+/** Hablar Cloud: the Hablar mark with a cloud badge, so the service reads as
+ * Hablar's own rather than a third party's. Made for surface cards. */
 export function CloudMark({ size = 36 }: { size?: number }) {
   const badge = Math.round(size * 0.46);
   const glyph = Math.round(badge * 0.64);
@@ -75,7 +75,7 @@ export function CloudMark({ size = 36 }: { size?: number }) {
     >
       <LogoMark size={size} />
       <span
-        className="absolute inline-flex items-center justify-center rounded-full bg-accent text-white ring-2 ring-surface"
+        className="absolute inline-flex items-center justify-center rounded-full bg-accent text-on-accent ring-2 ring-surface"
         style={{ width: badge, height: badge, right: -badge * 0.38, bottom: -badge * 0.38 }}
       >
         <Cloud fill="currentColor" strokeWidth={1.5} style={{ width: glyph, height: glyph }} />

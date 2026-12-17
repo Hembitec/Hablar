@@ -1,5 +1,5 @@
-//! Parler Cloud: the paid plan that replaces an API key. A computer is linked
-//! once with the device code flow (like `gh auth login`): Parler asks the
+//! Hablar Cloud: the paid plan that replaces an API key. A computer is linked
+//! once with the device code flow (like `gh auth login`): Hablar asks the
 //! service for a code, opens the browser on it, and polls until the person
 //! signs in and authorizes this computer. The device token it receives is
 //! then used like any provider's API key.
@@ -11,12 +11,12 @@ use serde::{Deserialize, Serialize};
 use std::sync::OnceLock;
 use std::time::Duration;
 
-/// The provider id of Parler Cloud.
+/// The provider id of Hablar Cloud.
 pub const ID: &str = "cloud";
-pub const LABEL: &str = "Parler Cloud";
-/// The service in production; `PARLER_CLOUD_URL` overrides it at startup,
+pub const LABEL: &str = "Hablar Cloud";
+/// The service in production; `HABLAR_CLOUD_URL` overrides it at startup,
 /// for instance `http://localhost:3100` while working on the service.
-pub const DEFAULT_URL: &str = "https://cloud.parler.synapsr.io";
+pub const DEFAULT_URL: &str = "https://cloud.hablar.synapsr.io";
 
 /// The account calls are small JSON requests: past this, the service is
 /// treated as unreachable rather than left hanging.
@@ -28,7 +28,7 @@ static API_URL: OnceLock<String> = OnceLock::new();
 /// The service's root URL, without a trailing slash.
 pub fn base_url() -> &'static str {
     BASE_URL.get_or_init(|| {
-        std::env::var("PARLER_CLOUD_URL")
+        std::env::var("HABLAR_CLOUD_URL")
             .ok()
             .map(|url| url.trim().trim_end_matches('/').to_string())
             .filter(|url| !url.is_empty())
@@ -70,7 +70,7 @@ pub enum SubscriptionStatus {
     Active,
     PastDue,
     Canceled,
-    /// A status this version of Parler doesn't know yet.
+    /// A status this version of Hablar doesn't know yet.
     #[serde(other)]
     Unknown,
 }
@@ -306,14 +306,14 @@ mod tests {
     const ACCOUNT: &str = r#"{"email":"name@example.com","status":"trialing","plan":"monthly",
         "trialEndsAt":"2026-10-27T10:00:00Z","renewsAt":null,"cancelAtPeriodEnd":false,
         "usage":{"daySeconds":600,"monthSeconds":43200,"dayLimitSeconds":14400,"monthLimitSeconds":144000},
-        "manageUrl":"https://cloud.parler.synapsr.io/account"}"#;
+        "manageUrl":"https://cloud.hablar.synapsr.io/account"}"#;
 
     #[test]
     fn start_announces_this_computer() {
         let (base, server) = serve(
             "200 OK",
             r#"{"deviceCode":"dc_0123456789abcdef0123456789abcdef","userCode":"ABCD-EFGH",
-                "verificationUrl":"https://cloud.parler.synapsr.io/link?code=ABCD-EFGH",
+                "verificationUrl":"https://cloud.hablar.synapsr.io/link?code=ABCD-EFGH",
                 "expiresIn":600,"interval":3}"#,
         );
         let start = block(start(&base, "Test Mac", "macos")).unwrap();
@@ -432,16 +432,16 @@ mod tests {
         assert!(name.chars().count() <= 64);
     }
 
-    /// The whole journey against a running Parler Cloud: link this "computer",
+    /// The whole journey against a running Hablar Cloud: link this "computer",
     /// dictate once, read the account, sign out. Someone approves the printed
     /// code on `/link` meanwhile (or the local dev server's database does).
-    /// `PARLER_CLOUD_URL=http://localhost:3100 cargo test --no-default-features e2e -- --ignored --nocapture`
+    /// `HABLAR_CLOUD_URL=http://localhost:3100 cargo test --no-default-features e2e -- --ignored --nocapture`
     #[test]
     #[ignore]
     fn e2e_against_a_running_service() {
-        let base = std::env::var("PARLER_CLOUD_URL").expect("PARLER_CLOUD_URL");
+        let base = std::env::var("HABLAR_CLOUD_URL").expect("HABLAR_CLOUD_URL");
         tauri::async_runtime::block_on(async {
-            let started = start(&base, "Parler e2e", "macos").await.unwrap();
+            let started = start(&base, "Hablar e2e", "macos").await.unwrap();
             println!(
                 "APPROVE {} at {}",
                 started.user_code, started.verification_url

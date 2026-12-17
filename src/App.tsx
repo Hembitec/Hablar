@@ -8,7 +8,7 @@ import { HistoryPage } from "./pages/History";
 import { Home } from "./pages/Home";
 import { SettingsPage } from "./pages/Settings";
 import { Vocabulary } from "./pages/Vocabulary";
-import { loadSnapshot, ParlerProvider, useParler, type Snapshot } from "./state";
+import { loadSnapshot, HablarProvider, useHablar, type Snapshot } from "./state";
 
 export default function App() {
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
@@ -22,9 +22,9 @@ export default function App() {
 
   if (!snapshot) return null;
   return (
-    <ParlerProvider initial={snapshot}>
+    <HablarProvider initial={snapshot}>
       <Localized />
-    </ParlerProvider>
+    </HablarProvider>
   );
 }
 
@@ -41,7 +41,7 @@ function useTheme(theme: Theme) {
 }
 
 function Localized() {
-  const { settings } = useParler();
+  const { settings } = useHablar();
   useTheme(settings.theme);
   return (
     <LocaleProvider pref={settings.uiLanguage}>
@@ -52,7 +52,7 @@ function Localized() {
 
 function Shell() {
   const { t, locale } = useT();
-  const { settings } = useParler();
+  const { settings } = useHablar();
   const [page, setPage] = useState<Page>("home");
 
   useEffect(() => {
@@ -60,6 +60,7 @@ function Shell() {
     api.setTrayLabels({
       open: t("tray.open"),
       toggle: t("tray.toggle"),
+      pasteLast: t("tray.pasteLast"),
       copyLast: t("tray.copyLast"),
       history: t("tray.history"),
       quit: t("tray.quit"),

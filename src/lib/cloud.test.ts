@@ -11,7 +11,7 @@ const account = (patch: Partial<CloudAccount> = {}): CloudAccount => ({
   renewsAt: null,
   cancelAtPeriodEnd: false,
   usage: { daySeconds: 600, monthSeconds: 43_200, dayLimitSeconds: 14_400, monthLimitSeconds: 144_000 },
-  manageUrl: "https://cloud.parler.synapsr.io/account",
+  manageUrl: "https://cloud.hablar.synapsr.io/account",
   ...patch,
 });
 

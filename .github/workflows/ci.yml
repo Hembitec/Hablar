@@ -1,4 +1,4 @@
-name: CI
+﻿name: CI
 
 on:
   push:
@@ -40,7 +40,7 @@ jobs:
             libx11-dev libxtst-dev libxrandr-dev libxkbcommon-dev pkg-config
 
       # The speech engine's Vulkan backend (see src-tauri/Cargo.toml) is
-      # compiled with the Vulkan headers and shader compiler; Parler itself
+      # compiled with the Vulkan headers and shader compiler; Hablar itself
       # never needs Vulkan to start.
       - name: Install the Vulkan SDK (Linux)
         if: runner.os == 'Linux'
@@ -116,3 +116,4 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+

@@ -4,14 +4,14 @@ import { useLocalModels } from "../components/useLocalModels";
 import { useT } from "../i18n/context";
 import { LOCAL } from "../lib/api";
 import { parseWords } from "../lib/vocabulary";
-import { useParler } from "../state";
+import { useHablar } from "../state";
 import { Button, Card, Chip, Input, PageHeader } from "../ui";
 
 const EXAMPLES = ["Synapsr", "Kubernetes", "Plougastel", "Groq"];
 
 export function Vocabulary() {
   const { t } = useT();
-  const { settings, update } = useParler();
+  const { settings, update } = useHablar();
   const [draft, setDraft] = useState("");
   const words = parseWords(settings.vocabulary);
   // Parakeet transcribes without hints: say so rather than let words pile up unused.

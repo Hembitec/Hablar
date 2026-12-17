@@ -9,11 +9,11 @@ import {
   isReserved,
   isSingleKey,
   keycaps,
-  SINGLE_KEYS,
+  singleKeys,
   type SingleKey,
 } from "../lib/shortcut";
 import { useKeycaps } from "./useKeycaps";
-import { useParler } from "../state";
+import { useHablar } from "../state";
 import { Button, Keycaps, Select } from "../ui";
 
 /** The picker's value for a recorded combination. */
@@ -36,12 +36,33 @@ export function ShortcutField({
   hints?: boolean;
 }) {
   const { t } = useT();
-  const { settings, status, info, update } = useParler();
+  const { settings, status, info, update } = useHablar();
   const toKeys = useKeycaps();
   const [recording, setRecording] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const mac = info.platform === "macos";
+  const windows = info.platform === "windows";
+  const pickable = mac || windows;
   const single = isSingleKey(settings.shortcut);
+
+  /** A key used alone, as the picker lists it on this system. */
+  const keyLabel = (key: SingleKey) => {
+    if (windows) {
+      switch (key) {
+        case "RightOption":
+          return t("settings.shortcut.keys.rightAlt");
+        case "RightControl":
+          return t("settings.shortcut.keys.rightCtrl");
+        case "RightShift":
+          return t("settings.shortcut.keys.rightShift");
+        case "CapsLock":
+          return t("settings.shortcut.keys.capsLock");
+        default:
+          break;
+      }
+    }
+    return t(`settings.shortcut.keys.${keyName(key)}`);
+  };
 
   useEffect(() => {
     if (!recording) return;
@@ -123,22 +144,22 @@ export function ShortcutField({
   return (
     <div className="flex flex-col items-start gap-2.5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        {mac && (
+        {pickable && (
           <Select
             aria-label={t("settings.shortcut.label")}
             value={recording || !single ? CUSTOM : settings.shortcut}
             onChange={(e) => pick(e.target.value)}
             className="w-56"
           >
-            {SINGLE_KEYS.map((key) => (
+            {singleKeys(info.platform).map((key) => (
               <option key={key} value={key}>
-                {t(`settings.shortcut.keys.${keyName(key)}`)}
+                {keyLabel(key)}
               </option>
             ))}
             <option value={CUSTOM}>{t("settings.shortcut.keys.custom")}</option>
           </Select>
         )}
-        {mac && single && !recording ? <Keycaps keys={toKeys(settings.shortcut)} size={size} /> : recorder}
+        {recorder}
       </div>
       {error && <p className="text-[12.5px] text-accent-text">{error}</p>}
       {hints && mac && single && !recording && (
@@ -146,6 +167,11 @@ export function ShortcutField({
           fn={settings.shortcut === FN}
           needsAccess={status.problem?.kind === "shortcut" && isSingleKey(status.problem.shortcut)}
         />
+      )}
+      {hints && windows && single && !recording && (
+        <p className="max-w-[52ch] text-[12.5px] leading-snug text-text-3">
+          {t("settings.shortcut.singleKeyHintWin")}
+        </p>
       )}
     </div>
   );

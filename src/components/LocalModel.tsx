@@ -2,7 +2,7 @@ import { Check, Cpu, Download, LoaderCircle, RotateCw } from "lucide-react";
 import { useT } from "../i18n/context";
 import { useEffect, useState } from "react";
 import { api, LOCAL, type LocalBackend, type LocalModel, type LocalModelId } from "../lib/api";
-import { useParler } from "../state";
+import { useHablar } from "../state";
 import { Banner, Button, IconTile, Select } from "../ui";
 import { usePercent } from "./useUpdate";
 import {
@@ -109,7 +109,7 @@ export function LocalModelCard({
   let side = null;
   switch (state.state) {
     case "missing":
-      side = actions && (
+      side = actions && !model.imported && (
         <Button size="sm" variant="primary" onClick={() => local.download(model.id)}>
           <Download className="size-3.5" />
           {t("local.download")}
@@ -144,7 +144,7 @@ export function LocalModelCard({
       );
       break;
     case "failed":
-      side = actions && (
+      side = actions && !model.imported && (
         <Button size="sm" onClick={() => local.download(model.id)}>
           <RotateCw className="size-3.5" />
           {t("problems.retry")}
@@ -166,6 +166,11 @@ export function LocalModelCard({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[14.5px] font-semibold text-text">
             {model.name}
+            {model.imported && (
+              <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-medium whitespace-nowrap text-accent-text">
+                {t("local.imported")}
+              </span>
+            )}
             {model.recommended && (
               <span className="rounded-full bg-success-soft px-2 py-0.5 text-[11px] font-medium whitespace-nowrap text-success">
                 {t("providers.recommended")}
@@ -175,6 +180,11 @@ export function LocalModelCard({
           <div className="text-[12.5px] text-text-3">
             {languages(model)} · {size(model.sizeBytes)}
           </div>
+          {model.imported && model.path && (
+            <div className="mt-0.5 truncate text-[12px] text-text-3" title={model.path}>
+              {model.path}
+            </div>
+          )}
           {runsOn && (
             <div className="rise mt-0.5 text-[12px] text-text-3" title={runsOn.title}>
               {t(RUNS_ON[runsOn.kind])}
@@ -225,7 +235,7 @@ export function LocalModelSelect({ local }: { local: LocalModels }) {
 /** The model that transcribes on this computer, while it isn't here yet. */
 export function LocalBanner({ local, trying = false }: { local: LocalModels; trying?: boolean }) {
   const { t } = useT();
-  const { settings, status } = useParler();
+  const { settings, status } = useHablar();
   const size = useSize();
   const percent = usePercent();
   const progress = useProgressText();

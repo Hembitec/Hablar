@@ -16,7 +16,7 @@
 //! - **The GPU when there is one**: Metal on Apple Silicon, Vulkan on Windows
 //!   and Linux; the CPU otherwise, and on Intel Macs. A GPU that fails to
 //!   load the model, or to run it, makes way for the CPU. One that took
-//!   Parler down (ggml ends the process on some driver faults) is not tried
+//!   Hablar down (ggml ends the process on some driver faults) is not tried
 //!   again by this version: a marker file is written around each GPU load
 //!   and run, and a launch that finds it turns the GPU off.
 
@@ -24,7 +24,7 @@ use crate::providers::TranscribeError;
 use crate::settings::{Settings, SettingsStore};
 use serde::Serialize;
 use sha2::{Digest, Sha256};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
@@ -35,16 +35,18 @@ use std::time::{Duration, Instant};
 use tauri::{AppHandle, Emitter, Manager};
 use transcribe_cpp::{Backend as Compute, DeviceType, Feature, ModelOptions, RunOptions, Session};
 
+mod gguf;
+
 pub const ID: &str = "local";
 /// The provider's name in logs and the history; the window shows its own.
-pub const LABEL: &str = "Parler (local)";
+pub const LABEL: &str = "Hablar (local)";
 pub const PARAKEET: &str = "parakeet-ultra";
 pub const WHISPER: &str = "whisper-large-v3-turbo";
 
 /// Where the models live, in the app's data directory.
 const MODELS_DIR: &str = "models";
 /// Written before each GPU load or run and removed after: found at launch,
-/// the GPU took Parler down.
+/// the GPU took Hablar down.
 const GPU_RUNNING: &str = "local-gpu-running";
 /// The GPU is off for the version written in it, after a crash.
 const GPU_OFF: &str = "local-gpu-off";
@@ -56,11 +58,11 @@ const PROGRESS_EVERY: Duration = Duration::from_millis(120);
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(15);
 /// No byte for this long and the download is given up, keeping what came.
 const READ_TIMEOUT: Duration = Duration::from_secs(60);
-/// What a dictation kept before the engine runs says, should Parler stop
+/// What a dictation kept before the engine runs says, should Hablar stop
 /// before it is transcribed.
-const STOPPED_WHILE_TRANSCRIBING: &str = "Parler stopped while transcribing";
+const STOPPED_WHILE_TRANSCRIBING: &str = "Hablar stopped while transcribing";
 
-/// A speech model Parler can download.
+/// A speech model Hablar can download.
 #[derive(Debug)]
 pub struct Model {
     pub id: &'static str,
@@ -73,6 +75,9 @@ pub struct Model {
     pub languages: Option<&'static [&'static str]>,
     /// Takes the vocabulary as a spelling hint.
     pub supports_vocabulary: bool,
+    /// A file already on this computer, used in place: Hablar never
+    /// downloads, verifies or deletes it.
+    pub imported: bool,
 }
 
 /// From `handy-computer` on Hugging Face, at a fixed revision. Languages and
@@ -90,6 +95,7 @@ pub const MODELS: &[Model] = &[
             "sv", "da", "nl", "pl", "cs", "sk", "hu", "ro", "bg", "el", "mt",
         ]),
         supports_vocabulary: false,
+        imported: false,
     },
     Model {
         id: WHISPER,
@@ -100,11 +106,107 @@ pub const MODELS: &[Model] = &[
         sha256: "977b5db4e004349dffd1ab9caa10ba5aaba3fc3edd3ba72cadb84328a3203e36",
         languages: None,
         supports_vocabulary: true,
+        imported: false,
     },
 ];
 
 pub fn find(id: &str) -> Option<&'static Model> {
     MODELS.iter().find(|m| m.id == id)
+}
+
+/// A model file already on this computer, used where it is: Hablar points
+/// the engine at it and never touches the file.
+#[derive(Clone, Debug)]
+struct Imported {
+    path: PathBuf,
+    model: &'static Model,
+}
+
+static IMPORTED: Mutex<Option<Imported>> = Mutex::new(None);
+
+/// A `&'static str` from a value read once (a model's name, path or
+/// language). The model list outlives the process, so this is not a leak
+/// worth avoiding.
+fn leaked(text: String) -> &'static str {
+    Box::leak(text.into_boxed_str())
+}
+
+/// The model a file becomes: its name and languages read from the GGUF
+/// header, its size from the file. The engine checks the weights when it
+/// loads them.
+fn build_imported(path: &Path) -> &'static Model {
+    let info = gguf::inspect(path).unwrap_or_default();
+    let stem = path
+        .file_stem()
+        .map(|stem| stem.to_string_lossy().into_owned())
+        .unwrap_or_else(|| "model".to_string());
+    let name = info
+        .name
+        .clone()
+        .unwrap_or_else(|| format!("{stem} (on this computer)"));
+    let size = fs::metadata(path).map(|m| m.len()).unwrap_or(0);
+    // Only Whisper takes a vocabulary; another architecture is told so
+    // by its own run options.
+    let supports_vocabulary = info.architecture.as_deref() == Some("whisper");
+    let languages: Option<&'static [&'static str]> = info.languages.map(|languages| {
+        let list: Vec<&'static str> = languages.into_iter().map(leaked).collect();
+        let list: &'static [&'static str] = Box::leak(list.into_boxed_slice());
+        list
+    });
+    Box::leak(Box::new(Model {
+        id: leaked(format!("imported:{stem}")),
+        name: leaked(name),
+        file: leaked(path.to_string_lossy().into_owned()),
+        url: "",
+        size,
+        sha256: "",
+        languages,
+        supports_vocabulary,
+        imported: true,
+    }))
+}
+
+/// The model file the settings name, if they name one. Read (and its header
+/// parsed) only when the setting changed.
+fn imported_of(settings: &Settings) -> Option<&'static Model> {
+    let path = settings.local_model_path.trim();
+    if path.is_empty() {
+        let mut cached = lock(&IMPORTED);
+        if let Some(old) = cached.take() {
+            log::info!(
+                "Not using the model already on this computer any more: {}",
+                old.path.display()
+            );
+        }
+        return None;
+    }
+    let path = PathBuf::from(path);
+    {
+        let cached = lock(&IMPORTED);
+        if let Some(current) = cached.as_ref() {
+            if current.path == path {
+                return Some(current.model);
+            }
+        }
+    }
+    let model = build_imported(&path);
+    log::info!(
+        "Using the model already on this computer: {} ({} MB)",
+        path.display(),
+        model.size / 1_000_000
+    );
+    *lock(&IMPORTED) = Some(Imported { path, model });
+    Some(model)
+}
+
+/// Where a model's file is: its own folder for a download, its absolute path
+/// for a file already on the computer.
+fn model_path(dir: &Path, model: &Model) -> PathBuf {
+    if model.imported {
+        PathBuf::from(model.file)
+    } else {
+        dir.join(model.file)
+    }
 }
 
 fn parakeet() -> &'static Model {
@@ -117,6 +219,15 @@ fn whisper() -> &'static Model {
 
 /// The model these settings use: the one picked, else the recommended one.
 pub fn chosen(settings: &Settings) -> &'static Model {
+    if let Some(imported) = imported_of(settings) {
+        if file_is_ready(imported) {
+            return imported;
+        }
+        log::warn!(
+            "The imported model file is missing; using Hablar's own model: {}",
+            imported.file
+        );
+    }
     settings
         .models
         .get(ID)
@@ -177,6 +288,11 @@ pub struct LocalModel {
     /// Where it runs, while it is the model loaded: "Metal · Apple M4",
     /// "Vulkan · <GPU>", "CPU".
     pub backend: Option<String>,
+    /// A file already on this computer rather than one Hablar downloaded.
+    pub imported: bool,
+    /// Where that file is, for an imported model.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
 }
 
 #[derive(Serialize, Clone, Debug, PartialEq)]
@@ -331,9 +447,9 @@ async fn fetch(
         .connect_timeout(CONNECT_TIMEOUT)
         .read_timeout(READ_TIMEOUT)
         .user_agent(concat!(
-            "Parler/",
+            "Hablar/",
             env!("CARGO_PKG_VERSION"),
-            " (+https://github.com/Synapsr/Parler)"
+            " (+https://github.com/Synapsr/Hablar)"
         ))
         .build()
         .map_err(|e| DownloadError::other(e.to_string()))?;
@@ -483,7 +599,16 @@ fn remove_if_there(path: &Path) {
 
 /// A model under its own name, at its size: downloaded and verified.
 fn on_disk(dir: &Path, model: &Model) -> bool {
-    fs::metadata(dir.join(model.file)).is_ok_and(|m| m.len() == model.size)
+    fs::metadata(model_path(dir, model)).is_ok_and(|m| m.len() == model.size)
+}
+
+/// The same, for a model whose folder isn't at hand (a unit test, or before
+/// `init`).
+fn file_is_ready(model: &Model) -> bool {
+    match get() {
+        Some(local) => on_disk(&local.dir, model),
+        None => model.imported && fs::metadata(model.file).is_ok_and(|m| m.len() == model.size),
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -497,14 +622,14 @@ struct Gpu {
 }
 
 impl Gpu {
-    /// A marker left by the last run means the GPU took Parler down: off
+    /// A marker left by the last run means the GPU took Hablar down: off
     /// for this version (a newer one may have the fix).
     fn decide(dir: PathBuf) -> Self {
         let version = env!("CARGO_PKG_VERSION");
         let running = dir.join(GPU_RUNNING);
         let off = dir.join(GPU_OFF);
         if running.exists() {
-            log::error!("The GPU stopped Parler during a transcription: using the CPU from now on");
+            log::error!("The GPU stopped Hablar during a transcription: using the CPU from now on");
             remove_if_there(&running);
             if let Err(e) = fs::write(&off, version) {
                 log::warn!("Could not remember to keep off the GPU: {e}");
@@ -797,6 +922,221 @@ fn run(loaded: &mut Loaded, job: &Job, samples: &[f32]) -> transcribe_cpp::Resul
 }
 
 // ---------------------------------------------------------------------------
+// Models already on this computer
+
+/// A model file found on this computer, as Settings lists it.
+#[derive(Serialize, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct FoundModel {
+    pub path: String,
+    pub name: String,
+    pub size_bytes: u64,
+    pub languages: Option<Vec<String>>,
+    pub architecture: Option<String>,
+    /// The app whose folder it was found in ("HEX", "Handy"), when known.
+    pub source: Option<String>,
+}
+
+/// A speech model is hundreds of megabytes; anything smaller is skipped.
+const MIN_FOUND_BYTES: u64 = 50 * 1024 * 1024;
+const MAX_FOUND: usize = 50;
+const MAX_SCAN_DEPTH: u32 = 2;
+
+fn is_gguf(path: &Path) -> bool {
+    path.extension()
+        .and_then(|ext| ext.to_str())
+        .is_some_and(|ext| ext.eq_ignore_ascii_case("gguf"))
+}
+
+fn is_model_file(path: &Path) -> bool {
+    is_gguf(path)
+        || path
+            .extension()
+            .and_then(|ext| ext.to_str())
+            .is_some_and(|ext| ext.eq_ignore_ascii_case("bin"))
+}
+
+/// Whether `path` is a model file Hablar could point the engine at: a
+/// `.gguf` must read as one; other files are left to the engine to judge.
+pub fn check_import(path: &str) -> Result<(), String> {
+    let path = path.trim();
+    if path.is_empty() {
+        return Ok(());
+    }
+    let path = PathBuf::from(path);
+    let meta = fs::metadata(&path).map_err(|e| format!("could not read that model file: {e}"))?;
+    if !meta.is_file() {
+        return Err("that path is not a file".to_string());
+    }
+    if meta.len() == 0 {
+        return Err("that model file is empty".to_string());
+    }
+    if !is_model_file(&path) {
+        return Err("choose a model file (a .gguf, or a whisper .bin)".to_string());
+    }
+    if is_gguf(&path) {
+        gguf::inspect(&path).map_err(|e| format!("this is not a usable GGUF model: {e}"))?;
+    }
+    Ok(())
+}
+
+/// What a path holds, for the window to show before it is used.
+pub fn inspect_existing(path: &str) -> Result<FoundModel, String> {
+    check_import(path)?;
+    let path = PathBuf::from(path.trim());
+    let meta = fs::metadata(&path).map_err(|e| format!("could not read that model file: {e}"))?;
+    let info = if is_gguf(&path) {
+        gguf::inspect(&path).ok()
+    } else {
+        None
+    };
+    let stem = path
+        .file_stem()
+        .map(|stem| stem.to_string_lossy().into_owned())
+        .unwrap_or_else(|| "model".to_string());
+    let lower = path.to_string_lossy().to_ascii_lowercase();
+    let source = if lower.contains("\\hex\\") || lower.contains("/hex/") {
+        Some("HEX".to_string())
+    } else if lower.contains("handy") {
+        Some("Handy".to_string())
+    } else {
+        None
+    };
+    Ok(FoundModel {
+        path: path.to_string_lossy().into_owned(),
+        name: info
+            .as_ref()
+            .and_then(|info| info.name.clone())
+            .unwrap_or(stem),
+        size_bytes: meta.len(),
+        languages: info.as_ref().and_then(|info| info.languages.clone()),
+        architecture: info.as_ref().and_then(|info| info.architecture.clone()),
+        source,
+    })
+}
+
+fn push_root(roots: &mut Vec<(PathBuf, Option<String>)>, dir: PathBuf, source: Option<&str>) {
+    if dir.is_dir() {
+        roots.push((dir, source.map(str::to_string)));
+    }
+}
+
+/// Finds model files on this computer: the folders other dictation apps use
+/// (HEX, Handy), then the usual places a download lands.
+pub fn find_existing() -> Vec<FoundModel> {
+    let mut roots: Vec<(PathBuf, Option<String>)> = Vec::new();
+    let local = std::env::var_os("LOCALAPPDATA").map(PathBuf::from);
+    let roaming = std::env::var_os("APPDATA").map(PathBuf::from);
+    for base in [local.as_ref(), roaming.as_ref()].into_iter().flatten() {
+        push_root(&mut roots, base.join("hex").join("models"), Some("HEX"));
+        push_root(&mut roots, base.join("hex"), Some("HEX"));
+        push_root(&mut roots, base.join("handy").join("models"), Some("Handy"));
+        push_root(&mut roots, base.join("handy"), Some("Handy"));
+        if let Ok(entries) = fs::read_dir(base) {
+            for entry in entries.flatten() {
+                let name = entry.file_name().to_string_lossy().to_ascii_lowercase();
+                if name.contains("hex") || name.contains("handy") || name.contains("parakeet") {
+                    push_root(&mut roots, entry.path().join("models"), Some("another app"));
+                    push_root(&mut roots, entry.path(), Some("another app"));
+                }
+            }
+        }
+    }
+    let home = std::env::var_os("USERPROFILE")
+        .or_else(|| std::env::var_os("HOME"))
+        .map(PathBuf::from);
+    if let Some(home) = &home {
+        for folder in ["Downloads", "Documents", "Desktop"] {
+            push_root(&mut roots, home.join(folder), None);
+        }
+        #[cfg(target_os = "macos")]
+        {
+            let support = home.join("Library").join("Application Support");
+            for app in ["hex", "handy", "com.pais.handy"] {
+                push_root(
+                    &mut roots,
+                    support.join(app).join("models"),
+                    Some("another app"),
+                );
+            }
+        }
+    }
+
+    let mut found = Vec::new();
+    let mut seen = HashSet::new();
+    for (root, source) in roots {
+        walk(&root, source.as_deref(), 0, &mut found, &mut seen);
+    }
+    found.sort_by(|a, b| b.size_bytes.cmp(&a.size_bytes));
+    found.truncate(MAX_FOUND);
+    found
+}
+
+fn walk(
+    dir: &Path,
+    source: Option<&str>,
+    depth: u32,
+    found: &mut Vec<FoundModel>,
+    seen: &mut HashSet<PathBuf>,
+) {
+    if found.len() >= MAX_FOUND * 4 {
+        return;
+    }
+    let Ok(entries) = fs::read_dir(dir) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        let Ok(meta) = entry.metadata() else {
+            continue;
+        };
+        if meta.is_dir() {
+            if depth < MAX_SCAN_DEPTH {
+                walk(&path, source, depth + 1, found, seen);
+            }
+            continue;
+        }
+        if meta.len() < MIN_FOUND_BYTES {
+            continue;
+        }
+        // A `.bin` is listed only when its name says it is a whisper model:
+        // any other large `.bin` is not one.
+        let whisper_bin = !is_gguf(&path)
+            && path
+                .file_stem()
+                .map(|stem| stem.to_string_lossy().to_ascii_lowercase())
+                .is_some_and(|stem| stem.contains("whisper") || stem.contains("ggml"));
+        if !is_gguf(&path) && !(is_model_file(&path) && whisper_bin) {
+            continue;
+        }
+        let canonical = fs::canonicalize(&path).unwrap_or_else(|_| path.clone());
+        if !seen.insert(canonical) {
+            continue;
+        }
+        let info = if is_gguf(&path) {
+            gguf::inspect(&path).ok()
+        } else {
+            None
+        };
+        let stem = path
+            .file_stem()
+            .map(|stem| stem.to_string_lossy().into_owned())
+            .unwrap_or_else(|| "model".to_string());
+        found.push(FoundModel {
+            path: path.to_string_lossy().into_owned(),
+            name: info
+                .as_ref()
+                .and_then(|info| info.name.clone())
+                .unwrap_or(stem),
+            size_bytes: meta.len(),
+            languages: info.as_ref().and_then(|info| info.languages.clone()),
+            architecture: info.as_ref().and_then(|info| info.architecture.clone()),
+            source: source.map(str::to_string),
+        });
+    }
+}
+
+// ---------------------------------------------------------------------------
 // The app's side: one per process, from launch.
 
 struct Downloading {
@@ -868,14 +1208,20 @@ pub fn init(app: &AppHandle, data_dir: PathBuf) {
 /// The path of a downloaded model, `None` when it isn't ready.
 pub fn ready_path(model: &Model) -> Option<PathBuf> {
     let local = get()?;
-    on_disk(&local.dir, model).then(|| local.dir.join(model.file))
+    on_disk(&local.dir, model).then(|| model_path(&local.dir, model))
 }
 
 /// The models and where they stand.
 pub fn models(settings: &Settings) -> Vec<LocalModel> {
     let recommended = recommended(settings).id;
     let loaded = get().and_then(|local| lock(&local.loaded).clone());
-    MODELS
+    let backend = |id: &str| {
+        loaded
+            .as_ref()
+            .filter(|(loaded_id, _)| *loaded_id == id)
+            .map(|(_, backend)| backend.label())
+    };
+    let mut listed: Vec<LocalModel> = MODELS
         .iter()
         .map(|model| LocalModel {
             id: model.id,
@@ -885,17 +1231,40 @@ pub fn models(settings: &Settings) -> Vec<LocalModel> {
             recommended: model.id == recommended,
             supports_vocabulary: model.supports_vocabulary,
             state: get().map_or(ModelState::Missing, |local| local.state(model)),
-            backend: loaded
-                .as_ref()
-                .filter(|(id, _)| *id == model.id)
-                .map(|(_, backend)| backend.label()),
+            backend: backend(model.id),
+            imported: false,
+            path: None,
         })
-        .collect()
+        .collect();
+    // A file already on this computer comes after Hablar's own models, and is
+    // shown as missing when it is gone (the engine then falls back to one of
+    // them; see `chosen`).
+    if let Some(model) = imported_of(settings) {
+        listed.push(LocalModel {
+            id: model.id,
+            name: model.name,
+            size_bytes: model.size,
+            languages: model.languages,
+            recommended: false,
+            supports_vocabulary: model.supports_vocabulary,
+            state: get().map_or(ModelState::Missing, |local| local.state(model)),
+            backend: backend(model.id),
+            imported: true,
+            path: Some(model.file.to_string()),
+        });
+    }
+    listed
 }
 
 /// After the settings changed (or at launch): the chosen model is loaded
 /// in the background when `local` is the provider, let go otherwise.
 pub fn settings_changed(settings: &Settings) {
+    // Build (or forget) the imported model first: the choice follows it.
+    imported_of(settings);
+    // The list changed (a file picked, or one left behind): tell the window.
+    if let Some(local) = get() {
+        local.notify();
+    }
     if settings.provider == ID {
         warm(settings);
     } else if let Some(local) = get() {
@@ -1096,7 +1465,7 @@ impl Local {
         *lock(&self.last_progress) = Instant::now();
         let _ = self
             .app
-            .emit_to("main", "parler://local-models", models(&self.settings()));
+            .emit_to("main", "hablar://local-models", models(&self.settings()));
     }
 
     fn download(&'static self, model: &'static Model) {
@@ -1182,7 +1551,7 @@ impl Local {
 }
 
 /// What a dictation kept on disk before the engine runs says about itself,
-/// should Parler stop before it is transcribed.
+/// should Hablar stop before it is transcribed.
 pub fn interrupted() -> TranscribeError {
     failed(STOPPED_WHILE_TRANSCRIBING)
 }
@@ -1297,7 +1666,7 @@ mod tests {
 
     /// An empty folder of its own for each test.
     fn folder(name: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("parler-local-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("hablar-local-{name}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         dir
@@ -1624,18 +1993,18 @@ mod tests {
 
     // -- The real thing ----------------------------------------------------
 
-    /// Downloads a real model into `PARLER_MODELS_DIR` (kept there for next
+    /// Downloads a real model into `HABLAR_MODELS_DIR` (kept there for next
     /// time) and transcribes the 16 kHz mono WAV files named in
-    /// `PARLER_TEST_WAVS` (comma-separated), with `PARLER_TEST_LANGUAGE`
-    /// (or detection) and `PARLER_TEST_MODEL` (Parakeet by default):
+    /// `HABLAR_TEST_WAVS` (comma-separated), with `HABLAR_TEST_LANGUAGE`
+    /// (or detection) and `HABLAR_TEST_MODEL` (Parakeet by default):
     ///
-    /// PARLER_MODELS_DIR=/tmp/models PARLER_TEST_WAVS=fr.wav cargo test --release \
+    /// HABLAR_MODELS_DIR=/tmp/models HABLAR_TEST_WAVS=fr.wav cargo test --release \
     ///   real_download_and_transcription -- --ignored --nocapture
     #[test]
     #[ignore = "downloads a 600-700 MB model"]
     fn real_download_and_transcription() {
-        let dir = PathBuf::from(std::env::var("PARLER_MODELS_DIR").expect("PARLER_MODELS_DIR"));
-        let model = find(&std::env::var("PARLER_TEST_MODEL").unwrap_or(PARAKEET.into())).unwrap();
+        let dir = PathBuf::from(std::env::var("HABLAR_MODELS_DIR").expect("HABLAR_MODELS_DIR"));
+        let model = find(&std::env::var("HABLAR_TEST_MODEL").unwrap_or(PARAKEET.into())).unwrap();
         let dest = dir.join(model.file);
         if !on_disk(&dir, model) {
             let started = Instant::now();
@@ -1653,7 +2022,7 @@ mod tests {
 
         let gpu = Gpu {
             dir: None,
-            allowed: AtomicBool::new(std::env::var("PARLER_TEST_CPU").is_err()),
+            allowed: AtomicBool::new(std::env::var("HABLAR_TEST_CPU").is_err()),
         };
         let mut engine = Engine::new();
         let started = Instant::now();
@@ -1665,8 +2034,8 @@ mod tests {
             loaded.backend,
             loaded.vocabulary
         );
-        let language = std::env::var("PARLER_TEST_LANGUAGE").ok();
-        let wavs = std::env::var("PARLER_TEST_WAVS").unwrap_or_default();
+        let language = std::env::var("HABLAR_TEST_LANGUAGE").ok();
+        let wavs = std::env::var("HABLAR_TEST_WAVS").unwrap_or_default();
         for wav in wavs.split(',').filter(|w| !w.is_empty()) {
             let samples = providers::decode_wav(&fs::read(wav).unwrap()).unwrap();
             let seconds = samples.len() as f64 / SAMPLE_RATE as f64;
@@ -1674,7 +2043,7 @@ mod tests {
                 model,
                 path: dest.clone(),
                 language: language.clone(),
-                vocabulary: providers::vocabulary_terms("Parler, Synapsr"),
+                vocabulary: providers::vocabulary_terms("Hablar, Synapsr"),
             };
             for round in 0..2 {
                 let started = Instant::now();
@@ -1692,5 +2061,54 @@ mod tests {
             .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string())
             .unwrap_or_default();
         println!("RSS {rss} KiB");
+    }
+
+    /// A tiny GGUF header with a name and an architecture, enough for the
+    /// reader (see `local::gguf`).
+    fn tiny_gguf(name: &str) -> Vec<u8> {
+        let mut out = Vec::new();
+        out.extend_from_slice(b"GGUF");
+        out.extend_from_slice(&3u32.to_le_bytes());
+        out.extend_from_slice(&0u64.to_le_bytes()); // tensors
+        out.extend_from_slice(&2u64.to_le_bytes()); // keys
+        for (key, value) in [("general.architecture", "parakeet"), ("general.name", name)] {
+            out.extend_from_slice(&(key.len() as u64).to_le_bytes());
+            out.extend_from_slice(key.as_bytes());
+            out.extend_from_slice(&8u32.to_le_bytes()); // string
+            out.extend_from_slice(&(value.len() as u64).to_le_bytes());
+            out.extend_from_slice(value.as_bytes());
+        }
+        out
+    }
+
+    #[test]
+    fn an_imported_model_is_used_where_it_is() {
+        let dir = folder("import");
+        let path = dir.join("parakeet-unified-en-0.6b-Q8_0.gguf");
+        let bytes = tiny_gguf("Parakeet Unified EN 0.6B");
+        fs::write(&path, &bytes).unwrap();
+
+        assert_eq!(check_import(&path.to_string_lossy()), Ok(()));
+        let model = build_imported(&path);
+        assert!(model.imported);
+        assert_eq!(model.name, "Parakeet Unified EN 0.6B");
+        assert_eq!(model.size, bytes.len() as u64);
+        assert_eq!(model.id, "imported:parakeet-unified-en-0.6b-Q8_0");
+        assert_eq!(model_path(&dir, model), path);
+        // The same file at the same length is ready, wherever the app's own
+        // model folder would be.
+        assert!(on_disk(&dir, model));
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn a_bad_import_is_refused() {
+        let dir = folder("bad-import");
+        let path = dir.join("not-a-model.gguf");
+        fs::write(&path, b"nope").unwrap();
+        assert!(check_import(&path.to_string_lossy()).is_err());
+        assert!(check_import(&dir.join("missing.gguf").to_string_lossy()).is_err());
+        assert_eq!(check_import(""), Ok(()));
+        let _ = fs::remove_dir_all(dir);
     }
 }

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useT } from "../i18n/context";
 import { api, type CloudAccount, type DeviceStart, type TranscribeError } from "../lib/api";
 import { describeProblem } from "../lib/problems";
-import { useParler } from "../state";
+import { useHablar } from "../state";
 
 export type SignInState =
   | { phase: "idle" }
@@ -19,12 +19,12 @@ export type SignInState =
 const MAX_FAILURES = 5;
 
 /**
- * Linking this computer to Parler Cloud: the browser opens on a code, and
- * Parler asks every few seconds whether the person has authorized it.
+ * Linking this computer to Hablar Cloud: the browser opens on a code, and
+ * Hablar asks every few seconds whether the person has authorized it.
  */
 export function useCloudSignIn() {
   const { t, locale } = useT();
-  const { cloud } = useParler();
+  const { cloud } = useHablar();
   const [state, setState] = useState<SignInState>({ phase: "idle" });
   // Bumped to abandon a sign-in: its pending answers are then ignored.
   const session = useRef(0);

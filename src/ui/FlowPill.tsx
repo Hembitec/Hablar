@@ -16,7 +16,7 @@ export function FlowPill({
         <span className="size-2.5 animate-spin rounded-full border-[1.5px] border-white/25 border-t-white" />
       ) : (
         <span
-          className={`size-2.5 rounded-full bg-[#ff5a3c] ${state === "listening" ? "breathe" : "opacity-60"}`}
+          className={`size-2.5 rounded-full bg-accent ${state === "listening" ? "breathe" : "opacity-60"}`}
         />
       )}
       <span className="flex h-6 items-center gap-[2px]">

@@ -1,6 +1,6 @@
 //! Speech-to-text providers. Every one but `local` speaks the OpenAI audio
 //! API: a multipart `POST {base_url}/audio/transcriptions` answered with
-//! `{"text": "..."}`. That covers Parler Cloud, Groq, OpenAI, Fireworks and
+//! `{"text": "..."}`. That covers Hablar Cloud, Groq, OpenAI, Fireworks and
 //! self-hosted Whisper servers (speaches, LocalAI, ...). `local` runs a
 //! model on this computer instead (see `local`).
 
@@ -42,12 +42,12 @@ pub struct Provider {
 
 pub const PROVIDERS: &[Provider] = &[
     // Its key is the device token from signing in (see `cloud`), and its
-    // address follows `PARLER_CLOUD_URL`: read it through `all()` or
+    // address follows `HABLAR_CLOUD_URL`: read it through `all()` or
     // `Request`, not here.
     Provider {
         id: cloud::ID,
         label: cloud::LABEL,
-        base_url: "https://cloud.parler.synapsr.io/v1",
+        base_url: "https://cloud.hablar.synapsr.io/v1",
         default_model: "whisper-large-v3-turbo",
         models: &[],
         requires_api_key: true,
@@ -107,7 +107,7 @@ pub fn find(id: &str) -> Option<&'static Provider> {
     PROVIDERS.iter().find(|p| p.id == id)
 }
 
-/// The providers as the interface shows them, Parler Cloud at its current
+/// The providers as the interface shows them, Hablar Cloud at its current
 /// address.
 pub fn all() -> Vec<Provider> {
     PROVIDERS
@@ -128,9 +128,9 @@ pub(crate) fn http_client(timeout: Duration) -> reqwest::Result<reqwest::Client>
     reqwest::Client::builder()
         .timeout(timeout)
         .user_agent(concat!(
-            "Parler/",
+            "Hablar/",
             env!("CARGO_PKG_VERSION"),
-            " (+https://github.com/Synapsr/Parler)"
+            " (+https://github.com/Synapsr/Hablar)"
         ))
         .build()
 }
@@ -167,22 +167,22 @@ pub enum TranscribeError {
     InvalidResponse {
         provider: String,
     },
-    /// Parler Cloud: this computer has no device token, or the service no
+    /// Hablar Cloud: this computer has no device token, or the service no
     /// longer accepts it.
     SignedOut {
         provider: String,
     },
-    /// Parler Cloud: no trial or active plan.
+    /// Hablar Cloud: no trial or active plan.
     SubscriptionRequired {
         provider: String,
         #[serde(rename = "manageUrl")]
         manage_url: String,
     },
-    /// Parler Cloud: the fair use limit for the day (UTC) is reached.
+    /// Hablar Cloud: the fair use limit for the day (UTC) is reached.
     FairUseDay {
         provider: String,
     },
-    /// Parler Cloud: the fair use limit for the month (UTC) is reached.
+    /// Hablar Cloud: the fair use limit for the month (UTC) is reached.
     FairUseMonth {
         provider: String,
     },
@@ -314,7 +314,7 @@ impl Request {
             return Err(TranscribeError::MissingApiKey { provider: label });
         }
 
-        // Parler Cloud picks its model itself.
+        // Hablar Cloud picks its model itself.
         let model = settings
             .models
             .get(provider.id)
@@ -350,7 +350,7 @@ impl Request {
     }
 
     /// Runs on this computer: nothing is sent, and a native crash could
-    /// end Parler mid-way (see `dictation`).
+    /// end Hablar mid-way (see `dictation`).
     pub fn is_local(&self) -> bool {
         self.local.is_some()
     }
@@ -505,8 +505,8 @@ pub async fn transcribe(request: &Request, wav: Vec<u8>) -> Result<String, Trans
     Ok(parsed.text.trim().to_string())
 }
 
-/// What a refused request means. Parler Cloud's own codes only count from
-/// Parler Cloud: another service's 402 or 429 keeps its usual meaning.
+/// What a refused request means. Hablar Cloud's own codes only count from
+/// Hablar Cloud: another service's 402 or 429 keeps its usual meaning.
 fn http_error(provider_id: &str, provider: String, status: u16, body: &str) -> TranscribeError {
     let cloud = provider_id == cloud::ID;
     match (status, api_error_code(body).as_deref()) {
@@ -665,7 +665,7 @@ pub(crate) mod tests {
         s.api_keys.insert(CUSTOM.into(), "sk-test".into());
         s.models.insert(CUSTOM.into(), "whisper-large-v3".into());
         s.language = "fr".into();
-        s.vocabulary = "Parler, Synapsr".into();
+        s.vocabulary = "Hablar, Synapsr".into();
         s
     }
 
@@ -685,7 +685,7 @@ pub(crate) mod tests {
         for (field, value) in [
             ("model", "whisper-large-v3"),
             ("language", "fr"),
-            ("prompt", "Parler, Synapsr"),
+            ("prompt", "Hablar, Synapsr"),
             ("response_format", "json"),
         ] {
             assert!(
@@ -715,12 +715,12 @@ pub(crate) mod tests {
     }
 
     #[test]
-    fn parler_cloud_needs_a_sign_in() {
+    fn hablar_cloud_needs_a_sign_in() {
         let mut s = settings(cloud::ID);
         assert_eq!(
             Request::from_settings(&s).unwrap_err(),
             TranscribeError::SignedOut {
-                provider: "Parler Cloud".to_string()
+                provider: "Hablar Cloud".to_string()
             }
         );
 
@@ -737,7 +737,7 @@ pub(crate) mod tests {
     }
 
     #[test]
-    fn parler_cloud_is_listed_at_its_address() {
+    fn hablar_cloud_is_listed_at_its_address() {
         let listed = all();
         assert_eq!(listed[0].id, cloud::ID);
         assert_eq!(listed[0].base_url, cloud::api_url());
@@ -746,7 +746,7 @@ pub(crate) mod tests {
     fn cloud_request(base_url: String) -> Request {
         Request {
             provider_id: cloud::ID,
-            label: "Parler Cloud".to_string(),
+            label: "Hablar Cloud".to_string(),
             endpoint: format!("{base_url}/audio/transcriptions"),
             api_key: "pc_token".to_string(),
             model: "whisper-large-v3-turbo".to_string(),
@@ -757,12 +757,12 @@ pub(crate) mod tests {
     }
 
     fn openai_error(code: &str) -> String {
-        format!(r#"{{"error":{{"message":"refused","type":"parler","code":"{code}"}}}}"#)
+        format!(r#"{{"error":{{"message":"refused","type":"hablar","code":"{code}"}}}}"#)
     }
 
     #[test]
-    fn parler_cloud_errors_explain_the_plan() {
-        let provider = || "Parler Cloud".to_string();
+    fn hablar_cloud_errors_explain_the_plan() {
+        let provider = || "Hablar Cloud".to_string();
         let cases = [
             (
                 "401 Unauthorized",
@@ -844,7 +844,7 @@ pub(crate) mod tests {
         assert!(matches!(
             http_error(
                 cloud::ID,
-                "Parler Cloud".into(),
+                "Hablar Cloud".into(),
                 503,
                 &openai_error("upstream_error")
             ),
@@ -856,7 +856,7 @@ pub(crate) mod tests {
     fn subscription_errors_carry_the_plan_page() {
         let error = http_error(
             cloud::ID,
-            "Parler Cloud".into(),
+            "Hablar Cloud".into(),
             402,
             &openai_error("subscription_required"),
         );
@@ -966,7 +966,7 @@ pub(crate) mod tests {
                 detail: "out of memory".into()
             }
             .to_string(),
-            "Parler (local) failed: out of memory"
+            "Hablar (local) failed: out of memory"
         );
     }
 
@@ -985,7 +985,7 @@ pub(crate) mod tests {
     #[test]
     fn errors_read_back_as_they_were_saved() {
         let error = TranscribeError::SubscriptionRequired {
-            provider: "Parler Cloud".into(),
+            provider: "Hablar Cloud".into(),
             manage_url: cloud::manage_url(),
         };
         let json = serde_json::to_string(&error).unwrap();

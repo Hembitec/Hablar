@@ -1,8 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "Parler",
+  "productName": "Hablar",
   "version": "0.1.8",
-  "identifier": "app.synapsr.parler",
+  "identifier": "app.synapsr.hablar",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:1420",
@@ -14,7 +14,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Parler",
+        "title": "Hablar",
         "width": 900,
         "height": 700,
         "minWidth": 780,
@@ -36,7 +36,7 @@
     "targets": "all",
     "category": "Productivity",
     "shortDescription": "Dictate anywhere, on this computer or with a speech-to-text service",
-    "longDescription": "Parler turns your voice into text in any app. Hold a shortcut, speak, let go: your words are transcribed on this computer, offline, or by Parler Cloud, Groq, OpenAI, Fireworks or any Whisper-compatible API, and typed where your cursor is.",
+    "longDescription": "Hablar turns your voice into text in any app. Hold a shortcut, speak, let go: your words are transcribed on this computer, offline, or by Hablar Cloud, Groq, OpenAI, Fireworks or any Whisper-compatible API, and typed where your cursor is.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -62,7 +62,7 @@
   "plugins": {
     "updater": {
       "endpoints": [
-        "https://github.com/Synapsr/Parler/releases/latest/download/latest.json"
+        "https://github.com/Synapsr/Hablar/releases/latest/download/latest.json"
       ],
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDZDMDE0MUI5NDg1RUYzODMKUldTRDgxNUl1VUVCYkt5WjFXbzJkbHpTazhpbGQ1V3h0M1RiVzNtd1hXU2twNlNoc0kwa1hvRVMK",
       "requireSignedVersion": true,

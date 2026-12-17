@@ -6,7 +6,7 @@ import { providerName } from "../lib/look";
 import { ProviderMark } from "./ProviderMark";
 import { useLocalModels } from "./useLocalModels";
 import { useKeycaps } from "./useKeycaps";
-import { useParler } from "../state";
+import { useHablar } from "../state";
 import { Keycaps, LogoMark, StatusDot, Wordmark, type DotTone } from "../ui";
 
 export type Page = "home" | "history" | "vocabulary" | "settings";
@@ -26,7 +26,7 @@ export function Sidebar({
   onNavigate: (page: Page) => void;
 }) {
   const { t } = useT();
-  const { info, settings, status, provider, cloud, microphone } = useParler();
+  const { info, settings, status, provider, cloud, microphone } = useHablar();
   const toKeys = useKeycaps();
   const mac = info.platform === "macos";
 
@@ -97,7 +97,7 @@ export function Sidebar({
           <span className="min-w-0">
             <span className="block text-[12.5px] font-medium text-text">{providerName(provider, t)}</span>
             <span className="block truncate font-mono text-[10.5px] text-text-3">
-              {/* Parler Cloud picks its model: the account says more. */}
+              {/* Hablar Cloud picks its model: the account says more. */}
               {onCloud
                 ? (cloud.account?.email ?? "")
                 : onLocal
@@ -110,7 +110,7 @@ export function Sidebar({
         </span>
         <Keycaps keys={toKeys(settings.shortcut)} size="sm" />
       </button>
-      <p className="px-5 pb-4 font-mono text-[10.5px] text-text-3">Parler {info.version}</p>
+      <p className="px-5 pb-4 font-mono text-[10.5px] text-text-3">Hablar {info.version}</p>
     </aside>
   );
 }

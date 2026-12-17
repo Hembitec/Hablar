@@ -1,4 +1,4 @@
-// The Parler design system. Tokens live in src/styles.css; see
+// The Hablar design system. Tokens live in src/styles.css; see
 // docs/design-system.md for when to use what.
 export { Button, IconButton, type ButtonVariant } from "./Button";
 export {

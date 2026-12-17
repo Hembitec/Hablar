@@ -2,10 +2,10 @@ import { Check, LifeBuoy } from "lucide-react";
 import { useState } from "react";
 import { useT } from "../i18n/context";
 import { api, CLOUD, type SendLogError } from "../lib/api";
-import { useParler } from "../state";
+import { useHablar } from "../state";
 import { Button, TextArea } from "../ui";
 
-const SUPPORT_EMAIL = "parler@synapsr.io";
+const SUPPORT_EMAIL = "hablar@synapsr.io";
 
 type State =
   | { step: "closed" }
@@ -15,15 +15,15 @@ type State =
 
 /**
  * "Something wrong? Send the log": a quiet link that opens a one-field form.
- * The log goes to support through Parler Cloud, never a dictation or a key.
+ * The log goes to support through Hablar Cloud, never a dictation or a key.
  */
 export function SendLog() {
   const { t } = useT();
-  const { settings, cloud } = useParler();
+  const { settings, cloud } = useHablar();
   const [state, setState] = useState<State>({ step: "closed" });
   const [note, setNote] = useState("");
 
-  // Signed in to Parler Cloud: the answer goes to the account's address.
+  // Signed in to Hablar Cloud: the answer goes to the account's address.
   const email = settings.apiKeys[CLOUD]?.trim() ? (cloud.account?.email ?? null) : null;
 
   const send = () => {

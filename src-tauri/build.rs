@@ -7,7 +7,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 /// Where the engine's libraries are gathered for the bundles: next to the
-/// executable on Windows (tauri.windows.conf.json), in `/usr/lib/Parler`
+/// executable on Windows (tauri.windows.conf.json), in `/usr/lib/Hablar`
 /// (deb, rpm) or `usr/lib` (AppImage) on Linux (tauri.linux.conf.json).
 const STAGING: &str = "transcribe-libs";
 
@@ -17,7 +17,7 @@ fn main() {
         "macos" => link_clang_runtime(),
         "linux" => {
             // Where the packages put libtranscribe and the ggml modules.
-            println!("cargo:rustc-link-arg=-Wl,-rpath,$ORIGIN/../lib/Parler:$ORIGIN/../lib");
+            println!("cargo:rustc-link-arg=-Wl,-rpath,$ORIGIN/../lib/Hablar:$ORIGIN/../lib");
             // `cargo run` and `cargo test` find them where they were built.
             if env::var("PROFILE").as_deref() != Ok("release") {
                 if let Some(dir) = env::var_os("DEP_TRANSCRIBE_CPP_RUNTIME_DIR") {

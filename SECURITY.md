@@ -1,17 +1,17 @@
-# Security policy
+﻿# Security policy
 
-Parler handles your microphone, your API keys and the text it types into
+Hablar handles your microphone, your API keys and the text it types into
 other apps, so we take security reports seriously. Thank you for helping keep
 it safe.
 
 ## Reporting a vulnerability
 
-**Please don't open a public issue.** Email **[parler@synapsr.io](mailto:parler@synapsr.io)**
+**Please don't open a public issue.** Email **[hablar@synapsr.io](mailto:hablar@synapsr.io)**
 with `Security` in the subject.
 
 Helpful details:
 
-- The Parler version (shown at the bottom of the sidebar) or the commit you built
+- The Hablar version (shown at the bottom of the sidebar) or the commit you built
   from, and your operating system and version.
 - What an attacker could do, and what they need to do it.
 - Steps to reproduce, or a proof of concept.
@@ -22,7 +22,7 @@ private before sending them.
 
 ## What happens next
 
-Parler is maintained by a small team, so we can't promise fixed deadlines.
+Hablar is maintained by a small team, so we can't promise fixed deadlines.
 We'll do our best to:
 
 - acknowledge your report within a week;
@@ -49,6 +49,7 @@ Out of scope, please report them to the right place:
 - The speech-to-text services themselves (Groq, OpenAI, Fireworks, or a server
   you host).
 - [`handy-recorder`](https://crates.io/crates/handy-recorder) and other
-  dependencies: report to their maintainers. Tell us too if Parler is
+  dependencies: report to their maintainers. Tell us too if Hablar is
   affected.
 - Attacks that require an already compromised computer or user account.
+

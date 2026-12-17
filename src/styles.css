@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 /*
- * Parler design tokens. See docs/design-system.md.
+ * Hablar design tokens. See docs/design-system.md.
  *
- * Warm paper, ink, white cards. Vermilion is the recording light: it marks
- * "Parler is listening" and the brand, and little else.
+ * Warm paper, ink, white cards. Green is the recording light: it marks
+ * "Hablar is listening" and the brand, and little else.
  */
 :root {
   --canvas: #f6f4ef;
@@ -18,10 +18,12 @@
   --text-3: #736d63;
   --primary: #1a1815;
   --on-primary: #ffffff;
-  --accent: #e8452c;
-  --accent-soft: rgb(232 69 44 / 0.1);
-  /* Vermilion dark enough for small text. */
-  --accent-text: #c4371f;
+  --accent: #2f7d5b;
+  --accent-soft: rgb(47 125 91 / 0.1);
+  /* Green dark enough for small text. */
+  --accent-text: #1d5c40;
+  /* Text on an accent fill: white reads on the mid green. */
+  --on-accent: #ffffff;
   --success: #25774a;
   --success-soft: rgb(37 119 74 / 0.12);
   --warning: #b7791f;
@@ -54,9 +56,13 @@
     --text-3: #8f897d;
     --primary: #f3f0ea;
     --on-primary: #141312;
-    --accent: #ff5a3c;
-    --accent-soft: rgb(255 90 60 / 0.13);
-    --accent-text: #ff8a72;
+    --accent: #6cc79b;
+    --accent-soft: rgb(108 199 155 / 0.13);
+    --accent-text: #9fe3bd;
+    /* Text on an accent fill: the ink reads on the pale green. */
+    --on-accent: #0c0b0a;
+    /* Text on an accent fill: the ink reads on the pale green. */
+    --on-accent: #0c0b0a;
     --success: #5fc48a;
     --success-soft: rgb(95 196 138 / 0.13);
     --warning: #e0a94a;
@@ -82,9 +88,9 @@
   --text-3: #8f897d;
   --primary: #f3f0ea;
   --on-primary: #141312;
-  --accent: #ff5a3c;
-  --accent-soft: rgb(255 90 60 / 0.13);
-  --accent-text: #ff8a72;
+  --accent: #6cc79b;
+  --accent-soft: rgb(108 199 155 / 0.13);
+  --accent-text: #9fe3bd;
   --success: #5fc48a;
   --success-soft: rgb(95 196 138 / 0.13);
   --warning: #e0a94a;
@@ -124,6 +130,7 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
   --color-warning: var(--warning);
@@ -207,7 +214,7 @@ body {
 .stage {
   background-color: var(--sidebar);
   background-image:
-    radial-gradient(110% 75% at 90% 0%, rgb(232 69 44 / 0.13), transparent 55%),
+    radial-gradient(110% 75% at 90% 0%, rgb(47 125 91 / 0.13), transparent 55%),
     radial-gradient(90% 70% at 0% 100%, rgb(106 67 194 / 0.11), transparent 60%),
     radial-gradient(var(--border-strong) 1px, transparent 1.2px);
   background-size:
@@ -276,10 +283,10 @@ select:focus-visible {
 @keyframes breathe {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgb(232 69 44 / 0.45);
+    box-shadow: 0 0 0 0 rgb(47 125 91 / 0.45);
   }
   50% {
-    box-shadow: 0 0 0 6px rgb(232 69 44 / 0);
+    box-shadow: 0 0 0 6px rgb(47 125 91 / 0);
   }
 }
 

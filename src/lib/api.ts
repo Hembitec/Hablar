@@ -4,14 +4,23 @@ import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import type { LanguagePref } from "../i18n";
 
 export type ShortcutMode = "smart" | "hold" | "toggle";
-export type Output = "paste" | "copy";
+export type Output = "paste" | "copy" | "pasteAndCopy";
 export type UiLanguage = LanguagePref;
 export type Theme = "system" | "light" | "dark";
+
+/** The optional cloud language model that tidies each transcript. */
+export interface Cleanup {
+  enabled: boolean;
+  baseUrl: string;
+  model: string;
+  prompt: string;
+  apiKey: string;
+}
 
 export interface Settings {
   onboarded: boolean;
   provider: string;
-  /** Parler Cloud's entry is the device token, written by the backend only. */
+  /** Hablar Cloud's entry is the device token, written by the backend only. */
   apiKeys: Record<string, string>;
   /** Kept by the backend: the service to go back to on signing out. */
   providerBeforeCloud?: string | null;
@@ -23,6 +32,10 @@ export interface Settings {
   shortcutMode: ShortcutMode;
   microphone: string | null;
   output: Output;
+  /** A model file already on this computer, used in place; empty uses Hablar's own. */
+  localModelPath: string;
+  /** The optional cloud language model that tidies each transcript. */
+  cleanup: Cleanup;
   sounds: boolean;
   /** Mutes the computer's sound while recording. */
   muteAudio: boolean;
@@ -59,13 +72,13 @@ export type TranscribeError =
   /** Transcribing on this computer: the engine itself failed. */
   | { kind: "localFailed"; provider: string; detail: string };
 
-/** The provider id of Parler Cloud, the plan that replaces an API key. */
+/** The provider id of Hablar Cloud, the plan that replaces an API key. */
 export const CLOUD = "cloud";
 
 /** The provider id of transcription on this computer. */
 export const LOCAL = "local";
 
-export type LocalModelId = "parakeet-ultra" | "whisper-large-v3-turbo";
+export type LocalModelId = string;
 
 /** Why a model's download stopped. */
 export interface LocalModelError {
@@ -102,6 +115,22 @@ export interface LocalModel {
   state: LocalModelState;
   /** What the loaded model runs on ("Metal · Apple M4", "Vulkan · AMD Radeon 780M", "CPU"); `null` when not loaded. */
   backend?: string | null;
+  /** A model file already on this computer rather than one Hablar downloaded. */
+  imported: boolean;
+  /** Where that file is, for an imported model. */
+  path?: string | null;
+}
+
+/** A model file found on this computer, before it is picked. */
+export interface FoundModel {
+  path: string;
+  name: string;
+  sizeBytes: number;
+  /** ISO 639-1 codes; `null` when the header doesn't say. */
+  languages: string[] | null;
+  architecture: string | null;
+  /** The app whose folder it was found in ("HEX", "Handy"), when known. */
+  source: string | null;
 }
 
 export type CloudStatus = "none" | "trialing" | "active" | "past_due" | "canceled" | "unknown";
@@ -165,14 +194,14 @@ export type PasteError =
 export type Problem =
   | { kind: "transcription"; error: TranscribeError }
   | { kind: "microphone"; detail: string }
-  /** The system's privacy settings keep Parler from the microphone. */
+  /** The system's privacy settings keep Hablar from the microphone. */
   | { kind: "microphoneDenied" }
   /** A whole recording of digital silence: muted, or not allowed to hear. */
   | { kind: "noSound" }
   | { kind: "paste"; error: PasteError }
   | { kind: "shortcut"; shortcut: string; detail: string };
 
-/** Whether the system lets Parler use the microphone (see src-tauri/src/audio.rs). */
+/** Whether the system lets Hablar use the microphone (see src-tauri/src/audio.rs). */
 export type MicrophoneAccess = "granted" | "denied" | "notDetermined" | "unknown";
 
 export type DictationState = "idle" | "recording" | "transcribing";
@@ -215,12 +244,13 @@ export interface Microphone {
 export interface TrayLabels {
   open: string;
   toggle: string;
+  pasteLast: string;
   copyLast: string;
   history: string;
   quit: string;
-  /** "Update to Parler {version}": the backend fills in the version. */
+  /** "Update to Hablar {version}": the backend fills in the version. */
   update: string;
-  /** "Updating to Parler {version}…". */
+  /** "Updating to Hablar {version}…". */
   updating: string;
 }
 
@@ -246,7 +276,7 @@ export interface OverlayEvent {
 /** Why the log couldn't be sent to support. */
 export type SendLogError = "offline" | "tooMany" | "failed";
 
-export type OverlayHint = "escapeAgain" | "noSound";
+export type OverlayHint = "escapeAgain" | "noSound" | "cleanupFailed";
 
 /** A short message on the pill while the dictation goes on. */
 export interface OverlayHintEvent {
@@ -277,6 +307,7 @@ export const api = {
   deleteHistoryEntry: (id: number) => invoke("delete_history_entry", { id }),
   clearHistory: () => invoke("clear_history"),
   copyText: (text: string) => invoke("copy_text", { text }),
+  pasteText: (text: string) => invoke("paste_text", { text }),
   getStatus: () => invoke<Status>("get_status"),
   toggleDictation: () => invoke("toggle_dictation"),
   /** Sends an unsent dictation again: `id`, or the one that just failed. */
@@ -297,9 +328,15 @@ export const api = {
   /** Sends the log to support; the reference to quote. Rejects with a `SendLogError`. */
   sendDiagnostics: (note: string) => invoke<string>("send_diagnostics", { note }),
   revealLog: () => invoke<null>("reveal_log"),
-  /** Parler's stars on GitHub; `null` offline. */
+  /** Hablar's stars on GitHub; `null` offline. */
   githubStars: () => invoke<number | null>("github_stars"),
   localModels: () => invoke<LocalModel[]>("local_models"),
+  /** Model files already on this computer, from the folders dictation apps use. */
+  findLocalModels: () => invoke<FoundModel[]>("find_local_models"),
+  /** What a model file holds, before it is picked. */
+  inspectLocalModel: (path: string) => invoke<FoundModel>("inspect_local_model", { path }),
+  /** The cleanup setup, tried on a sample sentence. */
+  testCleanup: (cleanup: Cleanup) => invoke<string>("test_cleanup", { cleanup }),
   /** Starts or resumes a download in the background; progress arrives as events. */
   downloadLocalModel: (id: LocalModelId) => invoke<null>("download_local_model", { id }),
   /** Stops a download; what came is kept for later. */
@@ -310,31 +347,31 @@ export const api = {
 };
 
 export const events = {
-  /** The backend changed the settings (Parler Cloud sign-in or sign-out). */
+  /** The backend changed the settings (Hablar Cloud sign-in or sign-out). */
   settings: (handler: (settings: Settings) => void): Promise<UnlistenFn> =>
-    listen<Settings>("parler://settings", (e) => handler(e.payload)),
+    listen<Settings>("hablar://settings", (e) => handler(e.payload)),
   update: (handler: (status: UpdateStatus) => void): Promise<UnlistenFn> =>
-    listen<UpdateStatus>("parler://update", (e) => handler(e.payload)),
+    listen<UpdateStatus>("hablar://update", (e) => handler(e.payload)),
   status: (handler: (status: Status) => void): Promise<UnlistenFn> =>
-    listen<Status>("parler://status", (e) => handler(e.payload)),
+    listen<Status>("hablar://status", (e) => handler(e.payload)),
   history: (handler: (entries: HistoryEntry[]) => void): Promise<UnlistenFn> =>
-    listen<HistoryEntry[]>("parler://history", (e) => handler(e.payload)),
+    listen<HistoryEntry[]>("hablar://history", (e) => handler(e.payload)),
   pending: (handler: (unsent: Unsent[]) => void): Promise<UnlistenFn> =>
-    listen<Unsent[]>("parler://pending", (e) => handler(e.payload)),
+    listen<Unsent[]>("hablar://pending", (e) => handler(e.payload)),
   /** The tray asks the window to show a page. */
   navigate: (handler: (page: string) => void): Promise<UnlistenFn> =>
-    listen<string>("parler://navigate", (e) => handler(e.payload)),
+    listen<string>("hablar://navigate", (e) => handler(e.payload)),
   stats: (handler: (stats: Stats) => void): Promise<UnlistenFn> =>
-    listen<Stats>("parler://stats", (e) => handler(e.payload)),
+    listen<Stats>("hablar://stats", (e) => handler(e.payload)),
   overlay: (handler: (event: OverlayEvent) => void): Promise<UnlistenFn> =>
-    listen<OverlayEvent>("parler://overlay", (e) => handler(e.payload)),
+    listen<OverlayEvent>("hablar://overlay", (e) => handler(e.payload)),
   level: (handler: (level: number) => void): Promise<UnlistenFn> =>
-    listen<number>("parler://level", (e) => handler(e.payload)),
+    listen<number>("hablar://level", (e) => handler(e.payload)),
   overlayHint: (handler: (event: OverlayHintEvent) => void): Promise<UnlistenFn> =>
-    listen<OverlayHintEvent>("parler://overlay-hint", (e) => handler(e.payload)),
+    listen<OverlayHintEvent>("hablar://overlay-hint", (e) => handler(e.payload)),
   /** Every local model, whenever one changes (download progress included). */
   localModels: (handler: (models: LocalModel[]) => void): Promise<UnlistenFn> =>
-    listen<LocalModel[]>("parler://local-models", (e) => handler(e.payload)),
+    listen<LocalModel[]>("hablar://local-models", (e) => handler(e.payload)),
 };
 
 /** The model a provider will use with these settings. */

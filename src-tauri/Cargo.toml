@@ -1,11 +1,11 @@
 [package]
-name = "parler"
+name = "hablar"
 version = "0.1.8"
 description = "Speak, and your words appear wherever you type."
 authors = ["Synapsr"]
 license = "MIT"
-repository = "https://github.com/Synapsr/Parler"
-homepage = "https://parler.synapsr.io"
+repository = "https://github.com/Synapsr/Hablar"
+homepage = "https://hablar.synapsr.io"
 keywords = ["dictation", "speech-to-text", "whisper", "voice-typing", "tauri"]
 categories = ["accessibility", "multimedia::audio"]
 edition = "2021"
@@ -13,7 +13,7 @@ edition = "2021"
 rust-version = "1.88"
 
 [lib]
-name = "parler_lib"
+name = "hablar_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
@@ -26,6 +26,7 @@ tauri-plugin-global-shortcut = "2"
 tauri-plugin-log = "2"
 tauri-plugin-macos-permissions = "2"
 tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
 tauri-plugin-single-instance = "2"
 
 serde = { version = "1", features = ["derive"] }
@@ -58,10 +59,10 @@ transcribe-cpp = { version = "0.4.1", default-features = false }
 
 # Windows and Linux: the GPU through Vulkan when a driver offers one
 # (integrated GPUs included), else the CPU. Both come as modules loaded at
-# launch, so Parler starts without any Vulkan installed; the CPU code comes
+# launch, so Hablar starts without any Vulkan installed; the CPU code comes
 # as one module per instruction set, from plain x86-64 to AVX-512, and the
 # fastest this processor runs is picked. build.rs stages the modules and the
-# bundles ship them next to Parler.
+# bundles ship them next to Hablar.
 [target.'cfg(any(windows, target_os = "linux"))'.dependencies]
 transcribe-cpp = { version = "0.4.1", default-features = false, features = ["dynamic-backends", "vulkan"] }
 
@@ -80,9 +81,9 @@ objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std"
 objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSArray", "NSData", "NSString"] }
 
 [target.'cfg(windows)'.dependencies]
-# DataExchange tells an empty clipboard from one Parler can't read; the audio
+# DataExchange tells an empty clipboard from one Hablar can't read; the audio
 # endpoint mutes the sound while dictating.
-windows = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_System_DataExchange", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_Variant", "Win32_Media_Audio", "Win32_Media_Audio_Endpoints"] }
+windows = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_System_DataExchange", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_Variant", "Win32_System_LibraryLoader", "Win32_System_Threading", "Win32_Media_Audio", "Win32_Media_Audio_Endpoints"] }
 
 [profile.release]
 codegen-units = 1

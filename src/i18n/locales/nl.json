@@ -43,7 +43,7 @@
     "local": "Privé en gratis · werkt offline"
   },
   "cloud": {
-    "price": "3 dagen gratis, daarna €\u00a08 per maand of €\u00a049 per jaar, excl.\u00a0btw.",
+    "price": "3 dagen gratis, daarna € 8 per maand of € 49 per jaar, excl. btw.",
     "step1": "Log in met je e-mailadres",
     "step2": "Start je gratis proefperiode",
     "step3": "Geef deze computer toegang",
@@ -93,7 +93,7 @@
   "local": {
     "title": "Transcriberen op deze computer",
     "subtitle": "Je stem verlaat nooit je computer. Het werkt offline en het is gratis.",
-    "tradeoff": "De transcriptie gebruikt de rekenkracht van je computer: ze kan trager zijn als de computer het druk heeft, en ze is iets minder nauwkeurig dan Parler Cloud.",
+    "tradeoff": "De transcriptie gebruikt de rekenkracht van je computer: ze kan trager zijn als de computer het druk heeft, en ze is iets minder nauwkeurig dan Hablar Cloud.",
     "languagesAll": "Alle talen",
     "languagesEuropean": "{n} Europese talen",
     "languagesCount": "{n} talen",
@@ -113,7 +113,7 @@
     "use": "{model} gebruiken",
     "vocabularyIgnored": "{model} gebruikt de woordenlijst niet. Wil je de woordenlijst gebruiken, kies dan {other} in de instellingen.",
     "homeDownloading": "{model} wordt gedownload…",
-    "homeMissing": "Om op deze computer te dicteren, heeft Parler {model} nodig ({size}).",
+    "homeMissing": "Om op deze computer te dicteren, heeft Hablar {model} nodig ({size}).",
     "tryDownloading": "{model} wordt nog gedownload. Je kunt het proberen zodra het klaar is.",
     "scene": {
       "offline": "Werkt offline",
@@ -124,12 +124,25 @@
       "disk": "Er is niet genoeg vrije ruimte op de schijf voor het model.",
       "checksum": "Het gedownloade bestand was beschadigd. Download het opnieuw.",
       "other": "De download is mislukt: {detail}"
-    }
+    },
+    "importedTitle": "Een model gebruiken dat al op deze computer staat",
+    "importedHint": "Wijs Hablar naar een GGUF-model dat je al hebt gedownload (HEX, Handy of je eigen bestand) in plaats van het opnieuw te downloaden.",
+    "findModels": "Modellen op deze computer zoeken",
+    "searching": "Zoeken…",
+    "noModelsFound": "Geen modelbestanden gevonden. Plak hierboven het pad naar een bestand.",
+    "useThisFile": "Dit bestand gebruiken",
+    "inUse": "In gebruik",
+    "forgetModel": "Dit bestand niet meer gebruiken",
+    "importedMissing": "Dit modelbestand is weg. Kies een ander bestand of ga terug naar het model van Hablar.",
+    "imported": "Geïmporteerd",
+    "pathPlaceholder": "C:\\pad\\naar\\model.gguf",
+    "languagesUnknown": "talen onbekend",
+    "chooseFile": "Kies een bestand…"
   },
   "onboarding": {
     "welcome": {
-      "title": "Je stem, overal\u00a0als\u00a0tekst.",
-      "subtitle": "Houd een toets ingedrukt, praat gewoon, laat los. Parler typt je woorden in elke app: e-mail, chat, documenten, code.",
+      "title": "Je stem, overal als tekst.",
+      "subtitle": "Houd een toets ingedrukt, praat gewoon, laat los. Hablar typt je woorden in elke app: e-mail, chat, documenten, code.",
       "start": "Aan de slag",
       "time": "Duurt ongeveer twee minuten.",
       "document": "Nieuw bericht",
@@ -137,22 +150,22 @@
     },
     "provider": {
       "title": "Wie maakt van je stem tekst?",
-      "subtitle": "Parler werkt met je eigen account bij een van deze diensten. Je kunt altijd overstappen.",
+      "subtitle": "Hablar werkt met je eigen account bij een van deze diensten. Je kunt altijd overstappen.",
       "voice": "Je stem",
       "text": "Je tekst",
-      "cloudTitle": "Begin met Parler Cloud",
+      "cloudTitle": "Begin met Hablar Cloud",
       "cloudSubtitle": "Niets in te stellen: log één keer in en dicteer. Je kunt altijd overstappen op je eigen API-sleutel.",
       "trial": "3 dagen gratis",
-      "trialThen": "Daarna €\u00a08 per maand of €\u00a049 per jaar, excl.\u00a0btw.",
+      "trialThen": "Daarna € 8 per maand of € 49 per jaar, excl. btw.",
       "trialTerms": "Kaart vereist, altijd opzegbaar.",
       "startTrial": "Gratis proberen",
       "ownKey": "Mijn eigen API-sleutel of server gebruiken",
       "local": "Transcriberen op deze computer",
-      "useCloud": "Toch Parler Cloud gebruiken"
+      "useCloud": "Toch Hablar Cloud gebruiken"
     },
     "key": {
       "title": "Koppel {provider}",
-      "subtitle": "Met een API-sleutel kan Parler {provider} voor je gebruiken. De sleutel blijft op deze computer.",
+      "subtitle": "Met een API-sleutel kan Hablar {provider} voor je gebruiken. De sleutel blijft op deze computer.",
       "customTitle": "Koppel je server",
       "customSubtitle": "Elke server die de audio-API van OpenAI ondersteunt, werkt.",
       "step1": "Open de website van {provider} en log in",
@@ -163,17 +176,17 @@
       "checking": "Sleutel controleren…",
       "valid": "Sleutel gecontroleerd",
       "connected": "{provider} is gekoppeld.",
-      "ready": "Parler is klaar om te dicteren.",
+      "ready": "Hablar is klaar om te dicteren.",
       "card": "API-sleutel",
       "waiting": "Wacht op je sleutel"
     },
     "signIn": {
-      "title": "Log in bij Parler Cloud",
+      "title": "Log in bij Hablar Cloud",
       "subtitle": "Geen sleutel nodig: je browser opent, je logt in en deze computer wordt aan je account gekoppeld."
     },
     "permissions": {
-      "title": "Laat Parler horen en typen",
-      "subtitle": "macOS vraagt het maar één keer. Parler luistert alleen terwijl je de sneltoets ingedrukt houdt.",
+      "title": "Laat Hablar horen en typen",
+      "subtitle": "macOS vraagt het maar één keer. Hablar luistert alleen terwijl je de sneltoets ingedrukt houdt.",
       "microphone": "Microfoon",
       "microphoneHint": "Om te horen wat je zegt.",
       "accessibility": "Toegankelijkheid",
@@ -189,17 +202,17 @@
       "pressSentence": "Druk op {keys}, praat, druk nog een keer.",
       "choose": "Kies een andere toets",
       "globe": "macOS reageert ook op 🌐: zet die op ‘Doe niets’.",
-      "access": "Parler heeft toegang tot Toegankelijkheid nodig om deze toets te horen.",
+      "access": "Hablar heeft toegang tot Toegankelijkheid nodig om deze toets te horen.",
       "hold": "Houd vast…",
       "speak": "…praat…",
       "release": "…laat los."
     },
     "star": {
-      "title": "Parler is gratis",
+      "title": "Hablar is gratis",
       "subtitle": "Het is open source en kost niets om te gebruiken. Je betaalt alleen je dienst, rechtstreeks en tegen zijn eigen tarieven.",
       "subtitleLocal": "Het is open source en kost niets, en transcriberen op deze computer is ook gratis.",
-      "ask": "We vragen maar één ding: een ster op GitHub. Daarmee vinden anderen Parler en groeit het project. Het betekent veel voor ons.",
-      "star": "Geef Parler een ster op GitHub",
+      "ask": "We vragen maar één ding: een ster op GitHub. Daarmee vinden anderen Hablar en groeit het project. Het betekent veel voor ons.",
+      "star": "Geef Hablar een ster op GitHub",
       "later": "Misschien later",
       "thanks": "Dank je! Dat helpt echt.",
       "button": "Star"
@@ -209,8 +222,8 @@
       "holdToSpeak": "Klik in het vak, houd dan {keys} ingedrukt en praat.",
       "pressToSpeak": "Klik in het vak, druk dan op {keys} en praat.",
       "placeholder": "Je woorden verschijnen hier…",
-      "done": "Perfect. Parler is klaar.",
-      "finish": "Begin met Parler",
+      "done": "Perfect. Hablar is klaar.",
+      "finish": "Begin met Hablar",
       "skip": "Nu overslaan",
       "ideas": "Iets om te zeggen",
       "idea1": "Herinner me eraan om morgen om negen uur de bakker te bellen.",
@@ -223,15 +236,16 @@
     "morning": "Goedemorgen",
     "afternoon": "Goedemiddag",
     "evening": "Goedenavond",
-    "subtitle": "Parler staat klaar in al je apps.",
+    "subtitle": "Hablar staat klaar in al je apps.",
     "holdToSpeak": "Houd {keys} *ingedrukt en praat*",
     "pressToSpeak": "Druk op {keys} *en praat*",
     "hint": {
-      "smart": "Laat los als je klaar bent. Tik je kort? Dan luistert Parler tot de volgende tik.",
+      "smart": "Laat los als je klaar bent. Tik je kort? Dan luistert Hablar tot de volgende tik.",
       "hold": "Laat los als je klaar bent.",
       "toggle": "Druk nog een keer als je klaar bent.",
       "paste": "De tekst wordt getypt waar je cursor staat.",
-      "copy": "De tekst wordt naar je klembord gekopieerd."
+      "copy": "De tekst wordt naar je klembord gekopieerd.",
+      "pasteAndCopy": "De tekst wordt getypt waar je cursor staat en naar het klembord gekopieerd."
     },
     "listening": "Ik luister…",
     "listeningHint": "Twee keer Esc om te annuleren",
@@ -260,11 +274,13 @@
     "unsent": {
       "row": "Niet verstuurd · {ago} · {length}",
       "note": "De opname blijft tot het versturen op deze computer, maximaal 7 dagen."
-    }
+    },
+    "paste": "Opnieuw plakken",
+    "pasteFailed": "Plakken mislukt"
   },
   "vocabulary": {
     "title": "Woordenlijst",
-    "hint": "Namen, merken en vaktermen die Parler goed moet spellen. Ze gaan als hint mee wanneer je dicteert.",
+    "hint": "Namen, merken en vaktermen die Hablar goed moet spellen. Ze gaan als hint mee wanneer je dicteert.",
     "placeholder": "Voeg een woord of naam toe…",
     "add": "Toevoegen",
     "remove": "{word} verwijderen",
@@ -288,13 +304,13 @@
     "modelMissing": "Het model dat op deze computer transcribeert, is nog niet gedownload. Download het om te dicteren.",
     "localFailed": "De transcriptie op deze computer is mislukt: {detail}",
     "microphone": "De microfoon kon niet worden gebruikt: {detail}",
-    "microphoneDenied": "Parler heeft geen toegang tot de microfoon. Sta het toe in de privacyinstellingen om te dicteren.",
-    "noSound": "Parler kreeg geen geluid van de microfoon: controleer of hij niet gedempt is en of Parler hem mag gebruiken.",
-    "needsAccessibility": "Parler heeft toegang tot Toegankelijkheid nodig om voor je te typen. Je tekst staat op het klembord: plak hem met ⌘V.",
+    "microphoneDenied": "Hablar heeft geen toegang tot de microfoon. Sta het toe in de privacyinstellingen om te dicteren.",
+    "noSound": "Hablar kreeg geen geluid van de microfoon: controleer of hij niet gedempt is en of Hablar hem mag gebruiken.",
+    "needsAccessibility": "Hablar heeft toegang tot Toegankelijkheid nodig om voor je te typen. Je tekst staat op het klembord: plak hem met ⌘V.",
     "noClipboard": "Het klembord is niet beschikbaar op dit systeem.",
     "pasteFailed": "Plakken is mislukt ({detail}). Je tekst staat op het klembord.",
     "shortcut": "{shortcut} wordt al door een andere app gebruikt. Kies een andere sneltoets.",
-    "singleKey": "Parler heeft toegang tot Toegankelijkheid nodig om naar je dicteertoets te luisteren. Zet het aan in Systeeminstellingen: de toets werkt zodra het is toegestaan.",
+    "singleKey": "Hablar heeft toegang tot Toegankelijkheid nodig om naar je dicteertoets te luisteren. Zet het aan in Systeeminstellingen: de toets werkt zodra het is toegestaan.",
     "retry": "Opnieuw proberen",
     "openSettings": "Open instellingen",
     "openAccessibility": "Open Toegankelijkheid",
@@ -303,9 +319,9 @@
   "overlay": {
     "empty": "Niets gehoord",
     "error": "Er ging iets mis",
-    "unknownProvider": "Stel Parler in",
+    "unknownProvider": "Stel Hablar in",
     "missingApiKey": "API-sleutel ontbreekt",
-    "missingBaseUrl": "Stel Parler in",
+    "missingBaseUrl": "Stel Hablar in",
     "unauthorized": "API-sleutel geweigerd",
     "rateLimited": "Limiet bereikt",
     "offline": "Geen verbinding",
@@ -321,7 +337,8 @@
     "microphone": "Microfoon werkt niet",
     "microphoneDenied": "Geen microfoontoegang",
     "noSound": "Geen geluid van microfoon",
-    "escapeAgain": "Nog een Esc om te annuleren"
+    "escapeAgain": "Nog een Esc om te annuleren",
+    "cleanupFailed": "Opschonen mislukt"
   },
   "settings": {
     "title": "Instellingen",
@@ -355,14 +372,18 @@
         "rightCommand": "Rechter ⌘ Command",
         "rightOption": "Rechter ⌥ Option",
         "rightControl": "Rechter ⌃ Control",
-        "custom": "Eigen sneltoets…"
+        "custom": "Eigen sneltoets…",
+        "rightShift": "Rechter Shift",
+        "capsLock": "Caps Lock",
+        "rightAlt": "Rechter Alt",
+        "rightCtrl": "Rechter Ctrl"
       },
       "caps": {
         "rightCommand": "⌘ rechts",
         "rightOption": "⌥ rechts",
         "rightControl": "⌃ rechts"
       },
-      "globeHint": "macOS reageert ook op elke druk op 🌐 (emoji, invoerbron of Dicteren). Wil je hem aan Parler overlaten, zet dan ‘Druk op 🌐-toets om’ op ‘Doe niets’ in de instellingen voor Toetsenbord.",
+      "globeHint": "macOS reageert ook op elke druk op 🌐 (emoji, invoerbron of Dicteren). Wil je hem aan Hablar overlaten, zet dan ‘Druk op 🌐-toets om’ op ‘Doe niets’ in de instellingen voor Toetsenbord.",
       "openKeyboard": "Open toetsenbordinstellingen",
       "singleKeyHint": "Samen met een andere toets, zoals ⌘C of fn ←, start hij geen dictaat.",
       "invalid": "Voeg een speciale toets toe, zoals {modifiers}.",
@@ -374,11 +395,12 @@
       "smartHint": "Houd ingedrukt om te praten, of tik één keer om te starten en nog een keer om te stoppen.",
       "holdHint": "Neemt op zolang je de sneltoets ingedrukt houdt.",
       "toggleHint": "Druk om te starten, druk nog een keer om te stoppen.",
-      "wayland": "Onder Wayland regelt je desktop de globale sneltoetsen: koppel er een aan het commando {command}."
+      "wayland": "Onder Wayland regelt je desktop de globale sneltoetsen: koppel er een aan het commando {command}.",
+      "singleKeyHintWin": "Met een andere toets erbij start hij geen dictee. Hij werkt niet als een app die als administrator draait de focus heeft."
     },
     "microphone": {
       "title": "Microfoon",
-      "description": "De microfoon waar Parler naar luistert.",
+      "description": "De microfoon waar Hablar naar luistert.",
       "default": "Systeemstandaard"
     },
     "output": {
@@ -387,7 +409,9 @@
       "paste": "Typen",
       "copy": "Kopiëren",
       "pasteHint": "Getypt waar je cursor staat; daarna wordt je klembord teruggezet.",
-      "copyHint": "Op het klembord gezet, zodat je het zelf kunt plakken."
+      "copyHint": "Op het klembord gezet, zodat je het zelf kunt plakken.",
+      "pasteAndCopy": "Typen en kopiëren",
+      "pasteAndCopyHint": "Getikt waar je cursor staat en op het klembord gelaten, klaar om opnieuw te plakken."
     },
     "general": {
       "title": "Algemeen",
@@ -397,7 +421,7 @@
       "muteAudio": "Dempen tijdens dicteren",
       "muteAudioHint": "Muziek en video's zwijgen terwijl je praat en komen daarna terug.",
       "autostart": "Open bij inloggen",
-      "autostartHint": "Parler wacht rustig in de menubalk.",
+      "autostartHint": "Hablar wacht rustig in de menubalk.",
       "theme": "Weergave",
       "theme_system": "Systeem",
       "theme_light": "Licht",
@@ -406,7 +430,7 @@
       "system": "Systeem"
     },
     "about": {
-      "title": "Over Parler",
+      "title": "Over Hablar",
       "version": "Versie {version}",
       "source": "Broncode",
       "thanks": "Gratis en open source onder de MIT-licentie. De microfoonopname en delen van de desktopintegratie komen uit Handy. Op deze computer draait de transcriptie op transcribe.cpp, met Parakeet Ultra van NVIDIA en Moondream (CC BY 4.0) en Whisper van OpenAI.",
@@ -414,7 +438,7 @@
         "open": "Gaat er iets mis? Stuur het logbestand",
         "placeholder": "Wat is er gebeurd? (optioneel)",
         "placeholderEmail": "Wat is er gebeurd? Voeg je e-mailadres toe als je een antwoord wilt.",
-        "privacy": "Verstuurt de versie van Parler, gegevens over je systeem en het technische logbestand. Nooit je dictaten of sleutels.",
+        "privacy": "Verstuurt de versie van Hablar, gegevens over je systeem en het technische logbestand. Nooit je dictaten of sleutels.",
         "replyTo": "Je krijgt antwoord op {email}.",
         "send": "Versturen",
         "sending": "Versturen…",
@@ -423,31 +447,50 @@
         "tooMany": "Er zijn dit uur al meerdere logbestanden verstuurd. Probeer het later opnieuw.",
         "showFile": "Toon het bestand"
       }
+    },
+    "cleanup": {
+      "title": "Transcript opschonen (AI)",
+      "description": "Optioneel: na het transcriberen kan een cloud-taal model stopwoorden verwijderen en leestekens corrigeren.",
+      "enabled": "Mijn dictees opschonen",
+      "enabledHint": "Uit tot je het instelt. Elk transcript gaat naar het model hieronder.",
+      "privacy": "Als dit aan staat, verlaat het transcript deze computer naar de dienst die je kiest. Hablar zelf verzamelt nog steeds niets.",
+      "baseUrl": "API-adres",
+      "baseUrlHint": "OpenAI-compatibel, zonder /chat/completions: https://api.openai.com/v1, https://api.groq.com/openai/v1…",
+      "model": "Model",
+      "modelHint": "Het chatmodel dat de tekst opschoont, zoals gpt-4o-mini of llama-3.3-70b-versatile.",
+      "apiKey": "API-sleutel",
+      "apiKeyHint": "Opgeslagen op deze computer zoals je transcriptiesleutels.",
+      "apiKeyPlaceholder": "sk-…",
+      "testResult": "Opgeschoond: {text}",
+      "prompt": "Instructie",
+      "promptHint": "Wat het model met elk transcript moet doen. Laat leeg voor de standaardinstructie.",
+      "promptPlaceholder": "Schoon dit dictee op…"
     }
   },
   "updates": {
-    "available": "Parler {version} is beschikbaar.",
+    "available": "Hablar {version} is beschikbaar.",
     "update": "Bijwerken",
-    "downloading": "Parler {version} wordt gedownload…",
-    "waiting": "Parler {version} wordt geïnstalleerd zodra dit dictaat klaar is.",
+    "downloading": "Hablar {version} wordt gedownload…",
+    "waiting": "Hablar {version} wordt geïnstalleerd zodra dit dictaat klaar is.",
     "restarting": "Opnieuw starten om de update af te ronden…",
     "check": "Zoek naar updates",
     "checking": "Zoeken…",
-    "upToDate": "Parler is up-to-date.",
+    "upToDate": "Hablar is up-to-date.",
     "offline": "Kan de updateserver niet bereiken. Controleer je verbinding en probeer het opnieuw.",
-    "unsupported": "Deze kopie van Parler kan zichzelf niet bijwerken. Download de nieuwe versie van de website.",
-    "signature": "De update is niet door Parler ondertekend en is daarom niet geïnstalleerd.",
+    "unsupported": "Deze kopie van Hablar kan zichzelf niet bijwerken. Download de nieuwe versie van de website.",
+    "signature": "De update is niet door Hablar ondertekend en is daarom niet geïnstalleerd.",
     "failed": "De update kon niet worden geïnstalleerd: {detail}",
-    "disabled": "Op dit systeem worden updates buiten Parler beheerd.",
+    "disabled": "Op dit systeem worden updates buiten Hablar beheerd.",
     "whatsNew": "Wat is er nieuw"
   },
   "tray": {
-    "open": "Open Parler",
+    "open": "Open Hablar",
     "toggle": "Dictaat starten of stoppen",
     "copyLast": "Kopieer laatste transcriptie",
     "history": "Geschiedenis…",
-    "quit": "Stop Parler",
-    "update": "Bijwerken naar Parler {version}",
-    "updating": "Bezig met bijwerken naar Parler {version}…"
+    "quit": "Stop Hablar",
+    "update": "Bijwerken naar Hablar {version}",
+    "updating": "Bezig met bijwerken naar Hablar {version}…",
+    "pasteLast": "Laatste tekst plakken"
   }
 }

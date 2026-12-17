@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping! Parler aims to stay small and obvious: before adding a
+Thanks for helping! Hablar aims to stay small and obvious: before adding a
 setting, ask whether a better default would do.
 
 ## Setup
@@ -11,7 +11,7 @@ setting, ask whether a better default would do.
   Visual Studio's C++ workload, or GCC): the speech engine for transcription
   on this computer is built from source
 - Windows and Linux: the [Vulkan SDK](https://vulkan.lunarg.com) (its
-  headers and shader compiler build the engine's GPU backend; Parler runs
+  headers and shader compiler build the engine's GPU backend; Hablar runs
   without it), and on Windows SPIRV-Headers
   (`vcpkg install spirv-headers:x64-windows`, its prefix in
   `CMAKE_PREFIX_PATH`)
@@ -41,13 +41,13 @@ Accessibility), `update=available` (`downloading`, `waiting`, `restarting`,
 (`transcribing`, `error`, `empty`). `w=780` narrows the window to its
 smallest width.
 
-Parler Cloud: `cloud=signed-out` (or `trial`, `active`, `canceling`,
+Hablar Cloud: `cloud=signed-out` (or `trial`, `active`, `canceling`,
 `past-due`, `inactive`, `canceled`, `offline`) picks it in that state;
 `signin=wait` keeps a sign-in waiting (`deny`, `expire`; it is approved by
 default); `problem=subscription` (`fairday`, `fairmonth`, `signedout`) shows
 its problems, and `view=overlay&phase=error&error=subscription` the pill. To
-run the app against a local Parler Cloud service:
-`PARLER_CLOUD_URL=http://localhost:3100 pnpm tauri dev`.
+run the app against a local Hablar Cloud service:
+`HABLAR_CLOUD_URL=http://localhost:3100 pnpm tauri dev`.
 
 The microphone: `problem=nosound` (a recording of digital silence) or
 `problem=micdenied`, `mic=denied` (access taken away, as read when the window
@@ -74,12 +74,12 @@ files, printing load and run times and where it ran.
 
 ```sh
 cd src-tauri
-PARLER_MODELS_DIR=~/parler-models PARLER_TEST_WAVS=fr.wav,en.wav \
+HABLAR_MODELS_DIR=~/hablar-models HABLAR_TEST_WAVS=fr.wav,en.wav \
   cargo test --release --lib real_download_and_transcription -- --ignored --nocapture
 ```
 
-`PARLER_TEST_MODEL=whisper-large-v3-turbo` picks Whisper, `PARLER_TEST_CPU=1`
-keeps off the GPU and `PARLER_TEST_LANGUAGE=fr` passes a language.
+`HABLAR_TEST_MODEL=whisper-large-v3-turbo` picks Whisper, `HABLAR_TEST_CPU=1`
+keeps off the GPU and `HABLAR_TEST_LANGUAGE=fr` passes a language.
 
 ## Checks
 
@@ -113,17 +113,17 @@ notarizes the app itself, then the workflow notarizes the DMG.
 
 Installed copies update themselves from GitHub Releases (see
 [architecture](architecture.md#updates)). For that, every release carries
-bundles signed with Parler's updater key and a `latest.json` describing them:
+bundles signed with Hablar's updater key and a `latest.json` describing them:
 
 - The signing key lives in two repository secrets,
   `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`; its
   public half is `plugins.updater.pubkey` in `src-tauri/tauri.conf.json`. Keep
   the key: copies already installed only accept updates signed with it.
-- Signatures record the version they were made for, and Parler refuses an
+- Signatures record the version they were made for, and Hablar refuses an
   update whose signature and announced version disagree
   (`requireSignedVersion`). Build releases with the Tauri CLI from this repo,
   which writes that version.
-- The workflow uploads the update bundles (`Parler-macOS.app.tar.gz`, the
+- The workflow uploads the update bundles (`Hablar-macOS.app.tar.gz`, the
   Windows installers, the AppImage and, when signed, the `.deb`) with their
   `.sig` files, writes `latest.json` pointing at this release's assets, and
   covers them all in `SHA256SUMS` and the build attestation. Installed copies
@@ -134,6 +134,7 @@ bundles signed with Parler's updater key and a `latest.json` describing them:
   Without the key, build without them:
   `pnpm tauri build --config '{"bundle":{"createUpdaterArtifacts":false}}'`.
   `pnpm tauri dev` and the preview never sign anything.
-- Packagers who update Parler themselves (Nix, distributions) set
-  `PARLER_DISABLE_UPDATER=1`: Parler then never checks for updates, and its
+- Packagers who update Hablar themselves (Nix, distributions) set
+  `HABLAR_DISABLE_UPDATER=1`: Hablar then never checks for updates, and its
   settings say updates are handled outside it.
+

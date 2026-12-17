@@ -1,4 +1,4 @@
-//! Microphone capture and the little audio processing Parler needs before
+//! Microphone capture and the little audio processing Hablar needs before
 //! sending a recording: noticing a microphone that sends nothing, dropping
 //! silence and encoding WAV.
 
@@ -50,7 +50,7 @@ pub enum CaptureEvent {
 /// Why the microphone can't be used.
 #[derive(Debug)]
 pub enum MicrophoneError {
-    /// The system's privacy settings keep Parler from it.
+    /// The system's privacy settings keep Hablar from it.
     Denied,
     Failed(String),
 }
@@ -96,7 +96,7 @@ impl Sink for CaptureSink {
         let real = &chunk.samples[..chunk.valid_frames];
         self.samples.extend_from_slice(real);
         // One level per 30 ms chunk drives the overlay's bars.
-        let _ = self.app.emit_to("overlay", "parler://level", level(real));
+        let _ = self.app.emit_to("overlay", "hablar://level", level(real));
         let id = self.id;
         let change = match self.watch.chunk(real) {
             Some(SignalChange::Missing) => CaptureEvent::NoSignal { id },
@@ -147,6 +147,9 @@ impl SignalWatch {
 
 /// Opens the microphone and starts recording into a fresh sink. A saved
 /// device that is gone falls back to the system default.
+///
+/// The capture buffer size isn't configurable (handy-recorder 0.1 has no
+/// such option); the Windows WASAPI backend uses its own 500 ms buffer.
 pub fn start(
     app: &AppHandle,
     id: u64,
@@ -188,7 +191,7 @@ pub fn start(
     Ok(recorder)
 }
 
-/// Whether the system lets Parler use the microphone, as far as it says
+/// Whether the system lets Hablar use the microphone, as far as it says
 /// up front (macOS and Windows do; Linux doesn't).
 #[derive(Serialize, Debug, Clone, Copy, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -242,7 +245,7 @@ fn peak(samples: &[f32]) -> f32 {
 }
 
 /// Whether a recording is digital silence from end to end: a muted
-/// microphone, or one the system lets Parler open but not hear. A moment of
+/// microphone, or one the system lets Hablar open but not hear. A moment of
 /// zeros is normal while a microphone wakes up, so under a second never
 /// counts.
 pub fn is_digital_silence(samples: &[f32]) -> bool {

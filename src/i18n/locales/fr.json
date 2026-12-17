@@ -93,7 +93,7 @@
   "local": {
     "title": "Transcrire sur cet ordinateur",
     "subtitle": "Votre voix ne quitte jamais votre ordinateur. Ça fonctionne hors ligne, et c'est gratuit.",
-    "tradeoff": "La transcription utilise la puissance de votre ordinateur : elle peut être plus lente quand il est occupé, et elle est un peu moins précise que Parler Cloud.",
+    "tradeoff": "La transcription utilise la puissance de votre ordinateur : elle peut être plus lente quand il est occupé, et elle est un peu moins précise que Hablar Cloud.",
     "languagesAll": "Toutes les langues",
     "languagesEuropean": "{n} langues européennes",
     "languagesCount": "{n} langues",
@@ -113,7 +113,7 @@
     "use": "Utiliser {model}",
     "vocabularyIgnored": "{model} n'utilise pas le vocabulaire. Pour qu'il serve, choisissez {other} dans les réglages.",
     "homeDownloading": "Téléchargement de {model}…",
-    "homeMissing": "Pour dicter sur cet ordinateur, Parler a besoin de {model} ({size}).",
+    "homeMissing": "Pour dicter sur cet ordinateur, Hablar a besoin de {model} ({size}).",
     "tryDownloading": "{model} est encore en cours de téléchargement. Vous pourrez essayer dès qu'il sera prêt.",
     "scene": {
       "offline": "Hors ligne",
@@ -124,12 +124,25 @@
       "disk": "Il n'y a pas assez d'espace libre sur le disque pour le modèle.",
       "checksum": "Le fichier téléchargé était abîmé. Téléchargez-le de nouveau.",
       "other": "Le téléchargement a échoué : {detail}"
-    }
+    },
+    "importedTitle": "Utiliser un modèle déjà sur cet ordinateur",
+    "importedHint": "Indiquez à Hablar un modèle GGUF que vous avez déjà téléchargé (HEX, Handy ou un fichier à vous) au lieu de le télécharger à nouveau.",
+    "findModels": "Trouver des modèles sur cet ordinateur",
+    "searching": "Recherche…",
+    "noModelsFound": "Aucun modèle trouvé ici. Collez le chemin d'un fichier ci-dessus.",
+    "useThisFile": "Utiliser ce fichier",
+    "inUse": "Utilisé",
+    "forgetModel": "Ne plus utiliser ce fichier",
+    "importedMissing": "Ce fichier de modèle a disparu. Choisissez un autre fichier ou revenez au modèle de Hablar.",
+    "imported": "Importé",
+    "pathPlaceholder": "C:\\chemin\\vers\\modele.gguf",
+    "languagesUnknown": "langues inconnues",
+    "chooseFile": "Choisir un fichier…"
   },
   "onboarding": {
     "welcome": {
       "title": "Votre voix, écrite partout.",
-      "subtitle": "Maintenez une touche, parlez naturellement, relâchez. Parler écrit vos mots dans n'importe quelle app : mails, messages, documents, code.",
+      "subtitle": "Maintenez une touche, parlez naturellement, relâchez. Hablar écrit vos mots dans n'importe quelle app : mails, messages, documents, code.",
       "start": "Commencer",
       "time": "Deux minutes suffisent.",
       "document": "Nouveau message",
@@ -137,10 +150,10 @@
     },
     "provider": {
       "title": "Qui transforme votre voix en texte ?",
-      "subtitle": "Parler fonctionne avec votre propre compte chez l'un de ces services. Vous pourrez en changer à tout moment.",
+      "subtitle": "Hablar fonctionne avec votre propre compte chez l'un de ces services. Vous pourrez en changer à tout moment.",
       "voice": "Votre voix",
       "text": "Votre texte",
-      "cloudTitle": "Commencez avec Parler Cloud",
+      "cloudTitle": "Commencez avec Hablar Cloud",
       "cloudSubtitle": "Rien à configurer : connectez-vous une fois et dictez. Vous pourrez passer à votre propre clé d'API à tout moment.",
       "trial": "3 jours gratuits",
       "trialThen": "Puis 8 € HT par mois ou 49 € HT par an.",
@@ -148,11 +161,11 @@
       "startTrial": "Commencer l'essai gratuit",
       "ownKey": "Utiliser ma propre clé d'API ou mon serveur",
       "local": "Transcrire sur cet ordinateur",
-      "useCloud": "Utiliser plutôt Parler Cloud"
+      "useCloud": "Utiliser plutôt Hablar Cloud"
     },
     "key": {
       "title": "Connectez {provider}",
-      "subtitle": "Une clé d'API permet à Parler d'utiliser {provider} pour vous. Elle reste sur cet ordinateur.",
+      "subtitle": "Une clé d'API permet à Hablar d'utiliser {provider} pour vous. Elle reste sur cet ordinateur.",
       "customTitle": "Connectez votre serveur",
       "customSubtitle": "Tout serveur compatible avec l'API audio d'OpenAI fonctionne.",
       "step1": "Ouvrez le site de {provider} et connectez-vous",
@@ -163,17 +176,17 @@
       "checking": "Vérification de la clé…",
       "valid": "Clé vérifiée",
       "connected": "{provider} est connecté.",
-      "ready": "Parler est prêt à dicter.",
+      "ready": "Hablar est prêt à dicter.",
       "card": "Clé d'API",
       "waiting": "En attente de votre clé"
     },
     "signIn": {
-      "title": "Connectez-vous à Parler Cloud",
+      "title": "Connectez-vous à Hablar Cloud",
       "subtitle": "Aucune clé à créer : votre navigateur s'ouvre, vous vous connectez, et cet ordinateur est relié à votre compte."
     },
     "permissions": {
-      "title": "Autorisez Parler à écouter et écrire",
-      "subtitle": "macOS ne le demande qu'une fois. Parler n'écoute que pendant que vous maintenez le raccourci.",
+      "title": "Autorisez Hablar à écouter et écrire",
+      "subtitle": "macOS ne le demande qu'une fois. Hablar n'écoute que pendant que vous maintenez le raccourci.",
       "microphone": "Micro",
       "microphoneHint": "Pour entendre ce que vous dites.",
       "accessibility": "Accessibilité",
@@ -189,16 +202,16 @@
       "pressSentence": "Appuyez sur {keys}, parlez, puis appuyez de nouveau.",
       "choose": "Choisir une autre touche",
       "globe": "macOS réagit aussi à 🌐 : réglez-la sur « Ne rien faire ».",
-      "access": "Parler a besoin de l'accès Accessibilité pour entendre cette touche.",
+      "access": "Hablar a besoin de l'accès Accessibilité pour entendre cette touche.",
       "hold": "Maintenez…",
       "speak": "…parlez…",
       "release": "…relâchez."
     },
     "star": {
-      "title": "Parler est gratuit",
+      "title": "Hablar est gratuit",
       "subtitle": "Il est libre et open source, et son utilisation ne coûte rien. Vous ne payez que votre fournisseur, directement, à ses tarifs.",
       "subtitleLocal": "Il est libre et open source, et son utilisation ne coûte rien : transcrire sur cet ordinateur est gratuit aussi.",
-      "ask": "Nous ne vous demandons qu'une chose : une étoile sur GitHub. Elle aide d'autres personnes à découvrir Parler et fait grandir le projet. Elle compte beaucoup pour nous.",
+      "ask": "Nous ne vous demandons qu'une chose : une étoile sur GitHub. Elle aide d'autres personnes à découvrir Hablar et fait grandir le projet. Elle compte beaucoup pour nous.",
       "star": "Mettre une étoile sur GitHub",
       "later": "Plus tard",
       "thanks": "Merci ! Ça aide vraiment.",
@@ -209,8 +222,8 @@
       "holdToSpeak": "Cliquez dans le cadre, puis maintenez {keys} et parlez.",
       "pressToSpeak": "Cliquez dans le cadre, puis appuyez sur {keys} et parlez.",
       "placeholder": "Vos mots apparaîtront ici…",
-      "done": "Parfait. Parler est prêt.",
-      "finish": "Commencer à utiliser Parler",
+      "done": "Parfait. Hablar est prêt.",
+      "finish": "Commencer à utiliser Hablar",
       "skip": "Passer pour l'instant",
       "ideas": "Quelque chose à dire",
       "idea1": "Rappelle-moi d'appeler la boulangerie demain à neuf heures.",
@@ -223,7 +236,7 @@
     "morning": "Bonjour",
     "afternoon": "Bon après-midi",
     "evening": "Bonsoir",
-    "subtitle": "Parler est prêt dans toutes vos apps.",
+    "subtitle": "Hablar est prêt dans toutes vos apps.",
     "holdToSpeak": "Maintenez {keys} *et parlez*",
     "pressToSpeak": "Appuyez sur {keys} *et parlez*",
     "hint": {
@@ -231,7 +244,8 @@
       "hold": "Relâchez pour terminer.",
       "toggle": "Appuyez de nouveau pour terminer.",
       "paste": "Le texte s'écrit là où se trouve votre curseur.",
-      "copy": "Le texte est copié dans le presse-papiers."
+      "copy": "Le texte est copié dans le presse-papiers.",
+      "pasteAndCopy": "Le texte est saisi là où se trouve votre curseur et copié dans le presse-papiers."
     },
     "listening": "Je vous écoute…",
     "listeningHint": "Échap deux fois pour annuler",
@@ -260,11 +274,13 @@
     "unsent": {
       "row": "Non envoyée · {ago} · {length}",
       "note": "L'audio reste sur cet ordinateur jusqu'à son envoi, 7 jours au plus."
-    }
+    },
+    "paste": "Coller à nouveau",
+    "pasteFailed": "Impossible de coller"
   },
   "vocabulary": {
     "title": "Vocabulaire",
-    "hint": "Les noms, marques et termes que Parler doit bien orthographier, transmis comme indice quand vous dictez.",
+    "hint": "Les noms, marques et termes que Hablar doit bien orthographier, transmis comme indice quand vous dictez.",
     "placeholder": "Ajouter un mot ou un nom…",
     "add": "Ajouter",
     "remove": "Retirer {word}",
@@ -288,13 +304,13 @@
     "modelMissing": "Le modèle qui transcrit sur cet ordinateur n'est pas encore téléchargé. Téléchargez-le pour dicter.",
     "localFailed": "La transcription sur cet ordinateur a échoué : {detail}",
     "microphone": "Impossible d'utiliser le micro : {detail}",
-    "microphoneDenied": "Parler n'a pas accès au micro. Autorisez-le dans les réglages de confidentialité pour dicter.",
-    "noSound": "Parler n'a reçu aucun son du micro : vérifiez qu'il n'est pas coupé et que Parler a le droit de l'utiliser.",
-    "needsAccessibility": "Parler a besoin de l'accès Accessibilité pour écrire à votre place. Votre texte est dans le presse-papiers : collez-le avec ⌘V.",
+    "microphoneDenied": "Hablar n'a pas accès au micro. Autorisez-le dans les réglages de confidentialité pour dicter.",
+    "noSound": "Hablar n'a reçu aucun son du micro : vérifiez qu'il n'est pas coupé et que Hablar a le droit de l'utiliser.",
+    "needsAccessibility": "Hablar a besoin de l'accès Accessibilité pour écrire à votre place. Votre texte est dans le presse-papiers : collez-le avec ⌘V.",
     "noClipboard": "Le presse-papiers n'est pas disponible sur ce système.",
     "pasteFailed": "Le collage a échoué ({detail}). Votre texte est dans le presse-papiers.",
     "shortcut": "{shortcut} est déjà utilisé par une autre app. Choisissez un autre raccourci.",
-    "singleKey": "Parler a besoin de l'accès Accessibilité pour écouter votre touche de raccourci. Activez-le dans les Réglages Système : la touche fonctionne dès qu'il est autorisé.",
+    "singleKey": "Hablar a besoin de l'accès Accessibilité pour écouter votre touche de raccourci. Activez-le dans les Réglages Système : la touche fonctionne dès qu'il est autorisé.",
     "retry": "Réessayer",
     "openSettings": "Ouvrir les réglages",
     "openAccessibility": "Ouvrir les réglages d'Accessibilité",
@@ -303,9 +319,9 @@
   "overlay": {
     "empty": "Rien entendu",
     "error": "Un problème est survenu",
-    "unknownProvider": "Configurez Parler",
+    "unknownProvider": "Configurez Hablar",
     "missingApiKey": "Clé d'API manquante",
-    "missingBaseUrl": "Configurez Parler",
+    "missingBaseUrl": "Configurez Hablar",
     "unauthorized": "Clé d'API refusée",
     "rateLimited": "Quota atteint",
     "offline": "Pas de connexion",
@@ -321,7 +337,8 @@
     "microphone": "Micro indisponible",
     "microphoneDenied": "Micro non autorisé",
     "noSound": "Aucun son du micro",
-    "escapeAgain": "Échap encore pour annuler"
+    "escapeAgain": "Échap encore pour annuler",
+    "cleanupFailed": "Échec du nettoyage"
   },
   "settings": {
     "title": "Réglages",
@@ -355,14 +372,18 @@
         "rightCommand": "⌘ Commande droite",
         "rightOption": "⌥ Option droite",
         "rightControl": "⌃ Contrôle droite",
-        "custom": "Raccourci personnalisé…"
+        "custom": "Raccourci personnalisé…",
+        "rightShift": "Maj droite",
+        "capsLock": "Verr. maj.",
+        "rightAlt": "Alt droite",
+        "rightCtrl": "Ctrl droite"
       },
       "caps": {
         "rightCommand": "⌘ droite",
         "rightOption": "⌥ droite",
         "rightControl": "⌃ droite"
       },
-      "globeHint": "macOS réagit aussi à chaque appui sur 🌐 (emoji, source de saisie ou Dictée). Pour la laisser à Parler, réglez « Appuyer sur la touche 🌐 pour » sur « Ne rien faire » dans les réglages Clavier.",
+      "globeHint": "macOS réagit aussi à chaque appui sur 🌐 (emoji, source de saisie ou Dictée). Pour la laisser à Hablar, réglez « Appuyer sur la touche 🌐 pour » sur « Ne rien faire » dans les réglages Clavier.",
       "openKeyboard": "Ouvrir les réglages Clavier",
       "singleKeyHint": "Utilisée avec une autre touche, comme ⌘C ou fn ←, elle ne lance pas de dictée.",
       "invalid": "Ajoutez une touche de modification comme {modifiers}.",
@@ -374,11 +395,12 @@
       "smartHint": "Maintenez pour parler, ou appuyez une fois pour démarrer et une fois de plus pour arrêter.",
       "holdHint": "Enregistre tant que vous maintenez le raccourci.",
       "toggleHint": "Appuyez pour démarrer, de nouveau pour arrêter.",
-      "wayland": "Sous Wayland, les raccourcis globaux dépendent de votre bureau : associez-en un à la commande {command}."
+      "wayland": "Sous Wayland, les raccourcis globaux dépendent de votre bureau : associez-en un à la commande {command}.",
+      "singleKeyHintWin": "Utilisée avec une autre touche, elle ne lance pas de dictée. Elle ne fonctionne pas quand une application exécutée en administrateur a le focus."
     },
     "microphone": {
       "title": "Micro",
-      "description": "Le micro qu'écoute Parler.",
+      "description": "Le micro qu'écoute Hablar.",
       "default": "Micro par défaut du système"
     },
     "output": {
@@ -387,7 +409,9 @@
       "paste": "L'écrire",
       "copy": "Le copier",
       "pasteHint": "Écrit là où se trouve votre curseur ; votre presse-papiers est ensuite rétabli.",
-      "copyHint": "Placé dans le presse-papiers, à vous de le coller."
+      "copyHint": "Placé dans le presse-papiers, à vous de le coller.",
+      "pasteAndCopy": "Le saisir et le copier",
+      "pasteAndCopyHint": "Saisi là où se trouve votre curseur, et laissé dans le presse-papiers, prêt à être collé à nouveau."
     },
     "general": {
       "title": "Général",
@@ -397,7 +421,7 @@
       "muteAudio": "Couper le son pendant la dictée",
       "muteAudioHint": "La musique et les vidéos se taisent pendant que vous parlez, puis reviennent.",
       "autostart": "Ouvrir au démarrage",
-      "autostartHint": "Parler attend discrètement dans la barre des menus.",
+      "autostartHint": "Hablar attend discrètement dans la barre des menus.",
       "theme": "Apparence",
       "theme_system": "Système",
       "theme_light": "Clair",
@@ -414,7 +438,7 @@
         "open": "Un souci ? Envoyer le journal",
         "placeholder": "Que s'est-il passé ? (facultatif)",
         "placeholderEmail": "Que s'est-il passé ? Ajoutez votre e-mail pour avoir une réponse.",
-        "privacy": "Envoie la version de Parler, votre système et son journal technique. Jamais vos dictées ni vos clés.",
+        "privacy": "Envoie la version de Hablar, votre système et son journal technique. Jamais vos dictées ni vos clés.",
         "replyTo": "Nous vous répondrons à {email}.",
         "send": "Envoyer",
         "sending": "Envoi…",
@@ -423,31 +447,50 @@
         "tooMany": "Plusieurs journaux ont déjà été envoyés cette heure-ci. Réessayez plus tard.",
         "showFile": "Afficher le fichier"
       }
+    },
+    "cleanup": {
+      "title": "Nettoyer la transcription (IA)",
+      "description": "Facultatif : après la transcription, un modèle de langage cloud peut retirer les mots parasites et corriger la ponctuation.",
+      "enabled": "Nettoyer mes dictées",
+      "enabledHint": "Désactivé tant que rien n'est configuré. Chaque transcription est envoyée au modèle ci-dessous.",
+      "privacy": "Quand c'est activé, la transcription quitte cet ordinateur pour le service que vous choisissez. Hablar ne collecte toujours rien.",
+      "baseUrl": "Adresse de l'API",
+      "baseUrlHint": "Compatible OpenAI, sans /chat/completions : https://api.openai.com/v1, https://api.groq.com/openai/v1…",
+      "model": "Modèle",
+      "modelHint": "Le modèle de discussion qui nettoie le texte, par exemple gpt-4o-mini ou llama-3.3-70b-versatile.",
+      "apiKey": "Clé API",
+      "apiKeyHint": "Stockée sur cet ordinateur comme vos clés de transcription.",
+      "apiKeyPlaceholder": "sk-…",
+      "testResult": "Nettoyé : {text}",
+      "prompt": "Instruction",
+      "promptHint": "Ce que le modèle doit faire de chaque transcription. Laissez vide pour l'instruction par défaut.",
+      "promptPlaceholder": "Nettoyez cette dictée…"
     }
   },
   "updates": {
-    "available": "Parler {version} est disponible.",
+    "available": "Hablar {version} est disponible.",
     "update": "Mettre à jour",
-    "downloading": "Téléchargement de Parler {version}…",
-    "waiting": "Parler {version} s'installera à la fin de cette dictée.",
+    "downloading": "Téléchargement de Hablar {version}…",
+    "waiting": "Hablar {version} s'installera à la fin de cette dictée.",
     "restarting": "Redémarrage pour terminer la mise à jour…",
     "check": "Rechercher des mises à jour",
     "checking": "Recherche…",
-    "upToDate": "Parler est à jour.",
+    "upToDate": "Hablar est à jour.",
     "offline": "Impossible de joindre le serveur de mises à jour. Vérifiez votre connexion et réessayez.",
-    "unsupported": "Cette copie de Parler ne peut pas se mettre à jour seule. Téléchargez la nouvelle version sur le site.",
-    "signature": "La mise à jour n'est pas signée par Parler : elle n'a pas été installée.",
+    "unsupported": "Cette copie de Hablar ne peut pas se mettre à jour seule. Téléchargez la nouvelle version sur le site.",
+    "signature": "La mise à jour n'est pas signée par Hablar : elle n'a pas été installée.",
     "failed": "La mise à jour n'a pas pu être installée : {detail}",
-    "disabled": "Sur ce système, les mises à jour sont gérées en dehors de Parler.",
+    "disabled": "Sur ce système, les mises à jour sont gérées en dehors de Hablar.",
     "whatsNew": "Quoi de neuf"
   },
   "tray": {
-    "open": "Ouvrir Parler",
+    "open": "Ouvrir Hablar",
     "toggle": "Démarrer ou arrêter la dictée",
     "copyLast": "Copier la dernière transcription",
     "history": "Historique…",
-    "quit": "Quitter Parler",
-    "update": "Mettre à jour vers Parler {version}",
-    "updating": "Mise à jour vers Parler {version}…"
+    "quit": "Quitter Hablar",
+    "update": "Mettre à jour vers Hablar {version}",
+    "updating": "Mise à jour vers Hablar {version}…",
+    "pasteLast": "Coller le dernier texte"
   }
 }

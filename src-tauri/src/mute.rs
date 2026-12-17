@@ -7,18 +7,18 @@
 //! the person had already muted is left alone, so their own mute is never
 //! undone.
 //!
-//! A file in the data directory says Parler muted the sound; should Parler
+//! A file in the data directory says Hablar muted the sound; should Hablar
 //! quit or crash before putting it back, the next launch does.
 
 use std::fs;
 use std::path::PathBuf;
 use std::sync::{Mutex, OnceLock};
 
-/// Named while the sound is muted by Parler, in the app's data directory.
+/// Named while the sound is muted by Hablar, in the app's data directory.
 const MARKER: &str = "muted-output";
 
 static MARKER_PATH: OnceLock<PathBuf> = OnceLock::new();
-/// What Parler muted, to unmute it and nothing else.
+/// What Hablar muted, to unmute it and nothing else.
 static MUTED: Mutex<Option<platform::Muted>> = Mutex::new(None);
 
 /// At launch: puts back the sound a previous run muted and never unmuted.

@@ -37,7 +37,7 @@ import { FN, isSingleKey } from "../lib/shortcut";
 import { needsPlan } from "../lib/cloud";
 import { lookOf, providerName } from "../lib/look";
 import { describeProblem } from "../lib/problems";
-import { useParler } from "../state";
+import { useHablar } from "../state";
 import {
   Banner,
   Button,
@@ -68,7 +68,7 @@ import {
 
 type Step = "welcome" | "provider" | "key" | "permissions" | "shortcut" | "star" | "try";
 
-const REPOSITORY = "https://github.com/Synapsr/Parler";
+const REPOSITORY = "https://github.com/Synapsr/Hablar";
 
 interface Nav {
   index: number;
@@ -78,14 +78,14 @@ interface Nav {
 }
 
 export function Onboarding() {
-  const { info, settings } = useParler();
+  const { info, settings } = useHablar();
   const steps: Step[] = [
     "welcome",
     "provider",
     "key",
     ...(info.platform === "macos" ? (["permissions"] as Step[]) : []),
     "shortcut",
-    // With their own key or on this computer, Parler costs nothing: one
+    // With their own key or on this computer, Hablar costs nothing: one
     // moment to ask for a star.
     ...(settings.provider !== CLOUD ? (["star"] as Step[]) : []),
     "try",
@@ -104,7 +104,7 @@ export function Onboarding() {
     case "provider":
       return <ProviderStep nav={nav} />;
     case "key":
-      // Parler Cloud needs no key: the person signs in instead. On this
+      // Hablar Cloud needs no key: the person signs in instead. On this
       // computer, the model downloads.
       if (settings.provider === CLOUD) return <SignInStep nav={nav} />;
       if (settings.provider === LOCAL) return <LocalStep nav={nav} />;
@@ -133,7 +133,7 @@ function StepLayout({
   children: ReactNode;
 }) {
   const { t } = useT();
-  const { info } = useParler();
+  const { info } = useHablar();
   return (
     <div className="grain relative grid h-full grid-cols-[minmax(400px,46%)_1fr]">
       <section className="relative z-10 flex min-h-0 flex-col px-10 pb-9">
@@ -223,8 +223,8 @@ function WelcomeStep({ nav }: { nav: Nav }) {
 
 function ProviderStep({ nav }: { nav: Nav }) {
   const { t } = useT();
-  const { settings, providers, provider, update } = useParler();
-  // Parler Cloud is the suggested path; this computer and the services that
+  const { settings, providers, provider, update } = useHablar();
+  // Hablar Cloud is the suggested path; this computer and the services that
   // take your own key wait behind two quiet links.
   const [own, setOwn] = useState(settings.provider !== CLOUD && settings.provider !== LOCAL);
   const others = providers.filter((p) => p.id !== CLOUD && p.id !== LOCAL);
@@ -321,7 +321,7 @@ function ProviderStep({ nav }: { nav: Nav }) {
   );
 }
 
-/** Parler Cloud, chosen for you: what it is, and the trial first. */
+/** Hablar Cloud, chosen for you: what it is, and the trial first. */
 function CloudOffer({ label }: { label: string }) {
   const { t } = useT();
   return (
@@ -510,10 +510,10 @@ function LocalStep({ nav }: { nav: Nav }) {
   );
 }
 
-/** Parler Cloud: sign in with the browser instead of pasting a key. */
+/** Hablar Cloud: sign in with the browser instead of pasting a key. */
 function SignInStep({ nav }: { nav: Nav }) {
   const { t } = useT();
-  const { cloud, providers } = useParler();
+  const { cloud, providers } = useHablar();
   const signIn = useCloudSignIn();
   const { state } = signIn;
   const account = state.phase === "approved" ? state.account : cloud.account;
@@ -527,7 +527,7 @@ function SignInStep({ nav }: { nav: Nav }) {
     return () => clearTimeout(timer);
   }, [state]);
 
-  const cloudUrl = providers.find((p) => p.id === CLOUD)?.baseUrl ?? "https://cloud.parler.synapsr.io";
+  const cloudUrl = providers.find((p) => p.id === CLOUD)?.baseUrl ?? "https://cloud.hablar.synapsr.io";
   const host = (url: string) => {
     try {
       return new URL(url).host;
@@ -688,7 +688,7 @@ function PermissionsStep({ nav }: { nav: Nav }) {
 
 function ShortcutStep({ nav }: { nav: Nav }) {
   const { t } = useT();
-  const { settings, status, info } = useParler();
+  const { settings, status, info } = useHablar();
   const toKeys = useKeycaps();
   // Most people keep the suggested key; the picker waits behind a link.
   const [choosing, setChoosing] = useState(false);
@@ -757,10 +757,10 @@ function ShortcutStep({ nav }: { nav: Nav }) {
   );
 }
 
-/** Your own key: Parler costs nothing, and asks for one thing, a star. */
+/** Your own key: Hablar costs nothing, and asks for one thing, a star. */
 function StarStep({ nav }: { nav: Nav }) {
   const { t } = useT();
-  const { settings } = useParler();
+  const { settings } = useHablar();
   const [starred, setStarred] = useState(false);
   const [stars, setStars] = useState<number | null>(null);
 
@@ -832,7 +832,7 @@ function Notice({ text, action, onAction }: { text: string; action: string; onAc
 
 function TryStep({ nav }: { nav: Nav }) {
   const { t, locale } = useT();
-  const { settings, status, update, cloud } = useParler();
+  const { settings, status, update, cloud } = useHablar();
   const toKeys = useKeycaps();
   const local = useLocalModels();
   const [text, setText] = useState("");

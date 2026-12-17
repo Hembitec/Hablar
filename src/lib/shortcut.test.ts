@@ -5,6 +5,7 @@ import {
   isReserved,
   isSingleKey,
   keycaps,
+  singleKeys,
   SINGLE_KEYS,
   type KeyInput,
 } from "./shortcut";
@@ -98,5 +99,33 @@ describe("keys alone", () => {
     expect(isSingleKey("RightCommand")).toBe(true);
     expect(isSingleKey("Super+KeyK")).toBe(false);
     expect(isSingleKey("fn")).toBe(false);
+  });
+
+  it("are offered per system", () => {
+    expect(singleKeys("macos")).toEqual([
+      "Fn",
+      "RightCommand",
+      "RightOption",
+      "RightControl",
+    ]);
+    expect(singleKeys("windows")).toEqual([
+      "RightControl",
+      "RightOption",
+      "RightShift",
+      "CapsLock",
+    ]);
+    // Linux has no single-key listener yet; the picker shows the macOS list
+    // only if it is ever wired there.
+    expect(singleKeys("linux")).toEqual(singleKeys("macos"));
+  });
+
+  it("are drawn as Windows keys on Windows", () => {
+    expect(keycaps("RightControl", "windows")).toEqual(["Right Ctrl"]);
+    expect(keycaps("RightOption", "windows")).toEqual(["Right Alt"]);
+    expect(keycaps("RightShift", "windows")).toEqual(["Right Shift"]);
+    expect(keycaps("CapsLock", "windows")).toEqual(["Caps Lock"]);
+    expect(keycaps("RightOption", "windows", { rightOption: "Alt droite" })).toEqual([
+      "Alt droite",
+    ]);
   });
 });

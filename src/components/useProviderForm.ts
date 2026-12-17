@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useT } from "../i18n/context";
 import { api, modelFor, type Settings, type TranscribeError } from "../lib/api";
 import { describeProblem } from "../lib/problems";
-import { useParler } from "../state";
+import { useHablar } from "../state";
 
 export type Check =
   | { state: "idle" | "checking" | "ok" }
@@ -14,7 +14,7 @@ export type Check =
  */
 export function useProviderForm() {
   const { t } = useT();
-  const { settings, provider, update } = useParler();
+  const { settings, provider, update } = useHablar();
   const [key, setKey] = useState("");
   const [model, setModel] = useState("");
   const [baseUrl, setBaseUrl] = useState(settings.customBaseUrl);
