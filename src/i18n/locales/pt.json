@@ -35,65 +35,16 @@
     "recommended": "Recomendado",
     "customName": "Seu servidor",
     "localName": "Neste computador",
-    "cloud": "Sem chave de API: entre e dite",
     "groq": "Muito rápido · cadastro grátis",
     "openai": "Muito preciso · GPT-4o Transcribe",
     "fireworks": "Whisper v3 rápido e acessível",
     "custom": "Servidor compatível com OpenAI",
     "local": "Privado e grátis · funciona offline"
   },
-  "cloud": {
-    "price": "Grátis por 3 dias, depois € 8 por mês ou € 49 por ano, sem impostos.",
-    "step1": "Entre com seu endereço de e-mail",
-    "step2": "Comece seu teste grátis",
-    "step3": "Autorize este computador",
-    "start": "Continuar no navegador",
-    "checkCode": "Confira se o navegador mostra este código",
-    "waiting": "Aguardando sua aprovação no navegador…",
-    "reopen": "Abrir a página de novo",
-    "connected": "Conectado como {email}",
-    "denied": "Este computador não foi autorizado. Você pode tentar de novo.",
-    "expired": "O código expirou. Tente de novo para receber um novo.",
-    "loading": "Carregando sua conta…",
-    "account": "Conta",
-    "usageToggle": "Uso",
-    "usage": "Este mês",
-    "usageOf": "{used} de {limit}",
-    "fairUse": "Uso justo: até {day} por dia e {month} por mês.",
-    "manage": "Gerenciar assinatura",
-    "choosePlan": "Escolher um plano",
-    "signIn": "Entrar",
-    "signOut": "Sair",
-    "plan": {
-      "monthly": "Plano mensal",
-      "yearly": "Plano anual",
-      "other": "Seu plano"
-    },
-    "status": {
-      "trial": "Teste grátis, termina {when}",
-      "trialOpen": "Teste grátis",
-      "renews": "{plan}, renova em {date}",
-      "cancels": "{plan}, termina em {date}",
-      "pastDue": "O pagamento falhou. Atualize seu cartão para continuar ditando.",
-      "none": "Nenhum plano ativo. Escolha um para começar a ditar.",
-      "canceled": "Seu plano terminou. Escolha um para voltar a ditar.",
-      "unknown": "Abra sua conta para ver seu plano."
-    },
-    "scene": {
-      "question": "Autorizar este computador?",
-      "thisComputer": "Este computador",
-      "authorize": "Autorizar",
-      "linked": "Computador conectado"
-    },
-    "trialEnding": {
-      "continues": "Seu teste grátis termina {when} e depois começa seu plano. Você não precisa fazer nada.",
-      "stops": "Seu teste grátis termina {when} e não será renovado. Para continuar ditando, reative seu plano."
-    }
-  },
   "local": {
     "title": "Transcrever neste computador",
     "subtitle": "Sua voz nunca sai do seu computador. Funciona offline e é grátis.",
-    "tradeoff": "A transcrição usa a potência do seu computador: ela pode ficar mais lenta quando ele está ocupado e é um pouco menos precisa que o Hablar Cloud.",
+    "tradeoff": "A transcrição usa a potência do seu computador: ela pode ficar mais lenta quando ele está ocupado e é um pouco menos precisa que os serviços de transcrição na nuvem.",
     "languagesAll": "Todos os idiomas",
     "languagesEuropean": "{n} idiomas europeus",
     "languagesCount": "{n} idiomas",
@@ -153,15 +104,7 @@
       "subtitle": "O Hablar funciona com sua própria conta em um destes serviços. Você pode trocar quando quiser.",
       "voice": "Sua voz",
       "text": "Seu texto",
-      "cloudTitle": "Comece com o Hablar Cloud",
-      "cloudSubtitle": "Nada para configurar: entre uma vez e dite. Você pode passar para sua própria chave de API quando quiser.",
-      "trial": "3 dias grátis",
-      "trialThen": "Depois, € 8 por mês ou € 49 por ano, sem impostos.",
-      "trialTerms": "Cartão necessário. Cancele quando quiser.",
-      "startTrial": "Testar grátis",
-      "ownKey": "Usar minha própria chave de API ou servidor",
-      "local": "Transcrever neste computador",
-      "useCloud": "Usar o Hablar Cloud em vez disso"
+      "local": "Transcrever neste computador"
     },
     "key": {
       "title": "Conecte {provider}",
@@ -179,10 +122,6 @@
       "ready": "O Hablar está pronto para ditar.",
       "card": "Chave de API",
       "waiting": "Aguardando sua chave"
-    },
-    "signIn": {
-      "title": "Entre no Hablar Cloud",
-      "subtitle": "Nenhuma chave para criar: o navegador abre, você entra na sua conta e este computador fica conectado a ela."
     },
     "permissions": {
       "title": "Deixe o Hablar ouvir e digitar",
@@ -297,10 +236,6 @@
     "timeout": "{provider} demorou demais para responder.",
     "rejected": "{provider} retornou um erro ({status}): {message}",
     "invalidResponse": "{provider} enviou uma resposta inesperada.",
-    "signedOut": "Este computador não está conectado ao {provider}. Entre para continuar ditando.",
-    "subscriptionRequired": "Seu plano do {provider} não está ativo. Escolha um plano para continuar ditando.",
-    "fairUseDay": "Você atingiu o limite de uso justo do {provider} de hoje. Poderá ditar de novo a partir das {time}.",
-    "fairUseMonth": "Você atingiu o limite de uso justo do {provider} deste mês. Poderá ditar de novo a partir de {date}.",
     "modelMissing": "O modelo que transcreve neste computador ainda não foi baixado. Baixe-o para ditar.",
     "localFailed": "A transcrição neste computador falhou: {detail}",
     "microphone": "Não foi possível usar o microfone: {detail}",
@@ -328,10 +263,6 @@
     "timeout": "Demorou demais",
     "rejected": "Erro do serviço",
     "invalidResponse": "Erro do serviço",
-    "signedOut": "Não conectado",
-    "subscriptionRequired": "Plano inativo",
-    "fairUseDay": "Limite diário atingido",
-    "fairUseMonth": "Limite mensal atingido",
     "modelMissing": "Modelo não baixado",
     "localFailed": "Falha na transcrição",
     "microphone": "Microfone indisponível",
@@ -439,17 +370,7 @@
       "source": "Código-fonte",
       "thanks": "Livre e de código aberto sob a licença MIT. A captura do microfone e parte da integração com o desktop vêm do Handy. Neste computador, a transcrição usa o transcribe.cpp, com o Parakeet Ultra da NVIDIA e da Moondream (CC BY 4.0) e o Whisper da OpenAI.",
       "log": {
-        "open": "Algum problema? Enviar o registro",
-        "placeholder": "O que aconteceu? (opcional)",
-        "placeholderEmail": "O que aconteceu? Adicione seu e-mail se quiser uma resposta.",
-        "privacy": "Envia a versão do Hablar, seu sistema e o registro técnico. Nunca seus ditados nem suas chaves.",
-        "replyTo": "Vamos responder em {email}.",
-        "send": "Enviar",
-        "sending": "Enviando…",
-        "sent": "Enviado, obrigado. Referência {reference}.",
-        "failed": "Não foi possível enviar. Verifique sua conexão ou envie o arquivo por e-mail para {email}.",
-        "tooMany": "Vários registros já foram enviados na última hora. Tente de novo mais tarde.",
-        "showFile": "Mostrar o arquivo"
+        "showFile": "Mostrar o arquivo de registro"
       }
     },
     "cleanup": {

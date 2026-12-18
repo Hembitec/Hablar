@@ -112,7 +112,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
 
-      # Apple signing + notarization, as in Synapsr/Aircast.
+      # Apple signing + notarization.
       #
       # tauri-bundler checks `var_os("APPLE_CERTIFICATE")`, and GitHub expands
       # a missing secret to "", which var_os reports as Some(""): the bundler
@@ -364,7 +364,7 @@ jobs:
           merge-multiple: true
 
       # Stable names, so https://github.com/Hembitec/Hablar/releases/latest/download/<name>
-      # always points at the newest build: the website and Hablar Cloud link to them.
+      # always points at the newest build: the download links point to them.
       - name: Give the downloads stable names
         working-directory: dist
         run: |

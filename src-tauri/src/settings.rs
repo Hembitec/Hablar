@@ -47,11 +47,11 @@ pub enum PasteChord {
     CtrlShiftV,
 }
 
-/// The instruction the cloud language model gets for every dictation, until
+/// The instruction the cleanup language model gets for every dictation, until
 /// it is changed in Settings.
 pub const DEFAULT_CLEANUP_PROMPT: &str = "Clean up this dictation: remove filler words, false starts and repeated words; fix punctuation, capitalisation and obvious speech-recognition mistakes. Keep the speaker's meaning, wording and language. Do not add content, answer questions, or translate. Return only the cleaned text.";
 
-/// The optional cloud language model that tidies each transcript.
+/// The optional language model that tidies each transcript.
 #[derive(Serialize, Deserialize, Clone, PartialEq)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Cleanup {
@@ -61,7 +61,7 @@ pub struct Cleanup {
     pub model: String,
     /// What the model is told to do with the transcript.
     pub prompt: String,
-    /// The cloud model's API key. Never reaches the logs.
+    /// The cleanup model's API key. Never reaches the logs.
     pub api_key: String,
 }
 
@@ -114,12 +114,8 @@ pub struct Settings {
     /// Set once the first-run setup is done.
     pub onboarded: bool,
     pub provider: String,
-    /// API key per provider id. Hablar Cloud's is the device token from
-    /// signing in, which only the backend writes.
+    /// API key per provider id.
     pub api_keys: HashMap<String, String>,
-    /// The service in use before Hablar Cloud was picked, to go back to on
-    /// signing out. Kept by the backend.
-    pub provider_before_cloud: Option<String>,
     /// Model per provider id; a provider without one uses its default.
     pub models: HashMap<String, String>,
     /// Base URL of the custom provider, the only editable one.
@@ -141,7 +137,7 @@ pub struct Settings {
     /// A speech model file already on this computer, used in place. Empty:
     /// the models Hablar downloads itself (see `local.rs`).
     pub local_model_path: String,
-    /// The optional cloud language model that tidies each transcript.
+    /// The optional language model that tidies each transcript.
     pub cleanup: Cleanup,
     pub sounds: bool,
     /// Mutes the computer's sound while recording (see `mute.rs`).
@@ -165,11 +161,10 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             onboarded: false,
-            // A first launch suggests Hablar Cloud; a settings file always
-            // names its provider, so this never changes an existing setup.
-            provider: crate::cloud::ID.to_string(),
+            // A first launch suggests Groq; a settings file always names
+            // its provider, so this never changes an existing setup.
+            provider: crate::providers::DEFAULT_PROVIDER.to_string(),
             api_keys: HashMap::new(),
-            provider_before_cloud: None,
             models: HashMap::new(),
             custom_base_url: crate::providers::DEFAULT_CUSTOM_BASE_URL.to_string(),
             language: "auto".to_string(),
@@ -202,7 +197,6 @@ impl fmt::Debug for Settings {
             .field("onboarded", &self.onboarded)
             .field("provider", &self.provider)
             .field("api_keys_for", &keys)
-            .field("provider_before_cloud", &self.provider_before_cloud)
             .field("models", &self.models)
             .field("custom_base_url", &self.custom_base_url)
             .field("language", &self.language)
@@ -231,7 +225,7 @@ impl SettingsStore {
     /// defaults rather than failing the launch; an unreadable one is moved
     /// aside first, so the next save can't erase the keys it may still hold.
     pub fn load(path: PathBuf) -> Self {
-        let current = read_or_set_aside(&path).unwrap_or_default();
+        let current = read_or_set_aside(&path).map(normalize).unwrap_or_default();
         log::info!("Loaded settings: {current:?}");
         Self {
             path,
@@ -255,6 +249,17 @@ impl SettingsStore {
     fn lock(&self) -> std::sync::MutexGuard<'_, Settings> {
         self.current.lock().unwrap_or_else(|e| e.into_inner())
     }
+}
+
+/// Drops what older versions left behind for the removed Hablar Cloud
+/// service, and sends an unknown provider back to the default.
+fn normalize(mut settings: Settings) -> Settings {
+    if crate::providers::find(&settings.provider).is_none() {
+        settings.provider = crate::providers::DEFAULT_PROVIDER.to_string();
+    }
+    settings.api_keys.remove("cloud");
+    settings.models.remove("cloud");
+    settings
 }
 
 /// The JSON file at `path`, or `None` when there is none. One that can't be
@@ -420,10 +425,39 @@ mod tests {
     }
 
     #[test]
-    fn a_first_launch_suggests_hablar_cloud_but_keeps_existing_choices() {
-        assert_eq!(Settings::default().provider, crate::cloud::ID);
-        let existing: Settings = serde_json::from_str(r#"{"provider":"groq"}"#).unwrap();
-        assert_eq!(existing.provider, "groq");
+    fn a_first_launch_suggests_groq_and_keeps_existing_choices() {
+        assert_eq!(
+            Settings::default().provider,
+            crate::providers::DEFAULT_PROVIDER
+        );
+        let existing: Settings = serde_json::from_str(r#"{"provider":"openai"}"#).unwrap();
+        assert_eq!(existing.provider, "openai");
+    }
+
+    #[test]
+    fn settings_from_the_removed_cloud_service_fall_back_to_groq() {
+        let dir = scratch("legacy-cloud");
+        let path = dir.join("settings.json");
+        let legacy = r#"{
+            "onboarded": true,
+            "provider": "cloud",
+            "apiKeys": {"cloud": "pc_token", "groq": "gsk_kept"},
+            "providerBeforeCloud": "groq",
+            "models": {"cloud": "whisper-1"},
+            "theme": "dark"
+        }"#;
+        fs::write(&path, legacy).unwrap();
+        let settings = SettingsStore::load(path).get();
+        assert_eq!(settings.provider, "groq");
+        assert_eq!(
+            settings.api_keys.get("groq").map(String::as_str),
+            Some("gsk_kept")
+        );
+        assert!(!settings.api_keys.contains_key("cloud"));
+        assert!(!settings.models.contains_key("cloud"));
+        assert!(settings.onboarded);
+        assert_eq!(settings.theme, Theme::Dark);
+        fs::remove_dir_all(&dir).unwrap();
     }
 
     /// A fresh directory for one test.

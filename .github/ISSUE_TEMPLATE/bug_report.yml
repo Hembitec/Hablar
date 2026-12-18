@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for taking the time to report this. Please search the [existing issues](https://github.com/Hembitec/Hablar/issues) first.
-        **Security problem?** Don't post it here: email hablar@synapsr.io (see [SECURITY.md](https://github.com/Hembitec/Hablar/blob/main/SECURITY.md)).
+        **Security problem?** Don't post it here: see [SECURITY.md](https://github.com/Hembitec/Hablar/blob/main/SECURITY.md).
         **Never paste an API key.**
 
   - type: textarea

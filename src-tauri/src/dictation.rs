@@ -83,7 +83,7 @@ pub enum Outcome {
         text: String,
         duration_ms: u64,
         provider: String,
-        /// The cloud cleanup was on but failed: the raw transcript was used.
+        /// The optional cleanup was on but failed: the raw transcript was used.
         cleanup_failed: bool,
     },
     /// Nobody spoke, or the model heard nothing.
@@ -576,8 +576,6 @@ impl Controller {
                     error,
                     TranscribeError::MissingApiKey { .. }
                         | TranscribeError::Unauthorized { .. }
-                        | TranscribeError::SignedOut { .. }
-                        | TranscribeError::SubscriptionRequired { .. }
                         | TranscribeError::ModelMissing { .. }
                 );
                 self.keep_unsent(speech, &error, kept);
@@ -803,8 +801,8 @@ fn prepare(samples: &[f32]) -> Result<Speech, Outcome> {
 /// dictations that couldn't be sent, which survive a restart; it leaves the
 /// store once transcribed or cancelled. Its id.
 fn keep_while_local(settings: &Settings, pending: &Pending, speech: &Speech) -> Option<u64> {
-    // Transcribed on this computer now, or about to be: the cloud may fall
-    // back to the local model, so the rescue is armed either way.
+    // Transcribed on this computer now, or about to be: a network service
+    // may fall back to the local model, so the rescue is armed either way.
     let transcribes_here = settings.provider == local::ID || local_fallback(settings).is_some();
     if !transcribes_here {
         return None;
@@ -1061,9 +1059,9 @@ mod tests {
     }
 
     #[test]
-    fn without_a_usable_local_model_the_cloud_is_not_fallen_back_to() {
+    fn without_a_usable_local_model_nothing_is_fallen_back_to() {
         // No model downloaded on this computer: the local request is
-        // refused, so a failing cloud dictation is reported rather than
+        // refused, so a failing network dictation is reported rather than
         // sent nowhere.
         let settings = custom(String::new());
         assert!(local_fallback(&settings).is_none());

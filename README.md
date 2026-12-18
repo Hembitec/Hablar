@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://hablar.synapsr.io"><img src="src-tauri/icons/128x128@2x.png" width="96" height="96" alt="Hablar app icon" /></a>
+<a href="https://github.com/Hembitec/Hablar"><img src="src-tauri/icons/128x128@2x.png" width="96" height="96" alt="Hablar app icon" /></a>
 
 # Hablar
 
@@ -14,23 +14,15 @@ Hold a shortcut, speak, let go: your words are typed in any app.
 [![Built with Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://tauri.app)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](docs/contributing.md)
 
-[**Website**](https://hablar.synapsr.io) · [**Download**](https://github.com/Hembitec/Hablar/releases) · [**Docs**](docs/) · [**Contributing**](docs/contributing.md) · [Français](README.fr.md)
+[**Download**](https://github.com/Hembitec/Hablar/releases) · [**Docs**](docs/) · [**Contributing**](docs/contributing.md) · [Français](README.fr.md)
 
 </div>
-
-<p align="center">
-  <a href="https://hablar.synapsr.io/videos/hablar-open-source-en.v1.mp4">
-    <img src="docs/media/hablar-open-source-en.webp" width="760" alt="Hablar in action: hold fn, speak, and the words are typed into a terminal. Voice dictation, open source." />
-  </a>
-  <br />
-  <sub><a href="https://hablar.synapsr.io/videos/hablar-open-source-en.v1.mp4">▶ Watch the full video, with sound (54 s)</a></sub>
-</p>
 
 ## What is Hablar?
 
 Hablar is a free, open-source dictation app for your desktop: **voice typing that works in every app**, whether it's your email, chat, documents, browser or code editor. Hold a shortcut, speak naturally, let go. Hablar transcribes your speech, on your computer or with a speech-to-text service, and types the text where your cursor is.
 
-You choose who transcribes: **Hablar Cloud**, with nothing to set up; **this computer**, private and offline, with one model to download; or your own API key at **Groq** (free sign-up), **OpenAI**, **Fireworks** or **your own server**, which stays on your computer. No telemetry.
+You choose who transcribes: **this computer**, private and offline, with one model to download; or your own API key at **Groq** (free sign-up), **OpenAI**, **Fireworks** or **your own server**, which stays on your computer. No telemetry.
 
 Looking for an open-source alternative to Wispr Flow, SuperWhisper or your system's built-in dictation, one that works the same on macOS, Windows and Linux? That's what Hablar is for.
 
@@ -61,7 +53,7 @@ A quick tap instead of a hold keeps listening until your next press. You can cli
 | **Vocabulary hints** | Names, brands and jargon come out spelled right. |
 | **Optional AI cleanup** | A cloud language model of your choice removes filler words and fixes punctuation, with an instruction you can edit. Off by default. |
 | **Searchable history** | Find any dictation and paste or copy it again, for when it landed in the wrong window. Retry when the network failed. |
-| **Guided setup** | Sign in to Hablar Cloud, download the model or paste your key, then try your first dictation. About two minutes. |
+| **Guided setup** | Download the model or paste your key, then try your first dictation. About two minutes. |
 | **Menu bar and tray** | Start a dictation, paste or copy the last transcript, open the history. Can start at login. |
 | **30+ spoken languages** | Auto-detect, or pick yours for faster, more accurate results. |
 | **Light or dark** | Or follow your system. The interface speaks 12 languages. |
@@ -90,12 +82,9 @@ Choose **On this computer** and Hablar transcribes locally, with [transcribe.cpp
 | **Parakeet Ultra** (recommended for European languages) | 740 MB | 25 European languages | No |
 | **Whisper Large v3 Turbo** (recommended for the others, or under *Advanced options*) | 620 MB | All languages | Yes |
 
-It uses your computer's power, so it can be slower while the computer is busy, and it's a little less accurate than Hablar Cloud. Models come from [Hugging Face](https://huggingface.co/handy-computer), pinned to an exact version and checked against their SHA-256 fingerprint before use.
+It uses your computer's power, so it can be slower while the computer is busy, and it's a little less accurate than cloud transcription services. Models come from [Hugging Face](https://huggingface.co/handy-computer), pinned to an exact version and checked against their SHA-256 fingerprint before use.
 
 Already downloaded a speech model for another app, such as HEX or Handy? Under **On this computer → Use a model already on this computer**, Hablar finds those GGUF files and uses one where it is, instead of downloading the same model again. It only points at the file; it never modifies or deletes it.
-
-> [!TIP]
-> **Rather not create an API key? Choose Hablar Cloud.** Pick it when you set up Hablar, sign in once from your browser, and dictate. Unlimited transcription for one person's normal use ([fair use](https://hablar.synapsr.io/fair-use)), for €8 a month or €49 a year, excluding VAT, after a 3-day free trial. Your account: [cloud.hablar.synapsr.io](https://cloud.hablar.synapsr.io). Questions: [hablar@synapsr.io](mailto:hablar@synapsr.io).
 
 <p align="center">
   <picture>
@@ -165,10 +154,10 @@ On Linux, also install the [Tauri prerequisites](https://tauri.app/start/prerequ
 - Recordings without speech are never sent.
 - Your API key and settings live in a local file that only your user account can read.
 - Your transcripts (the last 5,000) stay on your computer so you can search and copy them again. Clear them anytime.
-- No analytics, no telemetry. Your audio goes only to the service you picked: your provider directly, or Hablar Cloud if you chose it. On this computer, it goes nowhere: Hablar only connects to Hugging Face once, to download the model. Hablar Cloud keeps the audio in memory for the length of the request, transcribes it with Groq, and stores neither the audio nor the text.
+- No analytics, no telemetry. Your audio goes only to the service you picked: your provider directly. On this computer, it goes nowhere: Hablar only connects to Hugging Face once, to download the model.
 - Hablar checks GitHub for new versions and downloads them from there (packagers can turn that off with `HABLAR_DISABLE_UPDATER=1`).
-- **Settings → About → Send the log** sends support Hablar's version, your system and its technical log, only when you ask. Hablar Cloud forwards it by email and keeps nothing.
-- **Optional AI cleanup**: when you turn it on, each transcript is sent to the cleanup service you configure (an OpenAI-compatible language model, which you pay directly). Hablar Cloud is not involved, and Hablar still collects nothing.
+- **Settings → About → Show log file** opens Hablar's technical log in your file manager, for troubleshooting. Nothing is sent automatically.
+- **Optional AI cleanup**: when you turn it on, each transcript is sent to the cleanup service you configure (an OpenAI-compatible language model, which you pay directly). Hablar still collects nothing.
 - What a provider does with your audio is set by its own policy. With your own server, nothing leaves your network.
 
 ## Languages
@@ -182,14 +171,14 @@ On Linux, also install the [Tauri prerequisites](https://tauri.app/start/prerequ
 <details>
 <summary><b>Is Hablar free?</b></summary>
 
-Yes. The app is free and open source under the MIT licence. You connect it to your own account at a speech-to-text service and pay that service directly, at its own rates; Groq offers free sign-up to get you started. Transcribing on this computer costs nothing at all. Hablar Cloud is the optional paid plan for people who'd rather not manage an API key: €8 a month or €49 a year, excluding VAT, after a 3-day free trial.
+Yes. The app is free and open source under the MIT licence. You connect it to your own account at a speech-to-text service and pay that service directly, at its own rates; Groq offers free sign-up to get you started. Transcribing on this computer costs nothing at all.
 
 </details>
 
 <details>
 <summary><b>Which provider should I choose?</b></summary>
 
-Hablar Cloud if you want nothing to set up. On this computer if you want privacy and offline use, and don't mind a little less accuracy. With your own key, Groq is the default: it runs Whisper large-v3 turbo, answers fast and has free sign-up. Pick OpenAI or Fireworks if you already have an account there, or your own server for full control. You can switch at any time in Settings.
+On this computer if you want privacy and offline use, and don't mind a little less accuracy. With your own key, Groq is the default: it runs Whisper large-v3 turbo, answers fast and has free sign-up. Pick OpenAI or Fireworks if you already have an account there, or your own server for full control. You can switch at any time in Settings.
 
 </details>
 
@@ -221,7 +210,7 @@ Bug reports, translations and pull requests are welcome. Start with [docs/contri
 - [Report a bug](https://github.com/Hembitec/Hablar/issues/new?template=bug_report.yml)
 - [Suggest an improvement](https://github.com/Hembitec/Hablar/issues/new?template=feature_request.yml)
 - Found a security issue? See [SECURITY.md](SECURITY.md).
-- Anything else: [hablar@synapsr.io](mailto:hablar@synapsr.io)
+- Anything else: [open an issue](https://github.com/Hembitec/Hablar/issues)
 
 If Hablar saves you some typing, a star helps other people find it.
 
@@ -231,5 +220,5 @@ Hablar stands on [Handy](https://github.com/cjpais/Handy), the open-source dicta
 
 ## License
 
-[MIT](LICENSE) © Synapsr
+[MIT](LICENSE) © Hembitec
 

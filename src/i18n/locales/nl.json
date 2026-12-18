@@ -35,65 +35,16 @@
     "recommended": "Aanbevolen",
     "customName": "Eigen server",
     "localName": "Op deze computer",
-    "cloud": "Geen sleutel: log in en dicteer",
     "groq": "Zeer snel · gratis aanmelden",
     "openai": "Zeer precies · GPT-4o Transcribe",
     "fireworks": "Snelle, voordelige Whisper v3",
     "custom": "Je OpenAI-compatibele server",
     "local": "Privé en gratis · werkt offline"
   },
-  "cloud": {
-    "price": "3 dagen gratis, daarna € 8 per maand of € 49 per jaar, excl. btw.",
-    "step1": "Log in met je e-mailadres",
-    "step2": "Start je gratis proefperiode",
-    "step3": "Geef deze computer toegang",
-    "start": "Verder in de browser",
-    "checkCode": "Controleer of je browser deze code toont",
-    "waiting": "Wacht op je toestemming in de browser…",
-    "reopen": "Open de pagina opnieuw",
-    "connected": "Ingelogd als {email}",
-    "denied": "Deze computer heeft geen toegang gekregen. Je kunt het opnieuw proberen.",
-    "expired": "De code is verlopen. Probeer het opnieuw voor een nieuwe code.",
-    "loading": "Je account wordt geladen…",
-    "account": "Account",
-    "usageToggle": "Gebruik",
-    "usage": "Deze maand",
-    "usageOf": "{used} van {limit}",
-    "fairUse": "Redelijk gebruik: tot {day} per dag en {month} per maand.",
-    "manage": "Abonnement beheren",
-    "choosePlan": "Kies een abonnement",
-    "signIn": "Inloggen",
-    "signOut": "Uitloggen",
-    "plan": {
-      "monthly": "Maandabonnement",
-      "yearly": "Jaarabonnement",
-      "other": "Je abonnement"
-    },
-    "status": {
-      "trial": "Gratis proefperiode, eindigt {when}",
-      "trialOpen": "Gratis proefperiode",
-      "renews": "{plan}, wordt verlengd op {date}",
-      "cancels": "{plan}, eindigt op {date}",
-      "pastDue": "De betaling is mislukt. Werk je kaart bij om te blijven dicteren.",
-      "none": "Geen actief abonnement. Kies er een om te beginnen met dicteren.",
-      "canceled": "Je abonnement is afgelopen. Kies er een om weer te dicteren.",
-      "unknown": "Open je account om je abonnement te zien."
-    },
-    "scene": {
-      "question": "Deze computer toegang geven?",
-      "thisComputer": "Deze computer",
-      "authorize": "Toestaan",
-      "linked": "Computer gekoppeld"
-    },
-    "trialEnding": {
-      "continues": "Je gratis proefperiode eindigt {when}, daarna neemt je abonnement het over. Je hoeft niets te doen.",
-      "stops": "Je gratis proefperiode eindigt {when} en wordt niet verlengd. Zet je abonnement weer aan om te blijven dicteren."
-    }
-  },
   "local": {
     "title": "Transcriberen op deze computer",
     "subtitle": "Je stem verlaat nooit je computer. Het werkt offline en het is gratis.",
-    "tradeoff": "De transcriptie gebruikt de rekenkracht van je computer: ze kan trager zijn als de computer het druk heeft, en ze is iets minder nauwkeurig dan Hablar Cloud.",
+    "tradeoff": "De transcriptie gebruikt de rekenkracht van je computer: ze kan trager zijn als de computer het druk heeft, en ze is iets minder nauwkeurig dan cloudtranscriptiediensten.",
     "languagesAll": "Alle talen",
     "languagesEuropean": "{n} Europese talen",
     "languagesCount": "{n} talen",
@@ -153,15 +104,7 @@
       "subtitle": "Hablar werkt met je eigen account bij een van deze diensten. Je kunt altijd overstappen.",
       "voice": "Je stem",
       "text": "Je tekst",
-      "cloudTitle": "Begin met Hablar Cloud",
-      "cloudSubtitle": "Niets in te stellen: log één keer in en dicteer. Je kunt altijd overstappen op je eigen API-sleutel.",
-      "trial": "3 dagen gratis",
-      "trialThen": "Daarna € 8 per maand of € 49 per jaar, excl. btw.",
-      "trialTerms": "Kaart vereist, altijd opzegbaar.",
-      "startTrial": "Gratis proberen",
-      "ownKey": "Mijn eigen API-sleutel of server gebruiken",
-      "local": "Transcriberen op deze computer",
-      "useCloud": "Toch Hablar Cloud gebruiken"
+      "local": "Transcriberen op deze computer"
     },
     "key": {
       "title": "Koppel {provider}",
@@ -179,10 +122,6 @@
       "ready": "Hablar is klaar om te dicteren.",
       "card": "API-sleutel",
       "waiting": "Wacht op je sleutel"
-    },
-    "signIn": {
-      "title": "Log in bij Hablar Cloud",
-      "subtitle": "Geen sleutel nodig: je browser opent, je logt in en deze computer wordt aan je account gekoppeld."
     },
     "permissions": {
       "title": "Laat Hablar horen en typen",
@@ -297,10 +236,6 @@
     "timeout": "{provider} deed er te lang over om te antwoorden.",
     "rejected": "{provider} gaf een fout ({status}): {message}",
     "invalidResponse": "{provider} stuurde een onverwacht antwoord.",
-    "signedOut": "Deze computer is niet ingelogd bij {provider}. Log in om te blijven dicteren.",
-    "subscriptionRequired": "Je abonnement op {provider} is niet actief. Kies een abonnement om te blijven dicteren.",
-    "fairUseDay": "Je hebt de daglimiet voor redelijk gebruik van {provider} bereikt. Vanaf {time} kun je weer dicteren.",
-    "fairUseMonth": "Je hebt de maandlimiet voor redelijk gebruik van {provider} bereikt. Vanaf {date} kun je weer dicteren.",
     "modelMissing": "Het model dat op deze computer transcribeert, is nog niet gedownload. Download het om te dicteren.",
     "localFailed": "De transcriptie op deze computer is mislukt: {detail}",
     "microphone": "De microfoon kon niet worden gebruikt: {detail}",
@@ -328,10 +263,6 @@
     "timeout": "Antwoord te traag",
     "rejected": "Fout bij de dienst",
     "invalidResponse": "Fout bij de dienst",
-    "signedOut": "Niet ingelogd",
-    "subscriptionRequired": "Abonnement inactief",
-    "fairUseDay": "Daglimiet bereikt",
-    "fairUseMonth": "Maandlimiet bereikt",
     "modelMissing": "Model niet gedownload",
     "localFailed": "Transcriptie mislukt",
     "microphone": "Microfoon werkt niet",
@@ -439,17 +370,7 @@
       "source": "Broncode",
       "thanks": "Gratis en open source onder de MIT-licentie. De microfoonopname en delen van de desktopintegratie komen uit Handy. Op deze computer draait de transcriptie op transcribe.cpp, met Parakeet Ultra van NVIDIA en Moondream (CC BY 4.0) en Whisper van OpenAI.",
       "log": {
-        "open": "Gaat er iets mis? Stuur het logbestand",
-        "placeholder": "Wat is er gebeurd? (optioneel)",
-        "placeholderEmail": "Wat is er gebeurd? Voeg je e-mailadres toe als je een antwoord wilt.",
-        "privacy": "Verstuurt de versie van Hablar, gegevens over je systeem en het technische logbestand. Nooit je dictaten of sleutels.",
-        "replyTo": "Je krijgt antwoord op {email}.",
-        "send": "Versturen",
-        "sending": "Versturen…",
-        "sent": "Verstuurd, dank je. Referentie: {reference}.",
-        "failed": "Versturen is mislukt. Controleer je verbinding, of mail het bestand als bijlage naar {email}.",
-        "tooMany": "Er zijn dit uur al meerdere logbestanden verstuurd. Probeer het later opnieuw.",
-        "showFile": "Toon het bestand"
+        "showFile": "Logbestand tonen"
       }
     },
     "cleanup": {

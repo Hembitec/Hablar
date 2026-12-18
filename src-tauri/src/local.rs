@@ -1343,26 +1343,6 @@ pub async fn backend() -> Option<Backend> {
         .flatten()
 }
 
-/// Facts for a report to support: the model picked and where it runs.
-pub fn report_fields(settings: &Settings) -> Vec<(&'static str, String)> {
-    let Some(local) = get() else {
-        return Vec::new();
-    };
-    let model = chosen(settings);
-    let mut fields = vec![
-        ("localModel", model.id.to_string()),
-        ("localModelReady", on_disk(&local.dir, model).to_string()),
-    ];
-    // Only once loaded: a report never loads a GPU driver.
-    if let Some((_, backend)) = lock(&local.loaded).clone() {
-        fields.push(("localBackend", backend.to_string()));
-    }
-    if !local.gpu.allowed() {
-        fields.push(("localGpu", "off".to_string()));
-    }
-    fields
-}
-
 /// Starts or resumes a download in the background.
 pub fn download(id: &str) -> Result<(), String> {
     let model = find(id).ok_or_else(|| format!("unknown model {id}"))?;
@@ -2043,7 +2023,7 @@ mod tests {
                 model,
                 path: dest.clone(),
                 language: language.clone(),
-                vocabulary: providers::vocabulary_terms("Hablar, Synapsr"),
+                vocabulary: providers::vocabulary_terms("Hablar, Hembitec"),
             };
             for round in 0..2 {
                 let started = Instant::now();

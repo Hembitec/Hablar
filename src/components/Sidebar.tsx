@@ -1,7 +1,6 @@
 import { BookA, History, House, Settings2, type LucideIcon } from "lucide-react";
 import { useT } from "../i18n/context";
-import { CLOUD, LOCAL, modelFor } from "../lib/api";
-import { needsPlan } from "../lib/cloud";
+import { LOCAL, modelFor } from "../lib/api";
 import { providerName } from "../lib/look";
 import { ProviderMark } from "./ProviderMark";
 import { useLocalModels } from "./useLocalModels";
@@ -26,13 +25,11 @@ export function Sidebar({
   onNavigate: (page: Page) => void;
 }) {
   const { t } = useT();
-  const { info, settings, status, provider, cloud, microphone } = useHablar();
+  const { info, settings, status, provider, microphone } = useHablar();
   const toKeys = useKeycaps();
   const mac = info.platform === "macos";
 
   const missingKey = (provider?.requiresApiKey ?? false) && !settings.apiKeys[settings.provider]?.trim();
-  const onCloud = settings.provider === CLOUD;
-  const planMissing = onCloud && cloud.account !== null && needsPlan(cloud.account);
   // On this computer, the model has to be here first.
   const onLocal = settings.provider === LOCAL;
   const model = useLocalModels().chosen;
@@ -46,7 +43,7 @@ export function Sidebar({
         ? ["busy", t("status.writing")]
         : fetching
           ? ["busy", t("status.downloading")]
-          : status.problem || missingKey || planMissing || modelMissing || microphone === "denied"
+          : status.problem || missingKey || modelMissing || microphone === "denied"
             ? ["attention", t("status.attention")]
             : ["ready", t("status.ready")];
 
@@ -97,14 +94,11 @@ export function Sidebar({
           <span className="min-w-0">
             <span className="block text-[12.5px] font-medium text-text">{providerName(provider, t)}</span>
             <span className="block truncate font-mono text-[10.5px] text-text-3">
-              {/* Hablar Cloud picks its model: the account says more. */}
-              {onCloud
-                ? (cloud.account?.email ?? "")
-                : onLocal
-                  ? (model?.name ?? "")
-                  : provider
-                    ? modelFor(settings, provider)
-                    : ""}
+              {onLocal
+                ? (model?.name ?? "")
+                : provider
+                  ? modelFor(settings, provider)
+                  : ""}
             </span>
           </span>
         </span>

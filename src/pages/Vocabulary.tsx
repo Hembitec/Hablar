@@ -7,7 +7,7 @@ import { parseWords } from "../lib/vocabulary";
 import { useHablar } from "../state";
 import { Button, Card, Chip, Input, PageHeader } from "../ui";
 
-const EXAMPLES = ["Synapsr", "Kubernetes", "Plougastel", "Groq"];
+const EXAMPLES = ["Hembitec", "Kubernetes", "Plougastel", "Groq"];
 
 export function Vocabulary() {
   const { t } = useT();

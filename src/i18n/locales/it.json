@@ -35,65 +35,16 @@
     "recommended": "Consigliato",
     "customName": "Il tuo server",
     "localName": "Su questo computer",
-    "cloud": "Nessuna chiave API: accedi e detta",
     "groq": "Molto veloce · iscrizione gratuita",
     "openai": "Molto preciso · GPT-4o Transcribe",
     "fireworks": "Whisper v3 veloce ed economico",
     "custom": "Server compatibile con OpenAI",
     "local": "Privato e gratis · funziona offline"
   },
-  "cloud": {
-    "price": "Gratis per 3 giorni, poi 8 € al mese o 49 € all'anno, IVA esclusa.",
-    "step1": "Accedi con il tuo indirizzo email",
-    "step2": "Inizia la prova gratuita",
-    "step3": "Autorizza questo computer",
-    "start": "Continua nel browser",
-    "checkCode": "Verifica che il browser mostri questo codice",
-    "waiting": "In attesa della tua approvazione nel browser…",
-    "reopen": "Riapri la pagina",
-    "connected": "Accesso effettuato come {email}",
-    "denied": "Questo computer non è stato autorizzato. Puoi riprovare.",
-    "expired": "Il codice è scaduto. Riprova per riceverne uno nuovo.",
-    "loading": "Caricamento dell'account…",
-    "account": "Account",
-    "usageToggle": "Utilizzo",
-    "usage": "Questo mese",
-    "usageOf": "{used} su {limit}",
-    "fairUse": "Uso ragionevole: fino a {day} al giorno e {month} al mese.",
-    "manage": "Gestisci abbonamento",
-    "choosePlan": "Scegli un piano",
-    "signIn": "Accedi",
-    "signOut": "Esci",
-    "plan": {
-      "monthly": "Piano mensile",
-      "yearly": "Piano annuale",
-      "other": "Il tuo piano"
-    },
-    "status": {
-      "trial": "Prova gratuita, termina {when}",
-      "trialOpen": "Prova gratuita",
-      "renews": "{plan}, si rinnova il {date}",
-      "cancels": "{plan}, termina il {date}",
-      "pastDue": "Il pagamento non è andato a buon fine. Aggiorna la carta per continuare a dettare.",
-      "none": "Nessun piano attivo. Scegline uno per iniziare a dettare.",
-      "canceled": "Il tuo piano è terminato. Scegline uno per dettare di nuovo.",
-      "unknown": "Apri il tuo account per vedere il piano."
-    },
-    "scene": {
-      "question": "Autorizzare questo computer?",
-      "thisComputer": "Questo computer",
-      "authorize": "Autorizza",
-      "linked": "Computer collegato"
-    },
-    "trialEnding": {
-      "continues": "La tua prova gratuita termina {when}, poi inizia il tuo piano. Non devi fare nulla.",
-      "stops": "La tua prova gratuita termina {when} e non verrà rinnovata. Per continuare a dettare, riattiva il tuo piano."
-    }
-  },
   "local": {
     "title": "Trascrivi su questo computer",
     "subtitle": "La tua voce non lascia mai il tuo computer. Funziona offline ed è gratis.",
-    "tradeoff": "La trascrizione usa la potenza del tuo computer: può essere più lenta quando è occupato ed è un po' meno precisa di Hablar Cloud.",
+    "tradeoff": "La trascrizione usa la potenza del tuo computer: può essere più lenta quando è occupato ed è un po' meno precisa dei servizi di trascrizione cloud.",
     "languagesAll": "Tutte le lingue",
     "languagesEuropean": "{n} lingue europee",
     "languagesCount": "{n} lingue",
@@ -153,15 +104,7 @@
       "subtitle": "Hablar funziona con il tuo account presso uno di questi servizi. Puoi cambiarlo quando vuoi.",
       "voice": "La tua voce",
       "text": "Il tuo testo",
-      "cloudTitle": "Inizia con Hablar Cloud",
-      "cloudSubtitle": "Niente da configurare: accedi una volta e detta. Puoi passare alla tua chiave API quando vuoi.",
-      "trial": "3 giorni gratis",
-      "trialThen": "Poi 8 € al mese o 49 € all'anno, IVA esclusa.",
-      "trialTerms": "Serve una carta. Disdici quando vuoi.",
-      "startTrial": "Prova gratis",
-      "ownKey": "Usa la mia chiave API o il mio server",
-      "local": "Trascrivi su questo computer",
-      "useCloud": "Usa invece Hablar Cloud"
+      "local": "Trascrivi su questo computer"
     },
     "key": {
       "title": "Collega {provider}",
@@ -179,10 +122,6 @@
       "ready": "Hablar è pronto a dettare.",
       "card": "Chiave API",
       "waiting": "In attesa della tua chiave"
-    },
-    "signIn": {
-      "title": "Accedi a Hablar Cloud",
-      "subtitle": "Nessuna chiave da creare: si apre il browser, accedi e questo computer viene collegato al tuo account."
     },
     "permissions": {
       "title": "Lascia che Hablar ascolti e scriva",
@@ -297,10 +236,6 @@
     "timeout": "{provider} ci ha messo troppo a rispondere.",
     "rejected": "{provider} ha restituito un errore ({status}): {message}",
     "invalidResponse": "{provider} ha inviato una risposta inattesa.",
-    "signedOut": "Questo computer non ha effettuato l'accesso a {provider}. Accedi per continuare a dettare.",
-    "subscriptionRequired": "Il tuo piano {provider} non è attivo. Scegli un piano per continuare a dettare.",
-    "fairUseDay": "Hai raggiunto il limite di uso ragionevole di {provider} per oggi. Potrai dettare di nuovo dalle {time}.",
-    "fairUseMonth": "Hai raggiunto il limite di uso ragionevole di {provider} per questo mese. Potrai dettare di nuovo dal {date}.",
     "modelMissing": "Il modello che trascrive su questo computer non è ancora stato scaricato. Scaricalo per dettare.",
     "localFailed": "La trascrizione su questo computer non è riuscita: {detail}",
     "microphone": "Impossibile usare il microfono: {detail}",
@@ -328,10 +263,6 @@
     "timeout": "Risposta troppo lenta",
     "rejected": "Errore del servizio",
     "invalidResponse": "Errore del servizio",
-    "signedOut": "Accesso non effettuato",
-    "subscriptionRequired": "Piano non attivo",
-    "fairUseDay": "Limite giornaliero raggiunto",
-    "fairUseMonth": "Limite mensile raggiunto",
     "modelMissing": "Modello non scaricato",
     "localFailed": "Trascrizione non riuscita",
     "microphone": "Microfono non disponibile",
@@ -439,17 +370,7 @@
       "source": "Codice sorgente",
       "thanks": "Libero e open source con licenza MIT. L'acquisizione del microfono e parte dell'integrazione con il desktop vengono da Handy. Su questo computer, la trascrizione si basa su transcribe.cpp, con Parakeet Ultra di NVIDIA e Moondream (CC BY 4.0) e Whisper di OpenAI.",
       "log": {
-        "open": "Qualcosa non va? Invia il log",
-        "placeholder": "Cos'è successo? (facoltativo)",
-        "placeholderEmail": "Cos'è successo? Aggiungi la tua email se vuoi una risposta.",
-        "privacy": "Include la versione di Hablar, il tuo sistema e il log tecnico. Mai le tue dettature né le tue chiavi.",
-        "replyTo": "Ti risponderemo a {email}.",
-        "send": "Invia",
-        "sending": "Invio…",
-        "sent": "Inviato, grazie. Riferimento {reference}.",
-        "failed": "Invio non riuscito. Controlla la connessione o invia il file come allegato a {email}.",
-        "tooMany": "Sono già stati inviati diversi log nell'ultima ora. Riprova più tardi.",
-        "showFile": "Mostra il file"
+        "showFile": "Mostra il file di log"
       }
     },
     "cleanup": {

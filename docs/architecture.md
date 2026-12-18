@@ -26,10 +26,9 @@ transcribes and pastes, and a React interface in two windows.
 | `pending.rs` | Dictations that couldn't be sent: their speech and a few facts on disk, readable by the user only, until sent, deleted or 7 days old (see below). |
 | `providers.rs` | The provider list and the request to a Whisper-compatible API (or, for `local`, to the model here), with errors the interface can explain. |
 | `local.rs` | Transcription on this computer: the two speech models, their resumable, verified downloads, a GGUF model already on the computer used in place (its header read by `local/gguf.rs`), and the engine that keeps one loaded, on the GPU when it can (see below). |
-| `cloud.rs` | Hablar Cloud: linking a computer with a device code, the account, signing out. |
-| `cleanup.rs` | The optional cloud language model that tidies each transcript: an OpenAI-compatible `/chat/completions` request with the person's instruction; a failure keeps the raw transcript. |
+| `cleanup.rs` | The optional cleanup language model that tidies each transcript: an OpenAI-compatible `/chat/completions` request with the person's instruction; a failure keeps the raw transcript. |
 | `updates.rs` | Checks for updates, downloads and installs them, then restarts Hablar. |
-| `diagnostics.rs` | Settings â†’ About â†’ "Send the log": version, system, a few settings, the microphone permission (macOS, Windows) and Accessibility (macOS), and the end of the log (keys masked) to `POST /api/diagnostics` on Hablar Cloud, which emails support and keeps nothing. |
+| `diagnostics.rs` | Where Hablar keeps its log, for Settings â†’ About â†’ "Show log file". |
 | `paste.rs` | Clipboard and simulated paste: the transcript passes through the clipboard unseen by clipboard histories, and what was there comes back (see below); macOS resolves Cmd+V for the active keyboard layout; Windows and Linux send Ctrl+V by default (Ctrl+Shift+V can be chosen in Settings) so ordinary text fields and terminals both paste. |
 | `overlay.rs` | The pill window: a non-activating panel on macOS, a no-activate topmost window on Windows, so it never takes focus. |
 | `mute.rs` | "Mute while dictating": the default output device is muted once the start cue has played, and unmuted when recording stops, before the stop cue (Core Audio, the Windows endpoint volume, `pactl` on Linux). A device already muted is left alone; a file in the data directory lets the next launch unmute what a crash left muted. |
@@ -64,43 +63,6 @@ has no global hook, and X11 would need XRecord.
 In **smart** mode a press starts recording; releasing after 350 ms or more
 stops it (push-to-talk), while a quicker tap keeps recording until the next
 press. **Hold** and **toggle** are the two halves on their own.
-
-### Hablar Cloud
-
-Hablar Cloud is the paid plan that removes the API key. To Hablar it is one
-more provider, `cloud`, speaking the same OpenAI audio API at
-`https://cloud.hablar.synapsr.io/v1`; its "API key" is a device token. The
-app and the service share a contract (endpoints, payloads, error codes).
-
-A computer is linked with the device code flow, like `gh auth login`, so
-nothing depends on deep links or the OS:
-
-```
- Hablar                                   browser                cloud.hablar.synapsr.io
- cloud_sign_in_start â”€â”€ POST /api/device/start {deviceName, platform} â”€â”€â”€â”€â”€â”€â–º code ABCD-EFGH
-   opens verificationUrl â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–º sign in, start the trial,
-   shows ABCD-EFGH                       "Authorize this computer"  â”€â”€â”€â”€â”€â”€â”€â”€â”€â–º approved
- cloud_sign_in_poll, every `interval` s â”€â”€ POST /api/device/poll â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–º {token, account}
-   token saved, provider = cloud, window brought back to the front
-```
-
-- **The token** is stored like any API key (`api_keys.cloud` in
-  `settings.json`, readable by the user only, never logged). Only the
-  backend writes it: `save_settings` keeps the stored one, so a window's
-  older copy of the settings can't erase it, and the backend sends
-  `hablar://settings` whenever it changes them.
-- **The account** (`GET /api/me`) is loaded when Settings or the window
-  needs it, and again whenever the window comes back to the front, so a plan
-  bought in the browser shows up. A 401 means the service no longer knows
-  the token: it is forgotten and Settings offers to sign in again.
-- **Signing out** revokes the token (best effort), forgets it and goes back
-  to the service used before Hablar Cloud, or Groq.
-- **Errors** from Hablar Cloud map to their own problems: 401 â†’ signed out,
-  402 â†’ no active plan (with the page to choose one), 429 `daily_limit` /
-  `monthly_limit` â†’ fair use reached, until the next UTC day or month. Other
-  providers keep the usual meaning of those codes.
-- `HABLAR_CLOUD_URL` (read once at startup) points the app at another
-  service, for instance `HABLAR_CLOUD_URL=http://localhost:3100 pnpm tauri dev`.
 
 ### Transcription on this computer
 
@@ -137,7 +99,7 @@ nothing leaves the computer, no account or key.
   else the CPU, from modules loaded at launch (`transcribe-libs/`, staged by
   `build.rs`): one CPU module per instruction set, the fastest this
   processor runs picked at launch, and Hablar starts without Vulkan
-  installed. `local_backend` and the support report say which is in use.
+  installed. `local_backend` says which is in use.
   On Windows, Vulkan's implicit layers (overlays, capture tools) are kept
   out of Hablar, as some crash the apps they hook
   (`HABLAR_KEEP_VULKAN_LAYERS=1` keeps them).
@@ -208,7 +170,7 @@ speech model stays local.
 
 ### A failing service falls back to this computer
 
-When the chosen service (Hablar Cloud, Groq, …) can't transcribe, and a
+When the chosen service (Groq, OpenAI, …) can't transcribe, and a
 model is ready on this computer, the speech is sent to the local model
 instead (`local_fallback` in `dictation.rs`): the same settings with the
 provider set to `local`. The dictation is still kept first for the
@@ -258,8 +220,8 @@ A flaky network, or a crash on this computer, must never cost a dictation.
 
 - **One more try.** A passing failure (no connection, a 5xx) is sent again
   once, 1.5 s later, while the pill keeps writing. Not a timeout (two minutes
-  have gone by already) nor a refusal (another 4xx, a plan or fair use limit,
-  a missing or refused key): the same request would fail the same way.
+  have gone by already) nor a refusal (another 4xx, a missing or refused key):
+  the same request would fail the same way.
 - **Kept on disk.** What still fails is kept by `pending.rs` in
   `<app data>/pending/`: the speech as sent (`<id>.wav`, 16 kHz mono) and
   `<id>.json` (when, how long, why it failed), readable by the user only. It
@@ -327,9 +289,9 @@ Built on the [design system](design-system.md).
 | --- | --- |
 | `App.tsx`, `state.tsx` | Loads settings, status, history and totals once, then follows backend events. |
 | `ui/` | The design system's components. |
-| `onboarding/` | Welcome â†’ service (Hablar Cloud suggested first; your own key or server behind a link) â†’ Hablar Cloud sign-in, or the key (checked on paste) â†’ macOS permissions â†’ shortcut â†’ first dictation, each with its animated scene. |
+| `onboarding/` | Welcome â†’ service (choose an API provider or this computer) â†’ the key (checked on paste) or model download â†’ macOS permissions â†’ shortcut â†’ star â†’ first dictation, each with its animated scene. |
 | `pages/` | Home (shortcut, totals, recent dictations), History (unsent dictations first, then every dictation, searchable), Vocabulary, Settings. |
-| `components/` | The sidebar, the history list and the unsent dictations, the shortcut recorder, the service form logic, the Hablar Cloud sign-in and account, sending the log to support. |
+| `components/` | The sidebar, the history list and the unsent dictations, the shortcut recorder, the service form logic, and the local model picker. |
 | `overlay/` | The pill: level bars, phases, synthesized sound cues. |
 | `i18n/` | 12 languages (`languages.ts`), kept in sync by a test. |
 | `preview.tsx` | Dev only: every window in a browser against a simulated backend. |

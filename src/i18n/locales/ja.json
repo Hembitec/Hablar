@@ -35,65 +35,16 @@
     "recommended": "おすすめ",
     "customName": "自分のサーバー",
     "localName": "このコンピュータで",
-    "cloud": "キー不要、サインインして音声入力",
     "groq": "とても速い · 無料で登録",
     "openai": "高精度 · GPT-4o Transcribe",
     "fireworks": "高速で手頃な Whisper v3",
     "custom": "OpenAI 互換の自分のサーバー",
     "local": "プライベートで無料 · オフラインで動作"
   },
-  "cloud": {
-    "price": "3日間無料。その後は月額 €8 または年額 €49（税抜）です。",
-    "step1": "メールアドレスでサインイン",
-    "step2": "無料体験を開始",
-    "step3": "このコンピュータを承認",
-    "start": "ブラウザで続ける",
-    "checkCode": "ブラウザにこのコードが表示されていることを確認してください",
-    "waiting": "ブラウザでの承認を待っています…",
-    "reopen": "ページをもう一度開く",
-    "connected": "{email} でサインイン中",
-    "denied": "このコンピュータは承認されませんでした。もう一度お試しください。",
-    "expired": "コードの有効期限が切れました。もう一度試すと、新しいコードを取得できます。",
-    "loading": "アカウントを読み込んでいます…",
-    "account": "アカウント",
-    "usageToggle": "利用状況",
-    "usage": "今月",
-    "usageOf": "{used} / {limit}",
-    "fairUse": "フェアユース：1日 {day}、1か月 {month} まで。",
-    "manage": "サブスクリプションを管理",
-    "choosePlan": "プランを選ぶ",
-    "signIn": "サインイン",
-    "signOut": "サインアウト",
-    "plan": {
-      "monthly": "月額プラン",
-      "yearly": "年額プラン",
-      "other": "現在のプラン"
-    },
-    "status": {
-      "trial": "無料体験中・終了は{when}",
-      "trialOpen": "無料体験中",
-      "renews": "{plan}・{date}に更新",
-      "cancels": "{plan}・{date}に終了",
-      "pastDue": "お支払いに失敗しました。音声入力を続けるには、カード情報を更新してください。",
-      "none": "有効なプランがありません。音声入力を始めるには、プランを選んでください。",
-      "canceled": "プランは終了しました。もう一度音声入力するには、プランを選んでください。",
-      "unknown": "アカウントを開いて、プランを確認してください。"
-    },
-    "scene": {
-      "question": "このコンピュータを承認しますか？",
-      "thisComputer": "このコンピュータ",
-      "authorize": "承認",
-      "linked": "連携しました"
-    },
-    "trialEnding": {
-      "continues": "無料体験は{when}で終了し、その後は自動的にプランが始まります。お手続きは不要です。",
-      "stops": "無料体験は{when}で終了し、自動更新されません。音声入力を続けるには、プランを再開してください。"
-    }
-  },
   "local": {
     "title": "このコンピュータで文字起こし",
     "subtitle": "声がコンピュータの外に出ることはありません。オフラインで使え、無料です。",
-    "tradeoff": "文字起こしにはコンピュータの処理能力を使います。コンピュータが忙しいときは遅くなることがあり、精度は Hablar Cloud よりやや劣ります。",
+    "tradeoff": "文字起こしにはコンピュータの処理能力を使います。コンピュータが忙しいときは遅くなることがあり、精度はクラウドの文字起こしサービスよりやや劣ります。",
     "languagesAll": "すべての言語",
     "languagesEuropean": "ヨーロッパの {n} 言語",
     "languagesCount": "{n} 言語",
@@ -153,15 +104,7 @@
       "subtitle": "Hablar は、これらのサービスにあるご自身のアカウントで動作します。あとからいつでも変更できます。",
       "voice": "あなたの声",
       "text": "テキスト",
-      "cloudTitle": "Hablar Cloud ではじめる",
-      "cloudSubtitle": "設定は不要です。一度サインインすれば、すぐに音声入力できます。ご自身の API キーにはいつでも切り替えられます。",
-      "trial": "3日間無料",
-      "trialThen": "その後は月額 €8 または年額 €49（税抜）。",
-      "trialTerms": "カード登録が必要です。いつでも解約できます。",
-      "startTrial": "無料体験を始める",
-      "ownKey": "自分の API キーやサーバーを使う",
-      "local": "このコンピュータで文字起こしする",
-      "useCloud": "代わりに Hablar Cloud を使う"
+      "local": "このコンピュータで文字起こしする"
     },
     "key": {
       "title": "{provider} に接続",
@@ -179,10 +122,6 @@
       "ready": "Hablar の準備ができました。",
       "card": "API キー",
       "waiting": "キーを待っています"
-    },
-    "signIn": {
-      "title": "Hablar Cloud にサインイン",
-      "subtitle": "キーの作成は不要です。ブラウザが開いたらサインインするだけで、このコンピュータがアカウントに連携されます。"
     },
     "permissions": {
       "title": "聞き取りと入力を許可",
@@ -297,10 +236,6 @@
     "timeout": "{provider} の応答に時間がかかりすぎました。",
     "rejected": "{provider} がエラーを返しました（{status}）：{message}",
     "invalidResponse": "{provider} から予期しない応答がありました。",
-    "signedOut": "このコンピュータは {provider} にサインインしていません。音声入力を続けるには、サインインしてください。",
-    "subscriptionRequired": "{provider} のプランが有効ではありません。音声入力を続けるには、プランを選んでください。",
-    "fairUseDay": "本日の {provider} のフェアユース上限に達しました。{time} からまた音声入力できます。",
-    "fairUseMonth": "今月の {provider} のフェアユース上限に達しました。{date} からまた音声入力できます。",
     "modelMissing": "このコンピュータで文字起こしするモデルが、まだダウンロードされていません。音声入力するにはダウンロードしてください。",
     "localFailed": "このコンピュータでの文字起こしに失敗しました：{detail}",
     "microphone": "マイクを使用できませんでした：{detail}",
@@ -328,10 +263,6 @@
     "timeout": "応答が遅すぎます",
     "rejected": "サービスエラー",
     "invalidResponse": "サービスエラー",
-    "signedOut": "未サインイン",
-    "subscriptionRequired": "プランが無効",
-    "fairUseDay": "本日の上限に到達",
-    "fairUseMonth": "今月の上限に到達",
     "modelMissing": "モデル未ダウンロード",
     "localFailed": "文字起こしに失敗",
     "microphone": "マイクが使えません",
@@ -439,17 +370,7 @@
       "source": "ソースコード",
       "thanks": "MIT ライセンスで公開されている、無料のオープンソースソフトウェアです。マイク入力とデスクトップ連携の一部は Handy に由来します。このコンピュータでの文字起こしには transcribe.cpp を使い、NVIDIA と Moondream の Parakeet Ultra（CC BY 4.0）と OpenAI の Whisper を利用しています。",
       "log": {
-        "open": "問題がありますか？ログを送信",
-        "placeholder": "何が起きましたか？（任意）",
-        "placeholderEmail": "何が起きましたか？返信をご希望の場合は、メールアドレスも入力してください。",
-        "privacy": "送信されるのは、Hablar のバージョン、お使いのシステム、技術ログです。音声入力の内容や API キーは含まれません。",
-        "replyTo": "返信は {email} にお送りします。",
-        "send": "送信",
-        "sending": "送信中…",
-        "sent": "送信しました。ありがとうございます。受付番号は {reference} です。",
-        "failed": "送信できませんでした。接続を確認するか、ファイルをメールに添付して {email} に送ってください。",
-        "tooMany": "この1時間に、すでに何件かのログが送信されています。しばらくしてから、もう一度お試しください。",
-        "showFile": "ファイルを表示"
+        "showFile": "ログファイルを表示"
       }
     },
     "cleanup": {

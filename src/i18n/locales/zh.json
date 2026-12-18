@@ -35,65 +35,16 @@
     "recommended": "推荐",
     "customName": "你的服务器",
     "localName": "在这台电脑上",
-    "cloud": "无需 API 密钥：登录即可听写",
     "groq": "速度很快 · 免费注册",
     "openai": "非常准确 · GPT-4o Transcribe",
     "fireworks": "快速实惠的 Whisper v3",
     "custom": "你的 OpenAI 兼容服务器",
     "local": "私密、免费 · 可离线使用"
   },
-  "cloud": {
-    "price": "免费试用 3 天，之后每月 €8 或每年 €49（不含税）。",
-    "step1": "用你的邮箱地址登录",
-    "step2": "开始免费试用",
-    "step3": "授权这台电脑",
-    "start": "在浏览器中继续",
-    "checkCode": "请确认浏览器中显示的是这个代码",
-    "waiting": "正在等待你在浏览器中确认…",
-    "reopen": "重新打开页面",
-    "connected": "已登录：{email}",
-    "denied": "这台电脑未获授权。你可以再试一次。",
-    "expired": "代码已过期。再试一次即可获取新代码。",
-    "loading": "正在加载你的账户…",
-    "account": "账户",
-    "usageToggle": "用量",
-    "usage": "本月",
-    "usageOf": "{used} / {limit}",
-    "fairUse": "合理使用：每天最多 {day}，每月最多 {month}。",
-    "manage": "管理订阅",
-    "choosePlan": "选择方案",
-    "signIn": "登录",
-    "signOut": "退出登录",
-    "plan": {
-      "monthly": "月付方案",
-      "yearly": "年付方案",
-      "other": "你的方案"
-    },
-    "status": {
-      "trial": "免费试用，{when}结束",
-      "trialOpen": "免费试用中",
-      "renews": "{plan}，{date}续订",
-      "cancels": "{plan}，{date}到期",
-      "pastDue": "付款失败。请更新你的银行卡信息，以继续听写。",
-      "none": "没有生效的方案。选择一个方案即可开始听写。",
-      "canceled": "你的方案已结束。选择一个方案即可再次听写。",
-      "unknown": "打开你的账户查看方案。"
-    },
-    "scene": {
-      "question": "授权这台电脑？",
-      "thisComputer": "这台电脑",
-      "authorize": "授权",
-      "linked": "电脑已关联"
-    },
-    "trialEnding": {
-      "continues": "你的免费试用{when}结束，之后会自动转为你的方案。无需任何操作。",
-      "stops": "你的免费试用{when}结束，不会自动续订。要继续听写，请重新开启你的方案。"
-    }
-  },
   "local": {
     "title": "在这台电脑上转写",
     "subtitle": "你的声音永远不会离开你的电脑。它可以离线使用，而且免费。",
-    "tradeoff": "转写会使用你电脑的算力：电脑繁忙时可能会变慢，准确度也比 Hablar Cloud 略低。",
+    "tradeoff": "转写会使用你电脑的算力：电脑繁忙时可能会变慢，准确度也比云端转写服务略低。",
     "languagesAll": "所有语言",
     "languagesEuropean": "{n} 种欧洲语言",
     "languagesCount": "{n} 种语言",
@@ -153,15 +104,7 @@
       "subtitle": "Hablar 使用你在以下某个服务上的账户。你可以随时更换。",
       "voice": "你的声音",
       "text": "你的文字",
-      "cloudTitle": "从 Hablar Cloud 开始",
-      "cloudSubtitle": "无需任何设置：登录一次即可听写。你可以随时改用自己的 API 密钥。",
-      "trial": "免费 3 天",
-      "trialThen": "之后每月 €8 或每年 €49（不含税）。",
-      "trialTerms": "需绑定银行卡，可随时取消。",
-      "startTrial": "开始免费试用",
-      "ownKey": "使用我自己的 API 密钥或服务器",
-      "local": "在这台电脑上转写",
-      "useCloud": "改用 Hablar Cloud"
+      "local": "在这台电脑上转写"
     },
     "key": {
       "title": "连接 {provider}",
@@ -179,10 +122,6 @@
       "ready": "Hablar 已准备好听写。",
       "card": "API 密钥",
       "waiting": "等待你的密钥"
-    },
-    "signIn": {
-      "title": "登录 Hablar Cloud",
-      "subtitle": "无需创建密钥：浏览器会打开，你登录后，这台电脑就会关联到你的账户。"
     },
     "permissions": {
       "title": "允许 Hablar 收听和输入",
@@ -297,10 +236,6 @@
     "timeout": "{provider} 响应时间过长。",
     "rejected": "{provider} 返回了错误（{status}）：{message}",
     "invalidResponse": "{provider} 返回了意外的响应。",
-    "signedOut": "这台电脑尚未登录 {provider}。请登录以继续听写。",
-    "subscriptionRequired": "你的 {provider} 方案未生效。请选择一个方案以继续听写。",
-    "fairUseDay": "你已达到 {provider} 今天的合理使用上限。{time} 起可以再次听写。",
-    "fairUseMonth": "你已达到 {provider} 本月的合理使用上限。{date}起可以再次听写。",
     "modelMissing": "在这台电脑上转写所需的模型尚未下载。请下载后再听写。",
     "localFailed": "在这台电脑上转写失败：{detail}",
     "microphone": "无法使用麦克风：{detail}",
@@ -328,10 +263,6 @@
     "timeout": "响应太慢",
     "rejected": "服务出错",
     "invalidResponse": "服务出错",
-    "signedOut": "未登录",
-    "subscriptionRequired": "方案未生效",
-    "fairUseDay": "已达今日上限",
-    "fairUseMonth": "已达本月上限",
     "modelMissing": "模型未下载",
     "localFailed": "转写失败",
     "microphone": "麦克风不可用",
@@ -439,17 +370,7 @@
       "source": "源代码",
       "thanks": "基于 MIT 许可证的免费开源软件。麦克风采集和部分桌面集成功能来自 Handy。在这台电脑上，转写基于 transcribe.cpp，并使用 NVIDIA 与 Moondream 的 Parakeet Ultra（CC BY 4.0）以及 OpenAI 的 Whisper。",
       "log": {
-        "open": "遇到问题？发送日志",
-        "placeholder": "发生了什么？（可选）",
-        "placeholderEmail": "发生了什么？如需回复，请留下你的邮箱地址。",
-        "privacy": "将发送 Hablar 的版本、你的系统信息和技术日志，绝不会包含你的听写内容或 API 密钥。",
-        "replyTo": "我们会通过 {email} 回复你。",
-        "send": "发送",
-        "sending": "正在发送…",
-        "sent": "已发送，谢谢！参考编号：{reference}",
-        "failed": "发送失败。请检查网络连接，或把文件附在邮件中发送至 {email}。",
-        "tooMany": "这一小时内已经发送了多份日志。请稍后再试。",
-        "showFile": "显示文件"
+        "showFile": "显示日志文件"
       }
     },
     "cleanup": {

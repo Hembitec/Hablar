@@ -16,17 +16,14 @@ import { disable, enable, isEnabled } from "@tauri-apps/plugin-autostart";
 import { open } from "@tauri-apps/plugin-dialog";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { useEffect, useState, type ReactNode } from "react";
-import { CloudAccountPanel } from "../components/Cloud";
 import { LocalModelCard, LocalModelSelect } from "../components/LocalModel";
 import { useLocalModels, useSize, type LocalModels } from "../components/useLocalModels";
-import { SendLog } from "../components/SendLog";
 import { ShortcutField } from "../components/ShortcutField";
 import { usePercent, useUpdate, useUpdateError } from "../components/useUpdate";
 import { useProviderForm } from "../components/useProviderForm";
 import { useT } from "../i18n/context";
 import {
   api,
-  CLOUD,
   LOCAL,
   type Cleanup,
   type FoundModel,
@@ -113,14 +110,12 @@ function Transcription() {
   const provider = form.provider;
   if (!provider) return null;
   const custom = provider.id === "custom";
-  // Hablar Cloud has an account instead of a key, and picks its own model.
-  const cloud = provider.id === CLOUD;
   // On this computer: a model to download, no key at all.
   const onLocal = provider.id === LOCAL;
-  // Hablar's own two ways first, then the services that take a key.
+  // On this computer first, then the services that take a key.
   const ordered = [
-    ...providers.filter((p) => p.id === CLOUD || p.id === LOCAL),
-    ...providers.filter((p) => p.id !== CLOUD && p.id !== LOCAL),
+    ...providers.filter((p) => p.id === LOCAL),
+    ...providers.filter((p) => p.id !== LOCAL),
   ];
 
   return (
@@ -158,10 +153,6 @@ function Transcription() {
           <LocalModelField local={local} />
           <ImportedModel local={local} />
         </>
-      ) : cloud ? (
-        <Field label={t("cloud.account")}>
-          <CloudAccountPanel />
-        </Field>
       ) : (
         <Field
           label={t("settings.transcription.apiKey")}
@@ -235,7 +226,7 @@ function Transcription() {
         </div>
       )}
 
-      {!cloud && !onLocal && (
+      {!onLocal && (
         <div className="py-3.5 last:pb-0">
           <Disclosure label={t("settings.transcription.advanced")}>
             <Field label={t("settings.transcription.model")} hint={t("settings.transcription.modelHint")}>
@@ -262,7 +253,7 @@ function Transcription() {
 
 /** The model on this computer: its state, the honest trade-off, and a test once it's here. */
 function LocalModelField({ local }: { local: LocalModels }) {
-  const { t, locale } = useT();
+  const { t } = useT();
   const { settings } = useHablar();
   const [check, setCheck] = useState<TestCheck>({ state: "idle" });
   const [confirming, setConfirming] = useState(false);
@@ -288,7 +279,6 @@ function LocalModelField({ local }: { local: LocalModels }) {
       const text = describeProblem(
         { kind: "transcription", error: error as TranscribeError },
         t("providers.customName"),
-        locale,
       );
       setCheck({ state: "failed", message: t(text.key, text.params) });
     }
@@ -531,7 +521,7 @@ function ImportedModel({ local }: { local: LocalModels }) {
   );
 }
 
-/** The optional cloud language model that tidies each transcript before it is delivered. */
+/** The optional language model that tidies each transcript before it is delivered. */
 function CleanupSection() {
   const { t } = useT();
   const { settings, update } = useHablar();
@@ -820,7 +810,9 @@ function About() {
           {t("settings.about.source")}
           <ArrowUpRight className="size-3.5" />
         </Button>
-        <SendLog />
+        <Button size="sm" onClick={() => api.revealLog()}>
+          {t("settings.about.log.showFile")}
+        </Button>
       </div>
     </Section>
   );

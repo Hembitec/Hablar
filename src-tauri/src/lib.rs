@@ -1,6 +1,5 @@
 mod audio;
 mod cleanup;
-mod cloud;
 mod commands;
 mod diagnostics;
 mod dictation;
@@ -96,8 +95,8 @@ fn rename_legacy(current: &std::path::Path, legacy: &std::path::Path) {
     }
 }
 
-/// Panics reach the log, and so a report to support, as well as stderr; a
-/// panic before the log plugin starts only reaches stderr.
+/// Panics reach the log, as well as stderr; a panic before the log plugin
+/// starts only reaches stderr.
 fn log_panics() {
     let previous = std::panic::take_hook();
     std::panic::set_hook(Box::new(move |info| {
@@ -175,9 +174,6 @@ pub fn run() {
                     }
                 }
             }
-            if cloud::base_url() != cloud::DEFAULT_URL {
-                log::info!("Hablar Cloud at {}", cloud::base_url());
-            }
             migrate_legacy_dirs(&handle);
             let config_dir = app.path().app_config_dir()?;
             let data_dir = app.path().app_data_dir()?;
@@ -242,10 +238,6 @@ pub fn run() {
             commands::save_settings,
             commands::get_providers,
             commands::test_provider,
-            commands::cloud_sign_in_start,
-            commands::cloud_sign_in_poll,
-            commands::cloud_account,
-            commands::cloud_sign_out,
             commands::local_models,
             commands::download_local_model,
             commands::cancel_local_model_download,
@@ -274,7 +266,6 @@ pub fn run() {
             commands::globe_key,
             commands::open_keyboard_settings,
             commands::github_stars,
-            commands::send_diagnostics,
             commands::reveal_log,
             commands::update_status,
             commands::check_for_update,

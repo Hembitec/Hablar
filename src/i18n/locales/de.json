@@ -35,65 +35,16 @@
     "recommended": "Empfohlen",
     "customName": "Eigener Server",
     "localName": "Auf diesem Computer",
-    "cloud": "Ohne Schlüssel, nur anmelden",
     "groq": "Sehr schnell · Gratis-Konto",
     "openai": "Sehr genau · GPT-4o Transcribe",
     "fireworks": "Whisper v3, schnell und günstig",
     "custom": "Dein OpenAI-kompatibler Server",
     "local": "Privat und kostenlos · funktioniert offline"
   },
-  "cloud": {
-    "price": "3 Tage kostenlos, danach 8 € im Monat oder 49 € im Jahr, zzgl. MwSt.",
-    "step1": "Melde dich mit deiner E-Mail-Adresse an",
-    "step2": "Starte deine kostenlose Testphase",
-    "step3": "Gib diesen Computer frei",
-    "start": "Im Browser fortfahren",
-    "checkCode": "Prüfe, ob dein Browser diesen Code anzeigt",
-    "waiting": "Warte auf deine Bestätigung im Browser…",
-    "reopen": "Seite erneut öffnen",
-    "connected": "Angemeldet als {email}",
-    "denied": "Dieser Computer wurde nicht freigegeben. Du kannst es noch einmal versuchen.",
-    "expired": "Der Code ist abgelaufen. Versuch es noch einmal, um einen neuen zu bekommen.",
-    "loading": "Dein Konto wird geladen…",
-    "account": "Konto",
-    "usageToggle": "Nutzung",
-    "usage": "Diesen Monat",
-    "usageOf": "{used} von {limit}",
-    "fairUse": "Faire Nutzung: bis zu {day} am Tag und {month} im Monat.",
-    "manage": "Abo verwalten",
-    "choosePlan": "Abo wählen",
-    "signIn": "Anmelden",
-    "signOut": "Abmelden",
-    "plan": {
-      "monthly": "Monatsabo",
-      "yearly": "Jahresabo",
-      "other": "Dein Abo"
-    },
-    "status": {
-      "trial": "Kostenlose Testphase, endet {when}",
-      "trialOpen": "Kostenlose Testphase",
-      "renews": "{plan}, verlängert sich am {date}",
-      "cancels": "{plan}, endet am {date}",
-      "pastDue": "Die Zahlung ist fehlgeschlagen. Aktualisiere deine Karte, um weiter zu diktieren.",
-      "none": "Kein aktives Abo. Wähle eines, um mit dem Diktieren zu beginnen.",
-      "canceled": "Dein Abo ist beendet. Wähle eines, um wieder zu diktieren.",
-      "unknown": "Öffne dein Konto, um dein Abo zu sehen."
-    },
-    "scene": {
-      "question": "Diesen Computer freigeben?",
-      "thisComputer": "Dieser Computer",
-      "authorize": "Freigeben",
-      "linked": "Computer verbunden"
-    },
-    "trialEnding": {
-      "continues": "Deine kostenlose Testphase endet {when}, danach übernimmt dein Abo. Du musst nichts tun.",
-      "stops": "Deine kostenlose Testphase endet {when} und wird nicht verlängert. Um weiter zu diktieren, aktiviere dein Abo wieder."
-    }
-  },
   "local": {
     "title": "Auf diesem Computer transkribieren",
     "subtitle": "Deine Stimme verlässt nie deinen Computer. Es funktioniert offline und ist kostenlos.",
-    "tradeoff": "Die Transkription nutzt die Leistung deines Computers: Sie kann langsamer sein, wenn er ausgelastet ist, und ist etwas weniger genau als Hablar Cloud.",
+    "tradeoff": "Die Transkription nutzt die Leistung deines Computers: Sie kann langsamer sein, wenn er ausgelastet ist, und ist etwas weniger genau als cloudbasierte Transkriptionsdienste.",
     "languagesAll": "Alle Sprachen",
     "languagesEuropean": "{n} europäische Sprachen",
     "languagesCount": "{n} Sprachen",
@@ -153,15 +104,7 @@
       "subtitle": "Hablar nutzt dein eigenes Konto bei einem dieser Dienste. Du kannst jederzeit wechseln.",
       "voice": "Deine Stimme",
       "text": "Dein Text",
-      "cloudTitle": "Starte mit Hablar Cloud",
-      "cloudSubtitle": "Nichts einzurichten: einmal anmelden und diktieren. Du kannst jederzeit zu deinem eigenen API-Schlüssel wechseln.",
-      "trial": "3 Tage gratis",
-      "trialThen": "Danach 8 € im Monat oder 49 € im Jahr, zzgl. MwSt.",
-      "trialTerms": "Karte erforderlich, jederzeit kündbar.",
-      "startTrial": "Kostenlos testen",
-      "ownKey": "Eigenen API-Schlüssel oder Server nutzen",
-      "local": "Auf diesem Computer transkribieren",
-      "useCloud": "Lieber Hablar Cloud nutzen"
+      "local": "Auf diesem Computer transkribieren"
     },
     "key": {
       "title": "{provider} verbinden",
@@ -179,10 +122,6 @@
       "ready": "Hablar ist bereit zum Diktieren.",
       "card": "API-Schlüssel",
       "waiting": "Warte auf deinen Schlüssel"
-    },
-    "signIn": {
-      "title": "Bei Hablar Cloud anmelden",
-      "subtitle": "Kein Schlüssel nötig: Dein Browser öffnet sich, du meldest dich an, und dieser Computer wird mit deinem Konto verbunden."
     },
     "permissions": {
       "title": "Lass Hablar hören und tippen",
@@ -297,10 +236,6 @@
     "timeout": "{provider} hat zu lange für die Antwort gebraucht.",
     "rejected": "{provider} hat einen Fehler gemeldet ({status}): {message}",
     "invalidResponse": "{provider} hat eine unerwartete Antwort geschickt.",
-    "signedOut": "Dieser Computer ist nicht bei {provider} angemeldet. Melde dich an, um weiter zu diktieren.",
-    "subscriptionRequired": "Dein Abo für {provider} ist nicht aktiv. Wähle ein Abo, um weiter zu diktieren.",
-    "fairUseDay": "Du hast das Tageslimit für faire Nutzung bei {provider} erreicht. Ab {time} Uhr kannst du wieder diktieren.",
-    "fairUseMonth": "Du hast das Monatslimit für faire Nutzung bei {provider} erreicht. Ab dem {date} kannst du wieder diktieren.",
     "modelMissing": "Das Modell, das auf diesem Computer transkribiert, ist noch nicht heruntergeladen. Lade es herunter, um zu diktieren.",
     "localFailed": "Die Transkription auf diesem Computer ist fehlgeschlagen: {detail}",
     "microphone": "Das Mikrofon ließ sich nicht verwenden: {detail}",
@@ -328,10 +263,6 @@
     "timeout": "Antwort zu langsam",
     "rejected": "Fehler beim Dienst",
     "invalidResponse": "Fehler beim Dienst",
-    "signedOut": "Nicht angemeldet",
-    "subscriptionRequired": "Abo inaktiv",
-    "fairUseDay": "Tageslimit erreicht",
-    "fairUseMonth": "Monatslimit erreicht",
     "modelMissing": "Modell nicht heruntergeladen",
     "localFailed": "Transkription fehlgeschlagen",
     "microphone": "Mikrofon nicht verfügbar",
@@ -439,17 +370,7 @@
       "source": "Quellcode",
       "thanks": "Kostenlos und Open Source unter der MIT-Lizenz. Die Mikrofonaufnahme und Teile der Desktop-Integration stammen aus Handy. Auf diesem Computer basiert die Transkription auf transcribe.cpp, mit Parakeet Ultra von NVIDIA und Moondream (CC BY 4.0) sowie Whisper von OpenAI.",
       "log": {
-        "open": "Ein Problem? Protokoll senden",
-        "placeholder": "Was ist passiert? (optional)",
-        "placeholderEmail": "Was ist passiert? Gib deine E-Mail-Adresse an, wenn du eine Antwort möchtest.",
-        "privacy": "Sendet die Version von Hablar, Angaben zu deinem System und das technische Protokoll. Nie deine Diktate oder Schlüssel.",
-        "replyTo": "Unsere Antwort geht an {email}.",
-        "send": "Senden",
-        "sending": "Wird gesendet…",
-        "sent": "Gesendet, danke. Referenz: {reference}.",
-        "failed": "Senden fehlgeschlagen. Prüfe deine Verbindung oder hänge die Datei an eine E-Mail an {email}.",
-        "tooMany": "In dieser Stunde wurden schon mehrere Protokolle gesendet. Versuch es später noch mal.",
-        "showFile": "Datei anzeigen"
+        "showFile": "Protokolldatei anzeigen"
       }
     },
     "cleanup": {

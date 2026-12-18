@@ -1,6 +1,6 @@
 //! Dictations that couldn't be sent, kept on this computer until they are.
-//! Hablar transcribes in the cloud only: without this, a dropped network or
-//! quitting Hablar would lose minutes of speech.
+//! Without this, a dropped network, a service failure or quitting Hablar
+//! would lose minutes of speech.
 //!
 //! Each one is two files under `<app data>/pending/`, readable by the user
 //! only: its speech as WAV, and a few facts in JSON (when, how long, why it

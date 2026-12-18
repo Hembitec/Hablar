@@ -1,4 +1,4 @@
-import { CloudOff, RotateCw, Trash2 } from "lucide-react";
+import { RotateCw, Trash2, WifiOff } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useT } from "../i18n/context";
 import { api, type Unsent } from "../lib/api";
@@ -66,12 +66,11 @@ function Row({
   const reason = describeProblem(
     { kind: "transcription", error: unsent.error },
     t("providers.customName"),
-    locale,
   );
 
   return (
     <div className="flex items-center gap-3.5 px-4 py-3">
-      <IconTile icon={CloudOff} size="sm" />
+      <IconTile icon={WifiOff} size="sm" />
       <div className="min-w-0 flex-1">
         <p className="text-[13.5px] text-text-2">
           {t("history.unsent.row", { ago: ago(unsent.id, now, locale), length: clock(unsent.durationMs) })}

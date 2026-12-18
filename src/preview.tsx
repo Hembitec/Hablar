@@ -13,11 +13,6 @@ const params = new URLSearchParams(location.search);
 const view = params.get("view") ?? "main";
 const onboarded = params.get("onboarded") === "1";
 const platform = params.get("platform") ?? "macos";
-// Hablar Cloud: `cloud=signed-out|trial|active|canceling|past-due|inactive|canceled|offline`
-// (`signed-in` is `active`) picks it as the service, in that state.
-// `signin=wait|approve|deny|expire` decides how a sign-in ends (default: approve).
-const cloudMode = params.get("cloud");
-const signInMode = params.get("signin") ?? "approve";
 // On this computer: `local=missing|downloading|ready|failed` picks it as the
 // service (once onboarded) with its model in that state; `localModel=whisper`
 // uses Whisper instead of the recommended one; `localError=offline|disk|checksum|other`
@@ -28,13 +23,11 @@ const localMode = params.get("local");
 
 let settings: Record<string, unknown> & { apiKeys: Record<string, string>; provider: string } = {
   onboarded,
-  // A first launch suggests Hablar Cloud; an existing setup keeps Groq here.
-  provider: cloudMode || !onboarded ? "cloud" : localMode ? "local" : "groq",
+  // A first launch suggests Groq; an existing setup may be on this computer.
+  provider: onboarded && localMode ? "local" : "groq",
   apiKeys: {
     ...(onboarded || params.get("key") ? { groq: "gsk_demo" } : {}),
-    ...(cloudMode && cloudMode !== "signed-out" ? { cloud: "pc_demo" } : {}),
   },
-  providerBeforeCloud: cloudMode ? "groq" : null,
   models: params.get("localModel") === "whisper" ? { local: "whisper-large-v3-turbo" } : {},
   customBaseUrl: "http://localhost:8000/v1",
   language: params.get("lang") ?? "fr",
@@ -163,63 +156,11 @@ const HISTORY = (SAMPLES[params.get("lang") ?? "fr"] ?? FRENCH).map((text, i) =>
   durationMs: 1800 + ((i * 1371) % 5000),
   provider: "Groq",
 }));
-const DAY = 86_400_000;
-const at = (days: number) => new Date(now + days * DAY).toISOString();
-const usage = (monthHours: number, dayHours = 0.4) => ({
-  daySeconds: dayHours * 3600,
-  monthSeconds: monthHours * 3600,
-  dayLimitSeconds: 14_400,
-  monthLimitSeconds: 144_000,
-});
-const trialDays = Number(params.get("trialDays") ?? 2.4);
-const MANAGE_URL = "https://cloud.hablar.synapsr.io/account";
-const account = (mode: string | null) => {
-  const base = {
-    email: params.get("email") ?? "camille@example.com",
-    status: "active",
-    plan: "monthly",
-    trialEndsAt: null as string | null,
-    renewsAt: at(18) as string | null,
-    cancelAtPeriodEnd: false,
-    usage: usage(12),
-    manageUrl: MANAGE_URL,
-  };
-  switch (mode) {
-    case "active":
-    case "signed-in":
-      return base;
-    case "canceling":
-      return { ...base, plan: "yearly", renewsAt: at(140), cancelAtPeriodEnd: true, usage: usage(36.5) };
-    case "past-due":
-      return { ...base, status: "past_due", usage: usage(21) };
-    case "inactive":
-      return { ...base, status: "none", plan: null, renewsAt: null, usage: usage(0, 0) };
-    case "canceled":
-      return { ...base, status: "canceled", renewsAt: null, usage: usage(0, 0) };
-    default:
-      // `trialDays=0.4` brings the end near (Home then says so); `canceling=1` stops it there.
-      return {
-        ...base,
-        status: "trialing",
-        trialEndsAt: at(trialDays),
-        renewsAt: at(trialDays),
-        cancelAtPeriodEnd: params.get("canceling") === "1",
-        usage: usage(3.2),
-      };
-  }
-};
-const CLOUD_ERRORS: Record<string, object> = {
-  subscription: { kind: "subscriptionRequired", provider: "Hablar Cloud", manageUrl: MANAGE_URL },
-  fairday: { kind: "fairUseDay", provider: "Hablar Cloud" },
-  fairmonth: { kind: "fairUseMonth", provider: "Hablar Cloud" },
-  signedout: { kind: "signedOut", provider: "Hablar Cloud" },
-};
 // Transcribing on this computer: `problem=modelMissing` or `problem=localFailed`.
-const LOCAL_ERRORS: Record<string, object> = {
+const PROBLEM_ERRORS: Record<string, object> = {
   modelMissing: { kind: "modelMissing", provider: "Hablar (local)" },
   localFailed: { kind: "localFailed", provider: "Hablar (local)", detail: "the model couldn't be loaded" },
 };
-Object.assign(CLOUD_ERRORS, LOCAL_ERRORS);
 // The models that transcribe on this computer, and their downloads.
 const PARAKEET_LANGUAGES = "en de fr es it pt ru uk hr sl lv lt et fi sv da nl pl cs sk hu ro bg el mt".split(" ");
 type LocalState =
@@ -337,9 +278,9 @@ const MICROPHONE_PROBLEMS: Record<string, object> = {
   nosound: { kind: "noSound" },
   micdenied: { kind: "microphoneDenied" },
 };
-// `problem=1` (offline), a Hablar Cloud one (`subscription`, `fairday`,
-// `fairmonth`, `signedout`), a microphone one (`nosound`, `micdenied`), or
-// `key`: a key alone waiting for Accessibility.
+// `problem=1` (offline), a local model one (`modelMissing`, `localFailed`),
+// a microphone one (`nosound`, `micdenied`), or `key`: a key alone waiting
+// for Accessibility.
 const problemParam = params.get("problem");
 const problem =
   problemParam === "key"
@@ -349,7 +290,7 @@ const problem =
       : problemParam
         ? {
             kind: "transcription",
-            error: CLOUD_ERRORS[problemParam] ?? { kind: "offline", provider: "Groq" },
+            error: PROBLEM_ERRORS[problemParam] ?? { kind: "offline", provider: "Groq" },
           }
         : null;
 // `mic=denied` (or `notDetermined`, `unknown`): what the privacy settings say
@@ -391,10 +332,6 @@ const UPDATE_STATES: Record<string, object> = {
   disabled: { state: "disabled" },
 };
 const updateMode = params.get("update");
-// `log=offline|tooMany|failed` makes sending the log to support fail that way.
-const logMode = params.get("log");
-let polls = 0;
-const settingsChanged = () => setTimeout(() => emit("hablar://settings", settings), 0);
 
 mockWindows(view === "overlay" ? "overlay" : "main");
 mockIPC(
@@ -405,59 +342,11 @@ mockIPC(
         return { platform, version: "0.1.0" };
       case "get_settings":
         return settings;
-      case "save_settings": {
-        // As in the backend, the window never writes the Hablar Cloud token.
-        const next = a.settings as typeof settings;
-        const apiKeys = { ...next.apiKeys };
-        delete apiKeys.cloud;
-        if (settings.apiKeys.cloud) apiKeys.cloud = settings.apiKeys.cloud;
-        settings = { ...next, apiKeys };
+      case "save_settings":
+        settings = a.settings as typeof settings;
         return settings;
-      }
-      case "cloud_sign_in_start":
-        polls = 0;
-        return new Promise((resolve) =>
-          setTimeout(
-            () =>
-              resolve({
-                deviceCode: "dc_preview",
-                userCode: "K7PM-Q2XW",
-                verificationUrl: "https://cloud.hablar.synapsr.io/link?code=K7PM-Q2XW",
-                expiresIn: 600,
-                interval: 2,
-                deviceName: "MacBook Pro",
-              }),
-            500,
-          ),
-        );
-      case "cloud_sign_in_poll":
-        polls += 1;
-        if (signInMode === "wait" || polls < 2) return { status: "pending" };
-        if (signInMode === "deny") return { status: "denied" };
-        if (signInMode === "expire") return { status: "expired" };
-        settings = { ...settings, provider: "cloud", apiKeys: { ...settings.apiKeys, cloud: "pc_demo" } };
-        settingsChanged();
-        return { status: "approved", account: account(cloudMode === "signed-out" ? null : cloudMode) };
-      case "cloud_account":
-        if (!settings.apiKeys.cloud) return null;
-        if (cloudMode === "offline") {
-          return new Promise((_, reject) =>
-            setTimeout(() => reject({ kind: "offline", provider: "Hablar Cloud" }), 400),
-          );
-        }
-        return new Promise((resolve) =>
-          setTimeout(() => resolve(account(cloudMode === "signed-out" ? null : cloudMode)), 250),
-        );
-      case "cloud_sign_out": {
-        const apiKeys = { ...settings.apiKeys };
-        delete apiKeys.cloud;
-        settings = { ...settings, apiKeys, provider: (settings.providerBeforeCloud as string) ?? "groq" };
-        settingsChanged();
-        return settings;
-      }
       case "get_providers":
         return [
-          { id: "cloud", label: "Hablar Cloud", baseUrl: "https://cloud.hablar.synapsr.io/v1", defaultModel: "whisper-large-v3-turbo", models: [], requiresApiKey: true, apiKeyUrl: null },
           { id: "groq", label: "Groq", baseUrl: "", defaultModel: "whisper-large-v3-turbo", models: ["whisper-large-v3-turbo", "whisper-large-v3"], requiresApiKey: true, apiKeyUrl: "https://console.groq.com/keys" },
           { id: "openai", label: "OpenAI", baseUrl: "", defaultModel: "gpt-4o-mini-transcribe", models: ["gpt-4o-mini-transcribe", "gpt-4o-transcribe", "whisper-1"], requiresApiKey: true, apiKeyUrl: "https://platform.openai.com/api-keys" },
           { id: "fireworks", label: "Fireworks", baseUrl: "", defaultModel: "whisper-v3-turbo", models: ["whisper-v3-turbo", "whisper-v3"], requiresApiKey: true, apiKeyUrl: "https://app.fireworks.ai" },
@@ -590,10 +479,6 @@ mockIPC(
         }, 250);
         return null;
       }
-      case "send_diagnostics":
-        return new Promise((resolve, reject) =>
-          setTimeout(() => (logMode ? reject(logMode) : resolve("PRL-7K2M9Q")), 900),
-        );
       case "reveal_log":
         return null;
       case "github_stars":
@@ -636,10 +521,10 @@ if (view === "overlay") {
   createRoot(document.getElementById("root")!).render(<Overlay />);
   const phase = params.get("phase") ?? "recording";
   setTimeout(async () => {
-    // `error=subscription|fairday|fairmonth|signedout` shows a Hablar Cloud
-    // problem, `error=nosound|micdenied` a microphone one.
+    // `error=modelMissing|localFailed` shows a local model problem,
+    // `error=nosound|micdenied` a microphone one.
     const errorParam = params.get("error") ?? "";
-    const error = CLOUD_ERRORS[errorParam] ?? { kind: "unauthorized", provider: "Groq" };
+    const error = PROBLEM_ERRORS[errorParam] ?? { kind: "unauthorized", provider: "Groq" };
     const shown = MICROPHONE_PROBLEMS[errorParam] ?? { kind: "transcription", error };
     await emit("hablar://overlay", { phase, sounds: false, problem: phase === "error" ? shown : null });
     // `hint=escapeAgain` shows what a first Esc says; `hint=noSound`, what a

@@ -35,65 +35,16 @@
     "recommended": "추천",
     "customName": "내 서버",
     "localName": "이 컴퓨터에서",
-    "cloud": "API 키 없이 로그인하고 받아쓰기",
     "groq": "아주 빠름 · 무료 가입",
     "openai": "아주 정확함 · GPT-4o Transcribe",
     "fireworks": "빠르고 저렴한 Whisper v3",
     "custom": "OpenAI 호환 내 서버",
     "local": "비공개, 무료 · 오프라인에서도 작동"
   },
-  "cloud": {
-    "price": "3일 무료, 이후 월 €8 또는 연 €49(부가세 별도)예요.",
-    "step1": "이메일 주소로 로그인하세요",
-    "step2": "무료 체험을 시작하세요",
-    "step3": "이 컴퓨터를 승인하세요",
-    "start": "브라우저에서 계속하기",
-    "checkCode": "브라우저에 이 코드가 표시되는지 확인하세요",
-    "waiting": "브라우저에서 승인하기를 기다리는 중…",
-    "reopen": "페이지 다시 열기",
-    "connected": "{email} 계정으로 연결됨",
-    "denied": "이 컴퓨터가 승인되지 않았어요. 다시 시도할 수 있어요.",
-    "expired": "코드가 만료됐어요. 다시 시도하면 새 코드를 받을 수 있어요.",
-    "loading": "계정을 불러오는 중…",
-    "account": "계정",
-    "usageToggle": "사용량",
-    "usage": "이번 달",
-    "usageOf": "{used} / {limit}",
-    "fairUse": "공정 사용: 하루 최대 {day}, 한 달 최대 {month}.",
-    "manage": "구독 관리",
-    "choosePlan": "요금제 선택",
-    "signIn": "로그인",
-    "signOut": "로그아웃",
-    "plan": {
-      "monthly": "월간 요금제",
-      "yearly": "연간 요금제",
-      "other": "내 요금제"
-    },
-    "status": {
-      "trial": "무료 체험, {when} 종료",
-      "trialOpen": "무료 체험 중",
-      "renews": "{plan}, {date}에 갱신",
-      "cancels": "{plan}, {date}에 종료",
-      "pastDue": "결제에 실패했어요. 계속 받아쓰려면 카드 정보를 업데이트하세요.",
-      "none": "활성 요금제가 없어요. 받아쓰기를 시작하려면 요금제를 고르세요.",
-      "canceled": "요금제가 종료됐어요. 다시 받아쓰려면 요금제를 고르세요.",
-      "unknown": "계정을 열어 요금제를 확인하세요."
-    },
-    "scene": {
-      "question": "이 컴퓨터를 승인할까요?",
-      "thisComputer": "이 컴퓨터",
-      "authorize": "승인",
-      "linked": "컴퓨터 연결됨"
-    },
-    "trialEnding": {
-      "continues": "무료 체험이 {when} 끝나면 요금제가 자동으로 시작돼요. 따로 할 일은 없어요.",
-      "stops": "무료 체험이 {when} 끝나고 갱신되지 않아요. 계속 받아쓰려면 요금제를 다시 활성화하세요."
-    }
-  },
   "local": {
     "title": "이 컴퓨터에서 음성 인식하기",
     "subtitle": "목소리가 컴퓨터 밖으로 나가지 않아요. 오프라인에서도 작동하고, 무료예요.",
-    "tradeoff": "음성 인식에 컴퓨터의 성능을 사용해요. 컴퓨터가 바쁠 때는 느려질 수 있고, Hablar Cloud보다 정확도가 조금 낮아요.",
+    "tradeoff": "음성 인식에 컴퓨터의 성능을 사용해요. 컴퓨터가 바쁠 때는 느려질 수 있고, 클라우드 기반 음성 인식 서비스보다 정확도가 조금 낮아요.",
     "languagesAll": "모든 언어",
     "languagesEuropean": "유럽 언어 {n}개",
     "languagesCount": "언어 {n}개",
@@ -153,15 +104,7 @@
       "subtitle": "Hablar는 이 서비스 중 하나에 있는 내 계정으로 작동해요. 언제든 바꿀 수 있어요.",
       "voice": "내 목소리",
       "text": "내 글",
-      "cloudTitle": "Hablar Cloud로 시작하기",
-      "cloudSubtitle": "설정할 것이 없어요. 한 번 로그인하면 바로 받아쓸 수 있어요. 언제든 내 API 키로 바꿀 수 있어요.",
-      "trial": "3일 무료",
-      "trialThen": "이후 월 €8 또는 연 €49(부가세 별도).",
-      "trialTerms": "카드 등록이 필요해요. 언제든 해지할 수 있어요.",
-      "startTrial": "무료 체험 시작하기",
-      "ownKey": "내 API 키나 서버 사용하기",
-      "local": "이 컴퓨터에서 음성 인식하기",
-      "useCloud": "대신 Hablar Cloud 사용하기"
+      "local": "이 컴퓨터에서 음성 인식하기"
     },
     "key": {
       "title": "{provider} 연결",
@@ -179,10 +122,6 @@
       "ready": "Hablar로 받아쓸 준비가 됐어요.",
       "card": "API 키",
       "waiting": "키를 기다리는 중"
-    },
-    "signIn": {
-      "title": "Hablar Cloud에 로그인",
-      "subtitle": "키를 만들 필요가 없어요. 브라우저가 열리면 로그인하세요. 이 컴퓨터가 내 계정에 연결돼요."
     },
     "permissions": {
       "title": "Hablar가 듣고 입력하도록 허용하세요",
@@ -297,10 +236,6 @@
     "timeout": "{provider}의 응답이 너무 오래 걸렸어요.",
     "rejected": "{provider}에서 오류를 보냈어요({status}): {message}",
     "invalidResponse": "{provider}에서 예상치 못한 응답을 보냈어요.",
-    "signedOut": "이 컴퓨터는 {provider}에 로그인되어 있지 않아요. 계속 받아쓰려면 로그인하세요.",
-    "subscriptionRequired": "{provider} 요금제가 활성 상태가 아니에요. 계속 받아쓰려면 요금제를 고르세요.",
-    "fairUseDay": "오늘 {provider} 공정 사용 한도에 도달했어요. {time}부터 다시 받아쓸 수 있어요.",
-    "fairUseMonth": "이번 달 {provider} 공정 사용 한도에 도달했어요. {date}부터 다시 받아쓸 수 있어요.",
     "modelMissing": "이 컴퓨터에서 음성을 인식하는 모델이 아직 다운로드되지 않았어요. 받아쓰려면 다운로드하세요.",
     "localFailed": "이 컴퓨터에서 음성 인식에 실패했어요: {detail}",
     "microphone": "마이크를 사용할 수 없어요: {detail}",
@@ -328,10 +263,6 @@
     "timeout": "응답이 너무 느림",
     "rejected": "서비스 오류",
     "invalidResponse": "서비스 오류",
-    "signedOut": "로그인 안 됨",
-    "subscriptionRequired": "요금제 비활성",
-    "fairUseDay": "오늘 한도 도달",
-    "fairUseMonth": "이번 달 한도 도달",
     "modelMissing": "모델 다운로드 안 됨",
     "localFailed": "음성 인식 실패",
     "microphone": "마이크 사용 불가",
@@ -439,17 +370,7 @@
       "source": "소스 코드",
       "thanks": "MIT 라이선스로 공개된 무료 오픈 소스 소프트웨어예요. 마이크 입력과 데스크톱 연동의 일부는 Handy에서 가져왔어요. 이 컴퓨터에서의 음성 인식은 transcribe.cpp를 기반으로 하며, NVIDIA와 Moondream의 Parakeet Ultra(CC BY 4.0)와 OpenAI의 Whisper를 사용해요.",
       "log": {
-        "open": "문제가 있나요? 로그 보내기",
-        "placeholder": "무슨 일이 있었나요? (선택 사항)",
-        "placeholderEmail": "무슨 일이 있었나요? 답변을 받으려면 이메일 주소도 적어 주세요.",
-        "privacy": "Hablar 버전, 시스템 정보, 기술 로그를 보내요. 받아쓴 내용이나 API 키는 절대 보내지 않아요.",
-        "replyTo": "{email} 주소로 답변해 드릴게요.",
-        "send": "보내기",
-        "sending": "보내는 중…",
-        "sent": "보냈어요, 고마워요. 접수 번호: {reference}",
-        "failed": "보내지 못했어요. 인터넷 연결을 확인하거나, 파일을 이메일에 첨부해 {email} 주소로 보내 주세요.",
-        "tooMany": "최근 1시간 동안 이미 로그를 여러 번 보냈어요. 나중에 다시 시도하세요.",
-        "showFile": "파일 보기"
+        "showFile": "로그 파일 보기"
       }
     },
     "cleanup": {

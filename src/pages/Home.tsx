@@ -1,9 +1,7 @@
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ArrowRight, ArrowUpRight, Download, Gauge, RotateCw, Timer, Type } from "lucide-react";
-import { PlanButton } from "../components/Cloud";
 import { LocalBanner } from "../components/LocalModel";
 import { useLocalModels, useSize, type LocalModels } from "../components/useLocalModels";
-import { TrialBanner } from "../components/TrialBanner";
 import { usePercent, useUpdate, useUpdateError } from "../components/useUpdate";
 import { requestAccessibilityPermission } from "tauri-plugin-macos-permissions-api";
 import { joinSentences } from "../i18n";
@@ -40,7 +38,6 @@ export function Home({
       <Problems openSettings={openSettings} local={local} />
       <LocalBanner local={local} />
       <UpdateBanner />
-      <TrialBanner />
       <Stats />
       <Recent openHistory={openHistory} />
     </div>
@@ -136,11 +133,9 @@ function ProblemBanner({
   openSettings: () => void;
   local: LocalModels;
 }) {
-  const { t, locale } = useT();
-  const { info, cloud } = useHablar();
-  const problem = describeProblem(shown, t("providers.customName"), locale);
-  // The account knows the plan page best; the error knows it too.
-  const manageUrl = problem.manageUrl && (cloud.account?.manageUrl ?? problem.manageUrl);
+  const { t } = useT();
+  const { info } = useHablar();
+  const problem = describeProblem(shown, t("providers.customName"));
   // Linux has no microphone privacy settings to open.
   const microphoneSettings = problem.needsMicrophone && info.platform !== "linux";
   const size = useSize();
@@ -161,14 +156,6 @@ function ProblemBanner({
             <Button size="sm" variant="primary" onClick={() => api.retryDictation()}>
               <RotateCw className="size-3.5" />
               {t("problems.retry")}
-            </Button>
-          )}
-          {manageUrl && (
-            <PlanButton quiet={canRetry} account={{ status: cloud.account?.status ?? "none", manageUrl }} />
-          )}
-          {problem.needsSignIn && (
-            <Button size="sm" onClick={openSettings}>
-              {t("cloud.signIn")}
             </Button>
           )}
           {problem.needsSettings && (

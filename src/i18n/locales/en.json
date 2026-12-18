@@ -35,65 +35,16 @@
     "recommended": "Recommended",
     "customName": "Your server",
     "localName": "On this computer",
-    "cloud": "No API key: sign in and dictate",
     "groq": "Very fast · free sign-up",
     "openai": "Very accurate · GPT-4o Transcribe",
     "fireworks": "Fast and affordable Whisper v3",
     "custom": "Your OpenAI-compatible server",
     "local": "Private and free · works offline"
   },
-  "cloud": {
-    "price": "Free for 3 days, then €8 a month or €49 a year, excluding VAT.",
-    "step1": "Sign in with your email address",
-    "step2": "Start your free trial",
-    "step3": "Authorize this computer",
-    "start": "Continue in the browser",
-    "checkCode": "Check that your browser shows this code",
-    "waiting": "Waiting for your approval in the browser…",
-    "reopen": "Open the page again",
-    "connected": "Connected as {email}",
-    "denied": "This computer wasn't authorized. You can try again.",
-    "expired": "The code has expired. Try again to get a new one.",
-    "loading": "Loading your account…",
-    "account": "Account",
-    "usageToggle": "Usage",
-    "usage": "This month",
-    "usageOf": "{used} of {limit}",
-    "fairUse": "Fair use: up to {day} a day and {month} a month.",
-    "manage": "Manage subscription",
-    "choosePlan": "Choose a plan",
-    "signIn": "Sign in",
-    "signOut": "Sign out",
-    "plan": {
-      "monthly": "Monthly plan",
-      "yearly": "Yearly plan",
-      "other": "Your plan"
-    },
-    "status": {
-      "trial": "Free trial, ends {when}",
-      "trialOpen": "Free trial",
-      "renews": "{plan}, renews on {date}",
-      "cancels": "{plan}, ends on {date}",
-      "pastDue": "Payment failed. Update your card to keep dictating.",
-      "none": "No active plan. Choose one to start dictating.",
-      "canceled": "Your plan has ended. Choose one to dictate again.",
-      "unknown": "Open your account to see your plan."
-    },
-    "scene": {
-      "question": "Authorize this computer?",
-      "thisComputer": "This computer",
-      "authorize": "Authorize",
-      "linked": "Computer linked"
-    },
-    "trialEnding": {
-      "continues": "Your free trial ends {when}, then your plan takes over. Nothing to do.",
-      "stops": "Your free trial ends {when} and won't renew. To keep dictating, turn your plan back on."
-    }
-  },
   "local": {
     "title": "Transcribe on this computer",
     "subtitle": "Your voice never leaves your computer. It works offline, and it's free.",
-    "tradeoff": "Transcription uses your computer's power: it can be slower while the computer is busy, and it's a little less accurate than Hablar Cloud.",
+    "tradeoff": "Transcription uses your computer's power: it can be slower while the computer is busy, and it's a little less accurate than cloud transcription services.",
     "languagesAll": "All languages",
     "languagesEuropean": "{n} European languages",
     "languagesCount": "{n} languages",
@@ -153,15 +104,7 @@
       "subtitle": "Hablar works with your own account at one of these services. You can switch at any time.",
       "voice": "Your voice",
       "text": "Your text",
-      "cloudTitle": "Start with Hablar Cloud",
-      "cloudSubtitle": "Nothing to set up: sign in once and dictate. You can switch to your own API key at any time.",
-      "trial": "3 days free",
-      "trialThen": "Then €8 a month or €49 a year, excl. VAT.",
-      "trialTerms": "Card required, cancel anytime.",
-      "startTrial": "Start my free trial",
-      "ownKey": "Use my own API key or server",
-      "local": "Transcribe on this computer",
-      "useCloud": "Use Hablar Cloud instead"
+      "local": "Transcribe on this computer"
     },
     "key": {
       "title": "Connect {provider}",
@@ -179,10 +122,6 @@
       "ready": "Hablar is ready to dictate.",
       "card": "API key",
       "waiting": "Waiting for your key"
-    },
-    "signIn": {
-      "title": "Sign in to Hablar Cloud",
-      "subtitle": "No key to create: your browser opens, you sign in, and this computer is linked to your account."
     },
     "permissions": {
       "title": "Let Hablar hear and type",
@@ -297,10 +236,6 @@
     "timeout": "{provider} took too long to answer.",
     "rejected": "{provider} returned an error ({status}): {message}",
     "invalidResponse": "{provider} sent an unexpected answer.",
-    "signedOut": "This computer isn't signed in to {provider}. Sign in to keep dictating.",
-    "subscriptionRequired": "Your {provider} plan isn't active. Choose a plan to keep dictating.",
-    "fairUseDay": "You've reached today's fair use limit for {provider}. You can dictate again from {time}.",
-    "fairUseMonth": "You've reached this month's fair use limit for {provider}. You can dictate again from {date}.",
     "modelMissing": "The model that transcribes on this computer isn't downloaded yet. Download it to dictate.",
     "localFailed": "Transcription on this computer failed: {detail}",
     "microphone": "The microphone couldn't be used: {detail}",
@@ -328,10 +263,6 @@
     "timeout": "Too slow to answer",
     "rejected": "Service error",
     "invalidResponse": "Service error",
-    "signedOut": "Not signed in",
-    "subscriptionRequired": "Plan inactive",
-    "fairUseDay": "Daily limit reached",
-    "fairUseMonth": "Monthly limit reached",
     "modelMissing": "Model not downloaded",
     "localFailed": "Transcription failed",
     "microphone": "Microphone unavailable",
@@ -439,17 +370,7 @@
       "source": "Source code",
       "thanks": "Free and open source under the MIT licence. Microphone capture and parts of the desktop integration come from Handy. On this computer, transcription runs on transcribe.cpp, with Parakeet Ultra by NVIDIA and Moondream (CC BY 4.0) and Whisper by OpenAI.",
       "log": {
-        "open": "Something wrong? Send the log",
-        "placeholder": "What happened? (optional)",
-        "placeholderEmail": "What happened? Add your email if you'd like an answer.",
-        "privacy": "Sends Hablar's version, your system and its technical log. Never your dictations or keys.",
-        "replyTo": "We'll answer at {email}.",
-        "send": "Send",
-        "sending": "Sending…",
-        "sent": "Sent, thank you. Reference {reference}.",
-        "failed": "Couldn't send it. Check your connection, or attach the file to an email to {email}.",
-        "tooMany": "Several logs were sent this hour already. Try again later.",
-        "showFile": "Show the file"
+        "showFile": "Show log file"
       }
     },
     "cleanup": {

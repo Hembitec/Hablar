@@ -16,13 +16,6 @@ const problems: Problem[] = [
     error: { kind: "rejected", provider: "Groq", status: 400, message: "bad" },
   },
   { kind: "transcription", error: { kind: "invalidResponse", provider: "Groq" } },
-  { kind: "transcription", error: { kind: "signedOut", provider: "Hablar Cloud" } },
-  {
-    kind: "transcription",
-    error: { kind: "subscriptionRequired", provider: "Hablar Cloud", manageUrl: "https://cloud.hablar.synapsr.io/account" },
-  },
-  { kind: "transcription", error: { kind: "fairUseDay", provider: "Hablar Cloud" } },
-  { kind: "transcription", error: { kind: "fairUseMonth", provider: "Hablar Cloud" } },
   { kind: "transcription", error: { kind: "modelMissing", provider: "Hablar (local)" } },
   { kind: "transcription", error: { kind: "localFailed", provider: "Hablar (local)", detail: "out of memory" } },
   { kind: "microphone", detail: "gone" },
@@ -40,7 +33,7 @@ describe("describeProblem", () => {
   it("has a translated sentence and pill text for every problem", () => {
     for (const problem of problems) {
       for (const { code: locale } of LOCALES) {
-        const { key, short, params } = describeProblem(problem, undefined, locale);
+        const { key, short, params } = describeProblem(problem);
         expect(translate(locale, key, params)).not.toBe(key);
         expect(translate(locale, short)).not.toBe(short);
         expect(translate(locale, key, params)).not.toMatch(/\{\w+\}/);
@@ -59,23 +52,12 @@ describe("describeProblem", () => {
     expect(describeProblem(problems[5]).needsSettings).toBe(false);
   });
 
-  it("offers the fix for Hablar Cloud problems", () => {
-    const signedOut = describeProblem(problems[9]);
-    expect(signedOut.needsSignIn).toBe(true);
-    expect(signedOut.short).toBe("overlay.signedOut");
-    const plan = describeProblem(problems[10]);
-    expect(plan.manageUrl).toBe("https://cloud.hablar.synapsr.io/account");
-    expect(plan.needsSettings).toBe(false);
-    expect(describeProblem(problems[11]).params.time).toBeTruthy();
-    expect(describeProblem(problems[12]).params.date).toBeTruthy();
-  });
-
   it("asks for the model when transcribing on this computer", () => {
-    const missing = describeProblem(problems[13]);
+    const missing = describeProblem(problems[9]);
     expect(missing.needsModel).toBe(true);
     expect(missing.needsSettings).toBe(true);
     expect(missing.short).toBe("overlay.modelMissing");
-    const failed = describeProblem(problems[14]);
+    const failed = describeProblem(problems[10]);
     expect(failed.params.detail).toBe("out of memory");
     expect(failed.needsModel).toBe(false);
   });

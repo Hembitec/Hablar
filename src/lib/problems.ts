@@ -1,6 +1,5 @@
 import type { Params } from "../i18n";
 import type { Problem } from "./api";
-import { formatDay, formatTime, nextUtcDay, nextUtcMonth } from "./cloud";
 import { isSingleKey } from "./shortcut";
 
 export interface ProblemText {
@@ -14,12 +13,8 @@ export interface ProblemText {
   needsAccessibility: boolean;
   /** Fixing it may mean the system's microphone privacy settings. */
   needsMicrophone: boolean;
-  /** Fixing it means signing in to Hablar Cloud again. */
-  needsSignIn: boolean;
   /** Fixing it means downloading the model that transcribes on this computer. */
   needsModel: boolean;
-  /** Fixing it means choosing a plan on this page. */
-  manageUrl?: string;
 }
 
 /** The backend's label for the user's own server, shown as `customName` instead. */
@@ -28,7 +23,6 @@ const CUSTOM_LABEL = "Custom";
 export function describeProblem(
   problem: Problem,
   customName?: string,
-  locale = "en",
 ): ProblemText {
   const text = (
     key: string,
@@ -41,7 +35,6 @@ export function describeProblem(
     needsSettings: false,
     needsAccessibility: false,
     needsMicrophone: false,
-    needsSignIn: false,
     needsModel: false,
     ...flags,
   });
@@ -57,15 +50,6 @@ export function describeProblem(
         case "missingApiKey":
         case "unauthorized":
           return text(error.kind, { provider }, { needsSettings: true });
-        case "signedOut":
-          return text("signedOut", { provider }, { needsSignIn: true });
-        case "subscriptionRequired":
-          return text("subscriptionRequired", { provider }, { manageUrl: error.manageUrl });
-        // Fair use counts by UTC day and month: say when, in local time.
-        case "fairUseDay":
-          return text("fairUseDay", { provider, time: formatTime(nextUtcDay(), locale) });
-        case "fairUseMonth":
-          return text("fairUseMonth", { provider, date: formatDay(nextUtcMonth(), locale) });
         // On this computer: the model to download, or the engine that failed.
         case "modelMissing":
           return text("modelMissing", {}, { needsSettings: true, needsModel: true });
@@ -121,10 +105,6 @@ const SHORT: Record<string, true> = {
   timeout: true,
   rejected: true,
   invalidResponse: true,
-  signedOut: true,
-  subscriptionRequired: true,
-  fairUseDay: true,
-  fairUseMonth: true,
   modelMissing: true,
   localFailed: true,
   microphone: true,

@@ -39,7 +39,7 @@ and open <http://localhost:1420/preview.html> (see
 | `primary` / `on-primary` | `#136b49` / `#ffffff` | `#4ecf90` / `#052013` | Primary buttons and switches |
 | `accent` | `#198457` | `#46c486` | Recording light, brand mark, chosen controls, focus ring |
 | `accent-text` | `#126043` | `#83e3b2` | Green text and links, dark enough for WCAG AA |
-| `on-accent` | `#ffffff` | `#04170d` | Text on an accent fill (buttons, the cloud badge), readable on both |
+| `on-accent` | `#ffffff` | `#04170d` | Text on an accent fill (buttons, badges), readable on both |
 | `success` | `#17734c` | `#5cd695` | Done, allowed, switches on |
 | `warning` | `#9a5a0d` | `#e7b055` | Working, tips |
 | `danger` / `danger-text` | `#b3261e` / `#9c211b` | `#ff8f85` / `#ffa39b` | Errors only, never brand accents |
@@ -49,9 +49,8 @@ and open <http://localhost:1420/preview.html> (see
 belongs to the theme: transcription mint, shortcut lime, cleanup sage,
 microphone teal, text forest, general stone. Services: Groq lime, OpenAI
 mint, Fireworks forest, custom teal, local stone.
-Services are shown with an icon and tint, never a borrowed logo; Hablar Cloud,
-being Hablar's own, wears the Hablar mark with a cloud badge (`CloudMark`).
-`ProviderMark` picks the right one for a service.
+Services are shown with an icon and tint, never a borrowed logo.
+`ProviderMark` draws the right one for a service.
 
 ### Type
 
@@ -85,7 +84,6 @@ tokens and Tailwind's `dark:` variant both honour).
 | Component | Use |
 | --- | --- |
 | `LogoMark`, `Wordmark` | The brand. `LogoMark live` moves its bars while listening. |
-| `CloudMark` | Hablar Cloud: the mark with a cloud badge, on surface cards. |
 | `Button` | `primary` for the one main action of a screen, `secondary` otherwise, `ghost` for skip (onboarding's back is a round arrow `IconButton`), `accent` sparingly. Sizes `sm`, `md`, `lg` (onboarding). |
 | `IconButton` | Icon-only actions; always labelled. |
 | `Card` | Every group of content. |

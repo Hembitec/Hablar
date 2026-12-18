@@ -1,8 +1,8 @@
-//! The optional cloud language model that tidies a transcript before it is
+//! The optional language model that tidies a transcript before it is
 //! delivered: filler words out, punctuation and casing fixed, spelling
-//! mistakes that the speech model made undone. Cloud only, and off until it
-//! is set up in Settings. A failure never costs a dictation: the raw
-//! transcript is used and the pill says so.
+//! mistakes that the speech model made undone. Off until it is set up in
+//! Settings. A failure never costs a dictation: the raw transcript is used
+//! and the pill says so.
 
 use crate::settings::{Cleanup, Settings, DEFAULT_CLEANUP_PROMPT};
 use serde::{Deserialize, Serialize};

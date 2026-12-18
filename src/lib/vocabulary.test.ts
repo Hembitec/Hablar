@@ -3,8 +3,8 @@ import { parseWords } from "./vocabulary";
 
 describe("parseWords", () => {
   it("splits on commas and lines, trims, and drops duplicates", () => {
-    expect(parseWords("Synapsr, Groq\n groq ,, Plougastel")).toEqual([
-      "Synapsr",
+    expect(parseWords("Hembitec, Groq\n groq ,, Plougastel")).toEqual([
+      "Hembitec",
       "Groq",
       "Plougastel",
     ]);

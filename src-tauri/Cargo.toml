@@ -1,11 +1,11 @@
 [package]
 name = "hablar"
-version = "0.1.9"
+version = "0.2.0"
 description = "Speak, and your words appear wherever you type."
-authors = ["Synapsr"]
+authors = ["Hembitec"]
 license = "MIT"
 repository = "https://github.com/Hembitec/Hablar"
-homepage = "https://hablar.synapsr.io"
+homepage = "https://github.com/Hembitec/Hablar"
 keywords = ["dictation", "speech-to-text", "whisper", "voice-typing", "tauri"]
 categories = ["accessibility", "multimedia::audio"]
 edition = "2021"

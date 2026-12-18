@@ -41,14 +41,6 @@ Accessibility), `update=available` (`downloading`, `waiting`, `restarting`,
 (`transcribing`, `error`, `empty`). `w=780` narrows the window to its
 smallest width.
 
-Hablar Cloud: `cloud=signed-out` (or `trial`, `active`, `canceling`,
-`past-due`, `inactive`, `canceled`, `offline`) picks it in that state;
-`signin=wait` keeps a sign-in waiting (`deny`, `expire`; it is approved by
-default); `problem=subscription` (`fairday`, `fairmonth`, `signedout`) shows
-its problems, and `view=overlay&phase=error&error=subscription` the pill. To
-run the app against a local Hablar Cloud service:
-`HABLAR_CLOUD_URL=http://localhost:3100 pnpm tauri dev`.
-
 The microphone: `problem=nosound` (a recording of digital silence) or
 `problem=micdenied`, `mic=denied` (access taken away, as read when the window
 comes to the front), and on the pill `view=overlay&phase=recording&hint=noSound`

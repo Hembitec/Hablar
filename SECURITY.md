@@ -6,8 +6,8 @@ it safe.
 
 ## Reporting a vulnerability
 
-**Please don't open a public issue.** Email **[hablar@synapsr.io](mailto:hablar@synapsr.io)**
-with `Security` in the subject.
+**Please don't open a public issue.** Report it privately through
+[GitHub's private vulnerability reporting](https://github.com/Hembitec/Hablar/security/advisories/new).
 
 Helpful details:
 

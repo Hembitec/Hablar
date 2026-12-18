@@ -35,65 +35,16 @@
     "recommended": "Polecane",
     "customName": "Twój serwer",
     "localName": "Na tym komputerze",
-    "cloud": "Bez klucza API: zaloguj się i dyktuj",
     "groq": "Bardzo szybki · darmowa rejestracja",
     "openai": "Bardzo dokładny · GPT-4o Transcribe",
     "fireworks": "Szybki i niedrogi Whisper v3",
     "custom": "Twój serwer zgodny z OpenAI",
     "local": "Prywatnie i za darmo · działa offline"
   },
-  "cloud": {
-    "price": "Za darmo przez 3 dni, potem 8 € netto miesięcznie lub 49 € netto rocznie.",
-    "step1": "Zaloguj się adresem e-mail",
-    "step2": "Rozpocznij darmowy okres próbny",
-    "step3": "Autoryzuj ten komputer",
-    "start": "Otwórz przeglądarkę",
-    "checkCode": "Sprawdź, czy przeglądarka pokazuje ten kod",
-    "waiting": "Czekam na twoją zgodę w przeglądarce…",
-    "reopen": "Otwórz stronę ponownie",
-    "connected": "Zalogowano jako {email}",
-    "denied": "Ten komputer nie został autoryzowany. Możesz spróbować ponownie.",
-    "expired": "Kod wygasł. Spróbuj ponownie, aby dostać nowy.",
-    "loading": "Wczytuję konto…",
-    "account": "Konto",
-    "usageToggle": "Wykorzystanie",
-    "usage": "Ten miesiąc",
-    "usageOf": "{used} z {limit}",
-    "fairUse": "Uczciwe korzystanie: do {day} dziennie i {month} miesięcznie.",
-    "manage": "Zarządzaj subskrypcją",
-    "choosePlan": "Wybierz plan",
-    "signIn": "Zaloguj się",
-    "signOut": "Wyloguj się",
-    "plan": {
-      "monthly": "Plan miesięczny",
-      "yearly": "Plan roczny",
-      "other": "Twój plan"
-    },
-    "status": {
-      "trial": "Darmowy okres próbny, kończy się {when}",
-      "trialOpen": "Darmowy okres próbny",
-      "renews": "{plan}, odnawia się {date}",
-      "cancels": "{plan}, kończy się {date}",
-      "pastDue": "Płatność się nie powiodła. Zaktualizuj kartę, aby dalej dyktować.",
-      "none": "Brak aktywnego planu. Wybierz plan, aby zacząć dyktować.",
-      "canceled": "Twój plan wygasł. Wybierz plan, aby znowu dyktować.",
-      "unknown": "Otwórz konto, aby zobaczyć swój plan."
-    },
-    "scene": {
-      "question": "Autoryzować ten komputer?",
-      "thisComputer": "Ten komputer",
-      "authorize": "Autoryzuj",
-      "linked": "Komputer połączony"
-    },
-    "trialEnding": {
-      "continues": "Twój darmowy okres próbny kończy się {when}, a potem automatycznie rozpocznie się twój plan. Nie musisz nic robić.",
-      "stops": "Twój darmowy okres próbny kończy się {when} i nie zostanie przedłużony. Aby dalej dyktować, włącz ponownie swój plan."
-    }
-  },
   "local": {
     "title": "Transkrypcja na tym komputerze",
     "subtitle": "Twój głos nigdy nie opuszcza komputera. To działa offline i nic nie kosztuje.",
-    "tradeoff": "Transkrypcja korzysta z mocy twojego komputera: gdy jest zajęty, może działać wolniej, a jej dokładność jest nieco niższa niż w Hablar Cloud.",
+    "tradeoff": "Transkrypcja korzysta z mocy twojego komputera: gdy jest zajęty, może działać wolniej, a jej dokładność jest nieco niższa niż usług transkrypcji w chmurze.",
     "languagesAll": "Wszystkie języki",
     "languagesEuropean": "Języki europejskie: {n}",
     "languagesCount": "Języki: {n}",
@@ -153,15 +104,7 @@
       "subtitle": "Hablar korzysta z twojego konta w jednej z tych usług. Możesz ją zmienić w każdej chwili.",
       "voice": "Twój głos",
       "text": "Twój tekst",
-      "cloudTitle": "Zacznij od Hablar Cloud",
-      "cloudSubtitle": "Nic do konfigurowania: zaloguj się raz i dyktuj. W każdej chwili możesz przejść na własny klucz API.",
-      "trial": "3 dni za darmo",
-      "trialThen": "Potem 8 € netto miesięcznie lub 49 € netto rocznie.",
-      "trialTerms": "Wymagana karta, możesz anulować w każdej chwili.",
-      "startTrial": "Wypróbuj za darmo",
-      "ownKey": "Użyj własnego klucza API lub serwera",
-      "local": "Transkrybuj na tym komputerze",
-      "useCloud": "Użyj jednak Hablar Cloud"
+      "local": "Transkrybuj na tym komputerze"
     },
     "key": {
       "title": "Połącz konto {provider}",
@@ -179,10 +122,6 @@
       "ready": "Hablar jest gotowy do dyktowania.",
       "card": "Klucz API",
       "waiting": "Czekam na twój klucz"
-    },
-    "signIn": {
-      "title": "Zaloguj się do Hablar Cloud",
-      "subtitle": "Bez tworzenia klucza: otwiera się przeglądarka, logujesz się, a ten komputer zostaje połączony z twoim kontem."
     },
     "permissions": {
       "title": "Pozwól aplikacji Hablar słyszeć i pisać",
@@ -297,10 +236,6 @@
     "timeout": "Usługa {provider} nie odpowiedziała na czas.",
     "rejected": "Usługa {provider} zwróciła błąd ({status}): {message}",
     "invalidResponse": "Usługa {provider} zwróciła nieoczekiwaną odpowiedź.",
-    "signedOut": "Ten komputer nie jest zalogowany w usłudze {provider}. Zaloguj się, aby dalej dyktować.",
-    "subscriptionRequired": "Twoja subskrypcja {provider} jest nieaktywna. Wybierz plan, aby dalej dyktować.",
-    "fairUseDay": "Osiągnięto dzisiejszy limit uczciwego korzystania z usługi {provider}. Możesz znowu dyktować od {time}.",
-    "fairUseMonth": "Osiągnięto limit uczciwego korzystania z usługi {provider} w tym miesiącu. Możesz znowu dyktować od {date}.",
     "modelMissing": "Model, który transkrybuje na tym komputerze, nie został jeszcze pobrany. Pobierz go, aby dyktować.",
     "localFailed": "Transkrypcja na tym komputerze nie powiodła się: {detail}",
     "microphone": "Nie udało się użyć mikrofonu: {detail}",
@@ -328,10 +263,6 @@
     "timeout": "Brak odpowiedzi",
     "rejected": "Błąd usługi",
     "invalidResponse": "Błąd usługi",
-    "signedOut": "Nie zalogowano",
-    "subscriptionRequired": "Plan nieaktywny",
-    "fairUseDay": "Dzienny limit wyczerpany",
-    "fairUseMonth": "Miesięczny limit wyczerpany",
     "modelMissing": "Model nie jest pobrany",
     "localFailed": "Błąd transkrypcji",
     "microphone": "Mikrofon niedostępny",
@@ -439,17 +370,7 @@
       "source": "Kod źródłowy",
       "thanks": "Darmowa aplikacja open source na licencji MIT. Obsługa mikrofonu i część integracji z systemem pochodzą z projektu Handy. Na tym komputerze transkrypcja działa dzięki bibliotece transcribe.cpp, z modelami Parakeet Ultra od NVIDIA i Moondream (CC BY 4.0) oraz Whisper od OpenAI.",
       "log": {
-        "open": "Coś nie działa? Wyślij dziennik",
-        "placeholder": "Co się stało? (opcjonalnie)",
-        "placeholderEmail": "Co się stało? Dodaj swój adres e-mail, jeśli chcesz dostać odpowiedź.",
-        "privacy": "Wysyła wersję Hablar, informacje o systemie i dziennik techniczny. Nigdy nie wysyła twoich dyktowań ani kluczy.",
-        "replyTo": "Odpowiemy na adres {email}.",
-        "send": "Wyślij",
-        "sending": "Wysyłam…",
-        "sent": "Wysłano, dziękujemy. Numer zgłoszenia: {reference}.",
-        "failed": "Nie udało się wysłać. Sprawdź połączenie lub dołącz plik do e-maila na adres {email}.",
-        "tooMany": "W ciągu ostatniej godziny wysłano już kilka dzienników. Spróbuj ponownie później.",
-        "showFile": "Pokaż plik"
+        "showFile": "Pokaż plik dziennika"
       }
     },
     "cleanup": {

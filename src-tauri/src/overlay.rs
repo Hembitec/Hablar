@@ -42,7 +42,7 @@ pub enum Hint {
     EscapeAgain,
     /// Nothing at all has come from the microphone yet.
     NoSound,
-    /// The cloud cleanup was on, but failed: the raw transcript was used.
+    /// The optional cleanup was on, but failed: the raw transcript was used.
     CleanupFailed,
 }
 
