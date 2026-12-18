@@ -37,7 +37,7 @@ A quick tap instead of a hold keeps listening until your next press. You can cli
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.webp" />
-    <img src="docs/images/home-light.webp" width="760" alt="Hablar home screen: hold Option + Space and speak, with words dictated, time saved and recent dictations" />
+    <img src="docs/images/home-light.webp" width="760" alt="Hablar home screen: hold fn and speak, with words dictated, time saved and recent dictations" />
   </picture>
 </p>
 
@@ -51,14 +51,14 @@ A quick tap instead of a hold keeps listening until your next press. You can cli
 | **Runs on your computer too** | Transcribe offline, for free, with a model downloaded once. Nothing leaves your machine. |
 | **Use a model you already have** | Point Hablar at a GGUF model already on your computer (one downloaded by HEX or Handy, say) instead of downloading it again. Pick it with a native file dialog, or find it. |
 | **Vocabulary hints** | Names, brands and jargon come out spelled right. |
-| **Optional AI cleanup** | A cloud language model of your choice removes filler words and fixes punctuation, with an instruction you can edit. Off by default. |
+| **Optional AI cleanup** | An OpenAI-compatible language model of your choice removes filler words and fixes punctuation, with an instruction you can edit. Off by default. |
 | **Searchable history** | Find any dictation and paste or copy it again, for when it landed in the wrong window. Retry when the network failed. |
 | **Guided setup** | Download the model or paste your key, then try your first dictation. About two minutes. |
 | **Menu bar and tray** | Start a dictation, paste or copy the last transcript, open the history. Can start at login. |
 | **30+ spoken languages** | Auto-detect, or pick yours for faster, more accurate results. |
 | **Light or dark** | Or follow your system. The interface speaks 12 languages. |
 | **Your microphone** | Use the system default or pick one. Sound cues can be turned off. |
-| **Updates itself** | New versions install between two dictations, and only when signed by the project. |
+| **Updates itself** | Signed releases install between two dictations; unsigned builds are installed manually from the Releases page. |
 
 ## Speech-to-text providers and pricing
 
@@ -89,7 +89,7 @@ Already downloaded a speech model for another app, such as HEX or Handy? Under *
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-dark.webp" />
-    <img src="docs/images/settings-light.webp" width="600" alt="Hablar settings: choose Groq, OpenAI, Fireworks or your own server, paste an API key, test it and pick the spoken language" />
+    <img src="docs/images/settings-light.webp" width="600" alt="Hablar settings: choose On this computer, Groq, OpenAI, Fireworks or your own server, paste an API key, test it and pick the spoken language" />
   </picture>
 </p>
 
@@ -99,18 +99,22 @@ Already downloaded a speech model for another app, such as HEX or Handy? Under *
 
 | Platform | Latest version |
 | --- | --- |
-| macOS 11 or later (Apple Silicon and Intel) | [Hablar-macOS.dmg](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-macOS.dmg), universal, notarized by Apple |
+| macOS 11 or later (Apple Silicon and Intel) | [Hablar-macOS.dmg](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-macOS.dmg), universal (unsigned build) |
 | Windows 10 and 11 | [Installer (.exe)](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Windows-x64-setup.exe) or [.msi](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Windows-x64.msi) |
 | Linux (x64) | [.AppImage](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Linux-x86_64.AppImage), [.deb](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Linux-amd64.deb) or [.rpm](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Linux-x86_64.rpm) |
 
-Hablar then updates itself: it checks for a new version at launch and every few hours, and installs it between two dictations. Updates must carry the project's signature, or Hablar refuses them. The `.rpm` is the exception: install new versions from here. Every version is on the [Releases page](https://github.com/Hembitec/Hablar/releases).
+**Heads up:** the 0.2.0 downloads are **unsigned** — they were built without Apple, Windows or updater signing keys — so macOS Gatekeeper and Windows SmartScreen will warn you (see below), and in-app updates are off for this release. Install new versions from the [Releases page](https://github.com/Hembitec/Hablar/releases) over the old one.
 
-Releases built by the [release workflow](.github/workflows/release.yml) come with a `SHA256SUMS` file and a [build attestation](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations) you can check with `gh attestation verify <file> --repo Hembitec/Hablar`.
+Hablar checks GitHub for a new version at launch and every few hours, and installs it between two dictations once releases are built with the project's signing key. Updates must carry that signature, or Hablar refuses them. The `.rpm` is the exception: install new versions from here.
+
+Every download can be checked against the `SHA256SUMS` file attached to the release: run `sha256sum -c SHA256SUMS` on macOS or Linux, or compare `Get-FileHash` on Windows.
 
 <details>
 <summary><b>macOS permissions</b></summary>
 
 Hablar asks for **Microphone** (to hear you) and **Accessibility** (to type the text for you). It only listens while you dictate.
+
+This build is not notarized. If macOS blocks it, right-click the app in Finder and choose **Open**, or run `xattr -dr com.apple.quarantine /Applications/Hablar.app`, then allow it under **System Settings → Privacy & Security**.
 
 </details>
 

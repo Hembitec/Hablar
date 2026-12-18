@@ -37,7 +37,7 @@ Un appui bref au lieu d'un appui long garde l'écoute ouverte jusqu'au suivant. 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.webp" />
-    <img src="docs/images/home-light.webp" width="760" alt="Écran d'accueil de Hablar : maintenir Option + Espace et parler, avec les mots dictés, le temps gagné et les dernières dictées" />
+    <img src="docs/images/home-light.webp" width="760" alt="Écran d'accueil de Hablar : maintenir fn et parler, avec les mots dictés, le temps gagné et les dernières dictées" />
   </picture>
 </p>
 
@@ -49,14 +49,16 @@ Un appui bref au lieu d'un appui long garde l'écoute ouverte jusqu'au suivant. 
 | **Un raccourci, trois modes** | Intelligent (maintenir pour parler, appui bref pour continuer d'écouter), Maintenir ou Basculer. Sur macOS, une seule touche comme fn ou ⌘ droite ; partout, la combinaison de votre choix. |
 | **N'envoie jamais de silence** | Sur un audio vide, Whisper invente du texte (« Sous-titres réalisés par la communauté d'Amara.org »…), donc les enregistrements sans parole ne quittent pas votre machine. |
 | **Fonctionne aussi sur votre ordinateur** | Transcrivez hors ligne et gratuitement, avec un modèle téléchargé une fois. Rien ne quitte votre machine. |
+| **Utiliser un modèle déjà présent** | Indiquez à Hablar un modèle GGUF déjà sur votre ordinateur (téléchargé par HEX ou Handy, par exemple) au lieu de le retélécharger. Choisissez-le avec le sélecteur de fichiers, ou laissez Hablar le trouver. |
 | **Vocabulaire** | Noms, marques et jargon bien orthographiés. |
+| **Nettoyage IA facultatif** | Un modèle de langage compatible OpenAI, chez le service de votre choix, retire les mots parasites et corrige la ponctuation, avec une instruction modifiable. Désactivé par défaut. |
 | **Historique avec recherche** | Retrouvez une dictée et recopiez-la si elle a atterri dans la mauvaise fenêtre. Réessayez quand le réseau a lâché. |
 | **Prise en main guidée** | Télécharger le modèle ou coller sa clé, puis faire sa première dictée. Environ deux minutes. |
 | **Barre des menus et zone de notification** | Lancer une dictée, copier la dernière transcription, ouvrir l'historique. Peut se lancer à l'ouverture de session. |
 | **Plus de 30 langues parlées** | Détection automatique, ou choisissez la vôtre pour une transcription plus rapide et plus juste. |
 | **Clair ou sombre** | Ou selon votre système. Interface en 12 langues. |
 | **Votre micro** | Celui du système ou celui de votre choix. Les sons peuvent être coupés. |
-| **Se met à jour seul** | Les nouvelles versions s'installent entre deux dictées, et seulement si elles portent la signature du projet. |
+| **Se met à jour seul** | Les versions signées s'installent entre deux dictées ; les builds non signés s'installent à la main depuis la page des versions. |
 
 ## Services de transcription et tarifs
 
@@ -82,10 +84,12 @@ Choisissez **Sur cet ordinateur** et Hablar transcrit en local, avec [transcribe
 
 La transcription utilise la puissance de votre ordinateur : elle peut être plus lente quand il est occupé, et elle est un peu moins précise que les services de transcription dans le cloud. Les modèles viennent de [Hugging Face](https://huggingface.co/handy-computer), à une version précise, et leur empreinte SHA-256 est vérifiée avant usage.
 
+Vous avez déjà téléchargé un modèle vocal pour une autre app, comme HEX ou Handy ? Sous **Sur cet ordinateur → Utiliser un modèle déjà sur cet ordinateur**, Hablar trouve ces fichiers GGUF et en utilise un là où il est, sans retélécharger le même modèle. Il pointe seulement vers le fichier ; il ne le modifie ni ne le supprime jamais.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-dark.webp" />
-    <img src="docs/images/settings-light.webp" width="600" alt="Réglages de Hablar : choisir Groq, OpenAI, Fireworks ou son propre serveur, coller une clé d'API, la tester et choisir la langue parlée" />
+    <img src="docs/images/settings-light.webp" width="600" alt="Réglages de Hablar : choisir Sur cet ordinateur, Groq, OpenAI, Fireworks ou son propre serveur, coller une clé d'API, la tester et choisir la langue parlée" />
   </picture>
 </p>
 
@@ -95,18 +99,22 @@ La transcription utilise la puissance de votre ordinateur : elle peut être plus
 
 | Système | Dernière version |
 | --- | --- |
-| macOS 11 ou plus récent (Apple Silicon et Intel) | [Hablar-macOS.dmg](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-macOS.dmg), universel, notarisé par Apple |
+| macOS 11 ou plus récent (Apple Silicon et Intel) | [Hablar-macOS.dmg](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-macOS.dmg), universel (build non signé) |
 | Windows 10 et 11 | [Installeur (.exe)](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Windows-x64-setup.exe) ou [.msi](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Windows-x64.msi) |
 | Linux (x64) | [.AppImage](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Linux-x86_64.AppImage), [.deb](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Linux-amd64.deb) ou [.rpm](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Linux-x86_64.rpm) |
 
-Ensuite, Hablar se met à jour seul : il cherche une nouvelle version au lancement puis toutes les quelques heures, et l'installe entre deux dictées. Une mise à jour doit porter la signature du projet, sinon Hablar la refuse. Seul le `.rpm` fait exception : installez les nouvelles versions depuis ici. Toutes les versions sont sur la [page des versions](https://github.com/Hembitec/Hablar/releases).
+**À savoir :** les téléchargements 0.2.0 ne sont **pas signés** — ils ont été produits sans clés de signature Apple, Windows ni de mise à jour — donc macOS et Windows afficheront un avertissement (voir ci-dessous), et la mise à jour intégrée est désactivée pour cette version. Installez les nouvelles versions depuis la [page des versions](https://github.com/Hembitec/Hablar/releases) par-dessus l'ancienne.
 
-Les versions produites par le [workflow de publication](.github/workflows/release.yml) fournissent un fichier `SHA256SUMS` et une [attestation de build](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations) vérifiable avec `gh attestation verify <fichier> --repo Hembitec/Hablar`.
+Hablar cherche une nouvelle version sur GitHub au lancement puis toutes les quelques heures, et l'installe entre deux dictées dès que les versions sont produites avec la clé de signature du projet. Une mise à jour doit porter cette signature, sinon Hablar la refuse. Seul le `.rpm` fait exception : installez les nouvelles versions depuis ici.
+
+Chaque téléchargement se vérifie avec le fichier `SHA256SUMS` joint à la version : lancez `sha256sum -c SHA256SUMS` sous macOS ou Linux, ou comparez avec `Get-FileHash` sous Windows.
 
 <details>
 <summary><b>Autorisations sur macOS</b></summary>
 
 Hablar demande deux autorisations : **Micro** (pour vous entendre) et **Accessibilité** (pour écrire le texte à votre place). Il n'écoute que pendant la dictée.
+
+Ce build n'est pas notarisé. Si macOS le bloque, cliquez du bouton droit sur l'app dans le Finder puis choisissez **Ouvrir**, ou lancez `xattr -dr com.apple.quarantine /Applications/Hablar.app`, puis autorisez-la dans **Réglages Système → Confidentialité et sécurité**.
 
 </details>
 
@@ -153,6 +161,7 @@ Sous Linux, installez aussi les [prérequis de Tauri](https://tauri.app/start/pr
 - Ni statistiques, ni télémétrie. Votre audio ne va qu'au service choisi : votre fournisseur directement. Sur cet ordinateur, il ne va nulle part : Hablar ne se connecte à Hugging Face qu'une fois, pour télécharger le modèle.
 - Hablar cherche les nouvelles versions sur GitHub et les télécharge depuis GitHub (les empaqueteurs peuvent le désactiver avec `HABLAR_DISABLE_UPDATER=1`).
 - **Réglages → À propos → Afficher le fichier journal** ouvre le journal technique de Hablar dans votre gestionnaire de fichiers, pour dépanner. Rien n'est envoyé automatiquement.
+- **Nettoyage IA facultatif** : quand vous l'activez, chaque transcription est envoyée au service de nettoyage que vous configurez (un modèle de langage compatible OpenAI, que vous payez directement). Hablar ne collecte toujours rien.
 - Ce que le service fait de votre audio dépend de sa propre politique. Avec votre propre serveur, rien ne sort de votre réseau.
 
 ## Langues

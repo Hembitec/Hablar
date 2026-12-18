@@ -322,11 +322,11 @@ const statusChanged = (next: Partial<typeof status>) => {
 // Updates: `update=available|downloading|waiting|restarting|error|offline|uptodate|disabled`.
 // `error` is a failed install (on Home and in Settings), `offline` a failed check.
 const UPDATE_STATES: Record<string, object> = {
-  available: { state: "available", version: "0.1.3" },
-  downloading: { state: "downloading", version: "0.1.3", progress: 0.42 },
-  waiting: { state: "restarting", version: "0.1.3", waiting: true },
-  restarting: { state: "restarting", version: "0.1.3", waiting: false },
-  error: { state: "failed", error: { kind: "failed", detail: "the disk is full" }, version: "0.1.3" },
+  available: { state: "available", version: "0.2.1" },
+  downloading: { state: "downloading", version: "0.2.1", progress: 0.42 },
+  waiting: { state: "restarting", version: "0.2.1", waiting: true },
+  restarting: { state: "restarting", version: "0.2.1", waiting: false },
+  error: { state: "failed", error: { kind: "failed", detail: "the disk is full" }, version: "0.2.1" },
   offline: { state: "failed", error: { kind: "offline" }, version: null },
   uptodate: { state: "upToDate" },
   disabled: { state: "disabled" },
@@ -339,7 +339,7 @@ mockIPC(
     const a = args as Record<string, unknown>;
     switch (cmd) {
       case "app_info":
-        return { platform, version: "0.1.0" };
+        return { platform, version: "0.2.0" };
       case "get_settings":
         return settings;
       case "save_settings":
