@@ -5,7 +5,6 @@ description = "Speak, and your words appear wherever you type."
 authors = ["Hembitec"]
 license = "MIT"
 repository = "https://github.com/Hembitec/Hablar"
-homepage = "https://github.com/Hembitec/Hablar"
 keywords = ["dictation", "speech-to-text", "whisper", "voice-typing", "tauri"]
 categories = ["accessibility", "multimedia::audio"]
 edition = "2021"

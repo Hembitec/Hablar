@@ -38,7 +38,7 @@ pub fn get_settings(store: State<SettingsStore>) -> Settings {
 /// Saves the settings, registering a changed shortcut first: if the new one
 /// can't be registered nothing is saved.
 #[tauri::command]
-pub fn save_settings(app: AppHandle, mut settings: Settings) -> Result<Settings, String> {
+pub fn save_settings(app: AppHandle, settings: Settings) -> Result<Settings, String> {
     let store = app.state::<SettingsStore>();
     let previous = store.get();
     // A model file picked on this computer must be readable before it is
