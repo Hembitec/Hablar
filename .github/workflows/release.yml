@@ -375,6 +375,12 @@ jobs:
             if [ -z "$found" ]; then echo "::error::No $1 to publish."; exit 1; fi
             mv "$found" "./$2"
           }
+          # Optional: unsigned builds have no updater bundles and no signatures.
+          rename_optional() {
+            local found
+            found=$(find . -type f -name "$1" | head -1)
+            if [ -n "$found" ]; then mv "$found" "./$2"; fi
+          }
           rename '*.dmg' Hablar-macOS.dmg
           rename '*-setup.exe' Hablar-Windows-x64-setup.exe
           rename '*.msi' Hablar-Windows-x64.msi
@@ -382,11 +388,12 @@ jobs:
           rename '*.deb' Hablar-Linux-amd64.deb
           rename '*.rpm' Hablar-Linux-x86_64.rpm
           # What the in-app updater downloads, and the signatures it checks.
-          rename '*.app.tar.gz' Hablar-macOS.app.tar.gz
-          rename '*.app.tar.gz.sig' Hablar-macOS.app.tar.gz.sig
-          rename '*-setup.exe.sig' Hablar-Windows-x64-setup.exe.sig
-          rename '*.msi.sig' Hablar-Windows-x64.msi.sig
-          rename '*.AppImage.sig' Hablar-Linux-x86_64.AppImage.sig
+          # A build without TAURI_SIGNING_PRIVATE_KEY has none of these.
+          rename_optional '*.app.tar.gz' Hablar-macOS.app.tar.gz
+          rename_optional '*.app.tar.gz.sig' Hablar-macOS.app.tar.gz.sig
+          rename_optional '*-setup.exe.sig' Hablar-Windows-x64-setup.exe.sig
+          rename_optional '*.msi.sig' Hablar-Windows-x64.msi.sig
+          rename_optional '*.AppImage.sig' Hablar-Linux-x86_64.AppImage.sig
           # Signed .deb packages can update in place too, when the bundler made one.
           deb_sig=$(find . -type f -name '*.deb.sig' | head -1)
           if [ -n "$deb_sig" ]; then mv "$deb_sig" ./Hablar-Linux-amd64.deb.sig; fi
@@ -402,6 +409,15 @@ jobs:
         working-directory: dist
         run: |
           set -euo pipefail
+          # Without updater signatures there is nothing safe for installed
+          # copies to download: publish the installers only.
+          for sig in Hablar-macOS.app.tar.gz.sig Hablar-Windows-x64-setup.exe.sig \
+            Hablar-Windows-x64.msi.sig Hablar-Linux-x86_64.AppImage.sig; do
+            if [ ! -f "$sig" ]; then
+              echo "::warning::Unsigned build: skipping latest.json, in-app updates stay off."
+              exit 0
+            fi
+          done
           tag="${GITHUB_REF_NAME}"
           base="https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag}"
           entry() {
