@@ -91,10 +91,8 @@ fn migrate_legacy_dirs(app: &AppHandle) {
 
 /// Renames the old directory, when it exists and the new one doesn't.
 fn rename_legacy(current: &std::path::Path, legacy: &std::path::Path) {
-    if !current.exists() && legacy.exists() {
-        if std::fs::rename(legacy, current).is_ok() {
-            log::info!("Renamed the directory: {}", legacy.display());
-        }
+    if !current.exists() && legacy.exists() && std::fs::rename(legacy, current).is_ok() {
+        log::info!("Renamed the directory: {}", legacy.display());
     }
 }
 

@@ -1067,7 +1067,7 @@ pub fn find_existing() -> Vec<FoundModel> {
     for (root, source) in roots {
         walk(&root, source.as_deref(), 0, &mut found, &mut seen);
     }
-    found.sort_by(|a, b| b.size_bytes.cmp(&a.size_bytes));
+    found.sort_by_key(|a| std::cmp::Reverse(a.size_bytes));
     found.truncate(MAX_FOUND);
     found
 }
