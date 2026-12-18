@@ -476,6 +476,9 @@ jobs:
         with:
           name: Hablar ${{ github.ref_name }}
           generate_release_notes: true
+          # Unsigned builds publish no latest.json (and no .sig files): the
+          # unmatched globs are skipped, not errors.
+          failOnUnmatchedFiles: false
           files: |
             dist/SHA256SUMS
             dist/latest.json
