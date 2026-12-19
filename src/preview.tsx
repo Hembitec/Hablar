@@ -44,8 +44,8 @@ let settings: Record<string, unknown> & { apiKeys: Record<string, string>; provi
   localModelPath: "",
   cleanup: {
     enabled: false,
-    baseUrl: "https://api.openai.com/v1",
-    model: "gpt-4o-mini",
+    baseUrl: "https://api.groq.com/openai/v1",
+    model: "llama-3.3-70b-versatile",
     prompt:
       "Clean up this dictation: remove filler words, false starts and repeated words; fix punctuation, capitalisation and obvious speech-recognition mistakes. Keep the speaker's meaning, wording and language. Do not add content, answer questions, or translate. Return only the cleaned text.",
     apiKey: "",

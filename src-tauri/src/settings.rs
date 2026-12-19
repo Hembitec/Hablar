@@ -61,7 +61,8 @@ pub struct Cleanup {
     pub model: String,
     /// What the model is told to do with the transcript.
     pub prompt: String,
-    /// The cleanup model's API key. Never reaches the logs.
+    /// The cleanup model's API key. Empty: the Groq key is used when the
+    /// address is Groq's. Never reaches the logs.
     pub api_key: String,
 }
 
@@ -69,8 +70,8 @@ impl Default for Cleanup {
     fn default() -> Self {
         Self {
             enabled: false,
-            base_url: "https://api.openai.com/v1".to_string(),
-            model: "gpt-4o-mini".to_string(),
+            base_url: "https://api.groq.com/openai/v1".to_string(),
+            model: "llama-3.3-70b-versatile".to_string(),
             prompt: DEFAULT_CLEANUP_PROMPT.to_string(),
             api_key: String::new(),
         }
@@ -259,6 +260,15 @@ fn normalize(mut settings: Settings) -> Settings {
     }
     settings.api_keys.remove("cloud");
     settings.models.remove("cloud");
+    // The cleanup model used to default to OpenAI. An untouched default
+    // moves to Groq, so one Groq key serves both.
+    if settings.cleanup.api_key.is_empty()
+        && settings.cleanup.base_url == "https://api.openai.com/v1"
+        && settings.cleanup.model == "gpt-4o-mini"
+    {
+        settings.cleanup.base_url = Cleanup::default().base_url;
+        settings.cleanup.model = Cleanup::default().model;
+    }
     settings
 }
 
@@ -406,10 +416,49 @@ mod tests {
     fn cleanup_is_off_with_a_sensible_default_setup() {
         let cleanup = Settings::default().cleanup;
         assert!(!cleanup.enabled);
-        assert!(cleanup.base_url.starts_with("https://"));
-        assert!(!cleanup.model.is_empty());
+        assert_eq!(cleanup.base_url, "https://api.groq.com/openai/v1");
+        assert_eq!(cleanup.model, "llama-3.3-70b-versatile");
         assert!(!cleanup.prompt.is_empty());
         assert!(cleanup.api_key.is_empty());
+    }
+
+    #[test]
+    fn an_untouched_cleanup_default_moves_to_groq() {
+        let dir = scratch("cleanup-default");
+        let path = dir.join("settings.json");
+        let legacy = r#"{
+            "cleanup": {
+                "enabled": false,
+                "baseUrl": "https://api.openai.com/v1",
+                "model": "gpt-4o-mini",
+                "prompt": "Keep it short.",
+                "apiKey": ""
+            }
+        }"#;
+        fs::write(&path, legacy).unwrap();
+        let settings = SettingsStore::load(path).get();
+        assert_eq!(settings.cleanup.base_url, "https://api.groq.com/openai/v1");
+        assert_eq!(settings.cleanup.model, "llama-3.3-70b-versatile");
+        assert_eq!(settings.cleanup.prompt, "Keep it short.");
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn a_chosen_cleanup_setup_is_kept() {
+        let dir = scratch("cleanup-chosen");
+        let path = dir.join("settings.json");
+        let saved = r#"{
+            "cleanup": {
+                "baseUrl": "https://api.openai.com/v1",
+                "model": "gpt-4o-mini",
+                "apiKey": "sk_kept"
+            }
+        }"#;
+        fs::write(&path, saved).unwrap();
+        let settings = SettingsStore::load(path).get();
+        assert_eq!(settings.cleanup.base_url, "https://api.openai.com/v1");
+        assert_eq!(settings.cleanup.api_key, "sk_kept");
+        fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

@@ -119,10 +119,15 @@ pub async fn inspect_local_model(path: String) -> Result<FoundModel, String> {
         .map_err(|e| e.to_string())?
 }
 
-/// The setup check for the optional cleanup model: cleans a sample sentence.
+/// The setup check for the optional cleanup model: cleans a sample sentence,
+/// with the Groq key when the cleanup has none and points at Groq.
 #[tauri::command]
-pub async fn test_cleanup(cleanup: Cleanup) -> Result<String, String> {
-    crate::cleanup::test(&cleanup).await
+pub async fn test_cleanup(
+    cleanup: Cleanup,
+    store: State<'_, SettingsStore>,
+) -> Result<String, String> {
+    let settings = store.get();
+    crate::cleanup::test(&cleanup, &settings).await
 }
 
 #[tauri::command]

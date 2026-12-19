@@ -48,13 +48,41 @@ pub async fn tidy(settings: &Settings, text: &str) -> Result<Option<String>, Str
     if !settings.cleanup.enabled || !needs_cleanup(text) {
         return Ok(None);
     }
-    run(&settings.cleanup, text).await.map(Some)
+    let key = api_key(&settings.cleanup, settings);
+    run(&settings.cleanup, text, key).await.map(Some)
 }
 
 /// What Settings' *Test* button asks: does this setup clean this sentence?
-pub async fn test(cleanup: &Cleanup) -> Result<String, String> {
+pub async fn test(cleanup: &Cleanup, settings: &Settings) -> Result<String, String> {
     let sample = "um, so like, this is a test, you know?";
-    run(cleanup, sample).await
+    let key = api_key(cleanup, settings);
+    run(cleanup, sample, key).await
+}
+
+/// The key a cleanup request uses: its own, or the Groq one when it points
+/// at Groq and none is set. Another service never gets the Groq key.
+fn api_key<'a>(cleanup: &'a Cleanup, settings: &'a Settings) -> &'a str {
+    let own = cleanup.api_key.trim();
+    if !own.is_empty() {
+        return own;
+    }
+    if on_groq(&cleanup.base_url) {
+        return settings
+            .api_keys
+            .get("groq")
+            .map(|key| key.trim())
+            .unwrap_or("");
+    }
+    ""
+}
+
+/// Whether `base_url` is Groq's own endpoint, not a lookalike such as
+/// `api.groq.com.example`.
+fn on_groq(base_url: &str) -> bool {
+    let url = base_url.trim().trim_end_matches('/');
+    url == "https://api.groq.com"
+        || url.starts_with("https://api.groq.com/")
+        || url.starts_with("https://api.groq.com:")
 }
 
 /// Whether a transcript is worth the round trip. Silence is dropped before
@@ -65,8 +93,8 @@ fn needs_cleanup(text: &str) -> bool {
     words > 1 && trimmed.chars().count() <= MAX_CHARS
 }
 
-async fn run(cleanup: &Cleanup, text: &str) -> Result<String, String> {
-    let key = cleanup.api_key.trim();
+async fn run(cleanup: &Cleanup, text: &str, key: &str) -> Result<String, String> {
+    let key = key.trim();
     if key.is_empty() {
         return Err("no API key for the cleanup model".to_string());
     }
@@ -173,8 +201,11 @@ mod tests {
 
     fn run_once(status: &str, body: &str) -> Result<String, String> {
         let (base_url, server) = one_shot_server(status, body);
-        let result =
-            tauri::async_runtime::block_on(run(&cleanup(format!("{base_url}/v1")), "hello there"));
+        let result = tauri::async_runtime::block_on(run(
+            &cleanup(format!("{base_url}/v1")),
+            "hello there",
+            "sk_test",
+        ));
         server.join().unwrap();
         result
     }
@@ -216,6 +247,29 @@ mod tests {
             tauri::async_runtime::block_on(tidy(&settings, "Hello there.")).unwrap(),
             None
         );
+    }
+
+    #[test]
+    fn the_groq_key_serves_a_groq_cleanup() {
+        let mut settings = Settings::default();
+        settings.api_keys.insert("groq".into(), "gsk_speech".into());
+        let mut cleanup = settings.cleanup.clone();
+        cleanup.base_url = "https://api.groq.com/openai/v1".into();
+        assert_eq!(api_key(&cleanup, &settings), "gsk_speech");
+        // A key of its own wins.
+        cleanup.api_key = "sk_own".into();
+        assert_eq!(api_key(&cleanup, &settings), "sk_own");
+    }
+
+    #[test]
+    fn another_service_never_gets_the_groq_key() {
+        let mut settings = Settings::default();
+        settings.api_keys.insert("groq".into(), "gsk_speech".into());
+        let mut cleanup = settings.cleanup.clone();
+        cleanup.base_url = "https://api.example.com/v1".into();
+        assert_eq!(api_key(&cleanup, &settings), "");
+        cleanup.base_url = "https://api.groq.com.example/v1".into();
+        assert_eq!(api_key(&cleanup, &settings), "");
     }
 
     #[test]

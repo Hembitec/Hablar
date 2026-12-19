@@ -535,6 +535,10 @@ function CleanupSection() {
   >({ state: "idle" });
 
   const patch = (change: Partial<Cleanup>) => update({ cleanup: { ...cleanup, ...change } });
+  // An empty cleanup key falls back to the Groq one, for Groq's address only.
+  const groqKey = settings.apiKeys.groq?.trim() ?? "";
+  const onGroq = /^https:\/\/api\.groq\.com(\/|:|$)/.test(cleanup.baseUrl.trim());
+  const hasKey = Boolean(cleanup.apiKey.trim() || (onGroq && groqKey));
 
   const test = async () => {
     setCheck({ state: "checking" });
@@ -568,7 +572,7 @@ function CleanupSection() {
         <Input
           value={cleanup.baseUrl}
           onChange={(e) => patch({ baseUrl: e.target.value })}
-          placeholder="https://api.openai.com/v1"
+          placeholder="https://api.groq.com/openai/v1"
           className="font-mono text-[13px]"
         />
       </Field>
@@ -576,7 +580,7 @@ function CleanupSection() {
         <Input
           value={cleanup.model}
           onChange={(e) => patch({ model: e.target.value })}
-          placeholder="gpt-4o-mini"
+          placeholder="llama-3.3-70b-versatile"
           className="font-mono text-[13px]"
         />
       </Field>
@@ -603,7 +607,7 @@ function CleanupSection() {
             className="h-11"
             onClick={test}
             busy={check.state === "checking"}
-            disabled={!cleanup.apiKey.trim() || !cleanup.model.trim() || !cleanup.baseUrl.trim()}
+            disabled={!hasKey || !cleanup.model.trim() || !cleanup.baseUrl.trim()}
           >
             {check.state === "checking" ? t("common.testing") : t("common.test")}
           </Button>
