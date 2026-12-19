@@ -55,7 +55,7 @@ Un appui bref au lieu d'un appui long garde l'écoute ouverte jusqu'au suivant. 
 | **Historique avec recherche** | Retrouvez une dictée et recopiez-la si elle a atterri dans la mauvaise fenêtre. Réessayez quand le réseau a lâché. |
 | **Prise en main guidée** | Télécharger le modèle ou coller sa clé, puis faire sa première dictée. Environ deux minutes. |
 | **Barre des menus et zone de notification** | Lancer une dictée, copier la dernière transcription, ouvrir l'historique. Peut se lancer à l'ouverture de session. |
-| **Plus de 30 langues parlées** | Détection automatique, ou choisissez la vôtre pour une transcription plus rapide et plus juste. |
+| **31 langues parlées** | Détection automatique, ou choisissez la vôtre pour une transcription plus rapide et plus juste. |
 | **Clair ou sombre** | Ou selon votre système. Interface en 12 langues. |
 | **Votre micro** | Celui du système ou celui de votre choix. Les sons peuvent être coupés. |
 | **Se met à jour seul** | Les versions signées s'installent entre deux dictées ; les builds non signés s'installent à la main depuis la page des versions. |
@@ -109,35 +109,6 @@ Hablar cherche une nouvelle version sur GitHub au lancement puis toutes les quel
 
 Chaque téléchargement se vérifie avec le fichier `SHA256SUMS` joint à la version : lancez `sha256sum -c SHA256SUMS` sous macOS ou Linux, ou comparez avec `Get-FileHash` sous Windows.
 
-<details>
-<summary><b>Autorisations sur macOS</b></summary>
-
-Hablar demande deux autorisations : **Micro** (pour vous entendre) et **Accessibilité** (pour écrire le texte à votre place). Il n'écoute que pendant la dictée.
-
-Ce build n'est pas notarisé. Si macOS le bloque, cliquez du bouton droit sur l'app dans le Finder puis choisissez **Ouvrir**, ou lancez `xattr -dr com.apple.quarantine /Applications/Hablar.app`, puis autorisez-la dans **Réglages Système → Confidentialité et sécurité**.
-
-</details>
-
-<details>
-<summary><b>Avertissement Windows SmartScreen</b></summary>
-
-Si SmartScreen signale un éditeur inconnu, cliquez sur **Informations complémentaires → Exécuter quand même**. Vous pouvez d'abord vérifier l'installeur avec `SHA256SUMS`.
-
-</details>
-
-<details>
-<summary><b>Linux et Wayland</b></summary>
-
-Les raccourcis globaux fonctionnent sous X11. Sous Wayland, associez un raccourci dans les réglages de votre bureau à cette commande :
-
-```sh
-hablar --toggle
-```
-
-Sous Wayland, le collage passe par `wtype` ou `ydotool` si l'un des deux est installé. Sinon, le texte reste dans le presse-papiers, à vous de le coller.
-
-</details>
-
 ### Compiler depuis les sources
 
 Nécessite [Rust](https://rustup.rs) 1.88+, [Node.js](https://nodejs.org) 20+ et [pnpm](https://pnpm.io) 10.
@@ -151,6 +122,60 @@ pnpm tauri build    # produire un installeur pour votre système
 ```
 
 Sous Linux, installez aussi les [prérequis de Tauri](https://tauri.app/start/prerequisites/#linux) et `libasound2-dev libpulse-dev libxtst-dev libxkbcommon-dev`. Pour travailler sur l'interface seule, lancez `pnpm dev` et ouvrez <http://localhost:1420/preview.html> : pas besoin de compiler le Rust. Plus de détails dans [docs/contributing.md](docs/contributing.md).
+
+## Dépannage
+
+<details>
+<summary><b>macOS n'ouvre pas l'app</b></summary>
+
+Le build actuel n'est ni signé ni notarisé, donc Gatekeeper le bloque la première fois : cliquez du bouton droit sur l'app dans le Finder puis choisissez **Ouvrir** (ou lancez `xattr -dr com.apple.quarantine /Applications/Hablar.app`), puis autorisez-la dans **Réglages Système → Confidentialité et sécurité**.
+
+Hablar demande aussi deux autorisations : **Micro** (pour vous entendre) et **Accessibilité** (pour écrire le texte à votre place), et n'écoute que pendant la dictée. Si rien ne s'écrit, vérifiez les deux dans **Réglages Système → Confidentialité et sécurité**.
+
+</details>
+
+<details>
+<summary><b>Avertissement Windows SmartScreen</b></summary>
+
+Les builds actuels ne sont pas signés, donc SmartScreen signale un éditeur inconnu : cliquez sur **Informations complémentaires → Exécuter quand même**. Vous pouvez d'abord vérifier l'installeur avec `SHA256SUMS`.
+
+</details>
+
+<details>
+<summary><b>Linux : le raccourci ou le collage ne marche pas</b></summary>
+
+Les raccourcis globaux fonctionnent sous X11. Sous Wayland, associez un raccourci dans les réglages de votre bureau à cette commande :
+
+```sh
+hablar --toggle
+```
+
+Sous Wayland, le collage passe par `wtype` ou `ydotool` si l'un des deux est installé. Sinon, le texte reste dans le presse-papiers, à vous de le coller.
+
+Si l'AppImage ne démarre pas, rendez-la exécutable (`chmod +x`) et vérifiez que FUSE est installé ; `--appimage-extract-and-run` marche sans.
+
+</details>
+
+<details>
+<summary><b>Les mises à jour ne s'installent pas</b></summary>
+
+La mise à jour intégrée est désactivée pour la 0.2.0, qui n'est pas signée : **Vérifier les mises à jour** dans Réglages → À propos n'installera pas de nouvelle version. Téléchargez le dernier installeur depuis la [page des versions](https://github.com/Hembitec/Hablar/releases) et installez-le par-dessus l'ancien. Le `.rpm` se met toujours à jour ainsi.
+
+</details>
+
+<details>
+<summary><b>Un modèle de cet ordinateur ne se charge pas</b></summary>
+
+**Utiliser un modèle déjà sur cet ordinateur** accepte les fichiers GGUF (et les fichiers Whisper `.bin`), mais le moteur ne fait tourner que les architectures qu'il prend en charge : Whisper et Parakeet. Un modèle d'une autre famille peut être listé, puis refusé au chargement. Les deux modèles de Hablar fonctionnent toujours : choisissez-en un sous **Sur cet ordinateur**.
+
+</details>
+
+<details>
+<summary><b>Où est le journal ?</b></summary>
+
+**Réglages → À propos → Afficher le fichier journal** l'ouvre. Rien n'est envoyé automatiquement.
+
+</details>
 
 ## Confidentialité
 
@@ -220,7 +245,7 @@ Si Hablar vous fait gagner du temps, une étoile aide d'autres personnes à le t
 
 ## Remerciements
 
-Hablar s'appuie sur [Handy](https://github.com/cjpais/Handy), l'app de dictée open source de CJ Pais : la capture du micro vient de sa bibliothèque [`handy-recorder`](https://crates.io/crates/handy-recorder), et la pastille qui ne vole pas le focus ainsi que le collage adapté à la disposition du clavier en sont adaptés. Voir [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Hablar est un fork de [Parler](https://github.com/Synapsr/Parler), l'app de dictée open source créée par Synapsr et ses contributeurs. Merci pour la base qu'ils nous ont laissée : le moteur de dictée, l'interface et l'intégration desktop multiplateforme. Nous faisons évoluer Hablar à notre façon : Groq par défaut, une interface rafraîchie, pas de service Cloud. Les mentions des composants tiers sont dans [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Licence
 

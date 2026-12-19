@@ -55,7 +55,7 @@ A quick tap instead of a hold keeps listening until your next press. You can cli
 | **Searchable history** | Find any dictation and paste or copy it again, for when it landed in the wrong window. Retry when the network failed. |
 | **Guided setup** | Download the model or paste your key, then try your first dictation. About two minutes. |
 | **Menu bar and tray** | Start a dictation, paste or copy the last transcript, open the history. Can start at login. |
-| **30+ spoken languages** | Auto-detect, or pick yours for faster, more accurate results. |
+| **31 spoken languages** | Auto-detect, or pick yours for faster, more accurate results. |
 | **Light or dark** | Or follow your system. The interface speaks 12 languages. |
 | **Your microphone** | Use the system default or pick one. Sound cues can be turned off. |
 | **Updates itself** | Signed releases install between two dictations; unsigned builds are installed manually from the Releases page. |
@@ -109,35 +109,6 @@ Hablar checks GitHub for a new version at launch and every few hours, and instal
 
 Every download can be checked against the `SHA256SUMS` file attached to the release: run `sha256sum -c SHA256SUMS` on macOS or Linux, or compare `Get-FileHash` on Windows.
 
-<details>
-<summary><b>macOS permissions</b></summary>
-
-Hablar asks for **Microphone** (to hear you) and **Accessibility** (to type the text for you). It only listens while you dictate.
-
-This build is not notarized. If macOS blocks it, right-click the app in Finder and choose **Open**, or run `xattr -dr com.apple.quarantine /Applications/Hablar.app`, then allow it under **System Settings → Privacy & Security**.
-
-</details>
-
-<details>
-<summary><b>Windows SmartScreen warning</b></summary>
-
-If SmartScreen warns about an unknown publisher, click **More info → Run anyway**. You can check the installer against `SHA256SUMS` first.
-
-</details>
-
-<details>
-<summary><b>Linux and Wayland</b></summary>
-
-Global shortcuts work on X11. On Wayland, bind a shortcut in your desktop settings to this command:
-
-```sh
-hablar --toggle
-```
-
-Pasting on Wayland uses `wtype` or `ydotool` when one of them is installed. Otherwise, the text stays on your clipboard for you to paste.
-
-</details>
-
 ### Build from source
 
 Requires [Rust](https://rustup.rs) 1.88+, [Node.js](https://nodejs.org) 20+ and [pnpm](https://pnpm.io) 10.
@@ -151,6 +122,60 @@ pnpm tauri build    # build an installer for your platform
 ```
 
 On Linux, also install the [Tauri prerequisites](https://tauri.app/start/prerequisites/#linux) and `libasound2-dev libpulse-dev libxtst-dev libxkbcommon-dev`. To work on the interface alone, run `pnpm dev` and open <http://localhost:1420/preview.html>: no Rust build needed. More in [docs/contributing.md](docs/contributing.md).
+
+## Troubleshooting
+
+<details>
+<summary><b>macOS won't open the app</b></summary>
+
+The current build is unsigned and not notarized, so Gatekeeper blocks it the first time: right-click the app in Finder and choose **Open** (or run `xattr -dr com.apple.quarantine /Applications/Hablar.app`), then allow it under **System Settings → Privacy & Security**.
+
+Hablar also asks for **Microphone** (to hear you) and **Accessibility** (to type the text for you), and only listens while you dictate. If nothing is typed, check both under **System Settings → Privacy & Security**.
+
+</details>
+
+<details>
+<summary><b>Windows SmartScreen warning</b></summary>
+
+The current builds are unsigned, so SmartScreen warns about an unknown publisher: click **More info → Run anyway**. You can check the installer against `SHA256SUMS` first.
+
+</details>
+
+<details>
+<summary><b>Linux: the shortcut or the paste doesn't work</b></summary>
+
+Global shortcuts work on X11. On Wayland, bind a shortcut in your desktop settings to this command:
+
+```sh
+hablar --toggle
+```
+
+Pasting on Wayland uses `wtype` or `ydotool` when one of them is installed. Otherwise, the text stays on your clipboard for you to paste.
+
+If the AppImage doesn't start, make it executable (`chmod +x`) and check that FUSE is installed; `--appimage-extract-and-run` works without it.
+
+</details>
+
+<details>
+<summary><b>Updates don't install</b></summary>
+
+In-app updates are off for 0.2.0, which is unsigned: **Check for updates** in Settings → About won't install a new version. Download the latest installer from the [Releases page](https://github.com/Hembitec/Hablar/releases) and install it over the old one. The `.rpm` is always updated that way.
+
+</details>
+
+<details>
+<summary><b>A model on this computer won't load</b></summary>
+
+**Use a model already on this computer** accepts GGUF files (and Whisper `.bin` files), but the engine only runs the architectures it supports: Whisper and Parakeet. A model from another family can be listed, then refused when it loads. Hablar's own two models always work: pick one under **On this computer**.
+
+</details>
+
+<details>
+<summary><b>Where is the log?</b></summary>
+
+**Settings → About → Show log file** opens it. Nothing is sent anywhere automatically.
+
+</details>
 
 ## Privacy
 
@@ -220,7 +245,7 @@ If Hablar saves you some typing, a star helps other people find it.
 
 ## Credits
 
-Hablar stands on [Handy](https://github.com/cjpais/Handy), the open-source dictation app by CJ Pais: microphone capture comes from its [`handy-recorder`](https://crates.io/crates/handy-recorder) crate, and the focus-safe overlay and keyboard-layout-aware paste are adapted from it. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Hablar is a fork of [Parler](https://github.com/Synapsr/Parler), the open-source dictation app built by Synapsr and its contributors. We're grateful for the foundation they gave us: the dictation engine, the interface and the cross-platform desktop integration. We're shaping Hablar our own way from there: Groq by default, a refreshed interface, no Cloud service. Third-party notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## License
 
