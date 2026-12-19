@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Hablar",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "identifier": "app.synapsr.hablar",
   "build": {
     "frontendDist": "../dist",
@@ -64,7 +64,7 @@
       "endpoints": [
         "https://github.com/Hembitec/Hablar/releases/latest/download/latest.json"
       ],
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDZDMDE0MUI5NDg1RUYzODMKUldTRDgxNUl1VUVCYkt5WjFXbzJkbHpTazhpbGQ1V3h0M1RiVzNtd1hXU2twNlNoc0kwa1hvRVMK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQ2NjBBNEU0QTE3NjgzQUQKUldTdGczYWg1S1JnMXE2WDF2RzNjNFdsdllTeEVWdnZDSGpDc0VzL1dlZXEwYTg4SjhYam1mZ0kK",
       "requireSignedVersion": true,
       "windows": {
         "installMode": "passive"
