@@ -22,7 +22,12 @@
     "home": "ホーム",
     "history": "履歴",
     "vocabulary": "辞書",
-    "settings": "設定"
+    "settings": "設定",
+    "voiceStudio": "ボイススタジオ",
+    "workspace": "ワークスペース",
+    "system": "システム",
+    "trigger": "トリガー",
+    "aiCleanup": "AI 補正"
   },
   "status": {
     "ready": "準備完了",
@@ -198,7 +203,20 @@
     "seeAll": "すべて表示",
     "empty": "音声入力した内容がここに表示されます。",
     "emptyHint": "どのアプリでも、今すぐ試せます。",
-    "seconds": "{s} 秒"
+    "seconds": "{s} 秒",
+    "studio": "グローバル音声入力",
+    "cleanupOn": "AI 補正オン",
+    "cleanupOff": "AI 補正オフ",
+    "off": "オフ",
+    "selectedMic": "選択中のマイク",
+    "pipeline": {
+      "title": "パイプライン",
+      "configure": "設定",
+      "capture": "録音",
+      "transcribe": "文字起こし",
+      "cleanup": "AI 補正",
+      "output": "出力"
+    }
   },
   "history": {
     "title": "履歴",
@@ -215,7 +233,10 @@
       "note": "音声は送信されるまで、最長7日間このコンピュータに保存されます。"
     },
     "paste": "もう一度貼り付け",
-    "pasteFailed": "貼り付けに失敗"
+    "pasteFailed": "貼り付けに失敗",
+    "filters": "音声入力を絞り込む",
+    "filterAll": "すべて",
+    "filterToday": "今日"
   },
   "vocabulary": {
     "title": "辞書",
@@ -224,7 +245,14 @@
     "add": "追加",
     "remove": "{word} を削除",
     "empty": "まだ単語はありません。たとえば：",
-    "count": "{n} 語"
+    "count": "{n} 語",
+    "activeCount": "有効な用語 {n} 件",
+    "how": {
+      "title": "仕組み",
+      "step1": "登録した単語は、スペルのヒントとして各音声入力に送られます。",
+      "step2": "Whisper モデルはヒントを使いますが、Parakeet は無視します。",
+      "step3": "すべてこのコンピューター内に保存されます。"
+    }
   },
   "problems": {
     "unknownProvider": "設定でサービスを選んでください。",
@@ -390,6 +418,14 @@
       "prompt": "指示",
       "promptHint": "モデルに毎回伝える指示。空欄なら既定の指示を使います。",
       "promptPlaceholder": "この読み取りを整える…"
+    },
+    "savedLocally": "変更はローカルに保存されました",
+    "filters": {
+      "label": "設定カテゴリ",
+      "all": "すべての設定",
+      "engine": "文字起こしとショートカット",
+      "ai": "AI 補正",
+      "general": "一般と情報"
     }
   },
   "updates": {

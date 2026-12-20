@@ -44,12 +44,11 @@ import { useHablar } from "../state";
 import {
   Banner,
   Button,
-  Card,
   Disclosure,
   Field,
   Input,
-  PageHeader,
-  SectionHeader,
+  PillTabs,
+  SectionCard,
   Segmented,
   Select,
   TextArea,
@@ -77,26 +76,51 @@ function Section({
 }) {
   return (
     <div className="rise" style={{ animationDelay: `${delay}ms` }}>
-      <Card>
-        <SectionHeader icon={icon} tint={tint} title={title} description={description} />
+      <SectionCard icon={icon} tint={tint} title={title} description={description}>
         <div className="flex flex-col divide-y divide-border">{children}</div>
-      </Card>
+      </SectionCard>
     </div>
   );
 }
 
+type Filter = "all" | "engine" | "ai" | "general";
+
 export function SettingsPage() {
   const { t } = useT();
+  const [filter, setFilter] = useState<Filter>("all");
+  const show = (category: Exclude<Filter, "all">) => filter === "all" || filter === category;
   return (
-    <div className="flex flex-col gap-4">
-      <PageHeader title={t("settings.title")} subtitle={t("settings.subtitle")} />
-      <Transcription />
-      <Shortcut />
-      <MicrophoneSection />
-      <TextSection />
-      <CleanupSection />
-      <General />
-      <About />
+    <div className="flex flex-col gap-5">
+      <header className="rise flex flex-col gap-4">
+        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h1 className="font-display text-title text-text">{t("settings.title")}</h1>
+            <p className="mt-1.5 text-[14px] text-text-2">{t("settings.subtitle")}</p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-surface px-3 py-1.5 font-mono text-[11.5px] text-text-3 shadow-[inset_0_0_0_1px_var(--border)]">
+            <Check className="size-3.5 text-success" />
+            {t("settings.savedLocally")}
+          </span>
+        </div>
+        <PillTabs
+          label={t("settings.filters.label")}
+          value={filter}
+          onChange={setFilter}
+          options={[
+            { value: "all", label: t("settings.filters.all") },
+            { value: "engine", label: t("settings.filters.engine") },
+            { value: "ai", label: t("settings.filters.ai") },
+            { value: "general", label: t("settings.filters.general") },
+          ]}
+        />
+      </header>
+      {show("engine") && <Transcription />}
+      {show("engine") && <Shortcut />}
+      {show("engine") && <MicrophoneSection />}
+      {show("engine") && <TextSection />}
+      {show("ai") && <CleanupSection />}
+      {show("general") && <General />}
+      {show("general") && <About />}
     </div>
   );
 }

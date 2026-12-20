@@ -22,7 +22,12 @@
     "home": "홈",
     "history": "기록",
     "vocabulary": "단어장",
-    "settings": "설정"
+    "settings": "설정",
+    "voiceStudio": "음성 스튜디오",
+    "workspace": "작업 공간",
+    "system": "시스템",
+    "trigger": "트리거",
+    "aiCleanup": "AI 다듬기"
   },
   "status": {
     "ready": "준비됨",
@@ -198,7 +203,20 @@
     "seeAll": "모두 보기",
     "empty": "받아쓴 내용이 여기에 표시돼요.",
     "emptyHint": "지금 아무 앱에서나 해 보세요.",
-    "seconds": "{s}초"
+    "seconds": "{s}초",
+    "studio": "전체 받아쓰기",
+    "cleanupOn": "AI 다듬기 켜짐",
+    "cleanupOff": "AI 다듬기 꺼짐",
+    "off": "꺼짐",
+    "selectedMic": "선택된 마이크",
+    "pipeline": {
+      "title": "흐름",
+      "configure": "설정",
+      "capture": "녹음",
+      "transcribe": "받아쓰기",
+      "cleanup": "AI 다듬기",
+      "output": "출력"
+    }
   },
   "history": {
     "title": "기록",
@@ -215,7 +233,10 @@
       "note": "오디오는 보낼 때까지 최대 7일 동안 이 컴퓨터에 보관돼요."
     },
     "paste": "다시 붙여넣기",
-    "pasteFailed": "붙여넣기 실패"
+    "pasteFailed": "붙여넣기 실패",
+    "filters": "받아쓰기 필터",
+    "filterAll": "전체",
+    "filterToday": "오늘"
   },
   "vocabulary": {
     "title": "단어장",
@@ -224,7 +245,14 @@
     "add": "추가",
     "remove": "{word} 삭제",
     "empty": "아직 단어가 없어요. 예를 들면:",
-    "count": "단어 {n}개"
+    "count": "단어 {n}개",
+    "activeCount": "활성 용어 {n}개",
+    "how": {
+      "title": "작동 방식",
+      "step1": "등록한 단어는 받아쓰기마다 철자 힌트로 함께 전송됩니다.",
+      "step2": "Whisper 모델은 힌트를 사용하지만 Parakeet은 무시합니다.",
+      "step3": "모든 것이 이 컴퓨터에 남습니다."
+    }
   },
   "problems": {
     "unknownProvider": "설정에서 서비스를 선택하세요.",
@@ -390,6 +418,14 @@
       "prompt": "지시문",
       "promptHint": "모델이 모든 전사에 대해 할 일. 비워 두면 기본 지시문을 사용합니다.",
       "promptPlaceholder": "이 받아쓰기를 정리…"
+    },
+    "savedLocally": "변경 사항이 로컬에 저장됨",
+    "filters": {
+      "label": "설정 분류",
+      "all": "모든 설정",
+      "engine": "받아쓰기 및 단축키",
+      "ai": "AI 다듬기",
+      "general": "일반 및 정보"
     }
   },
   "updates": {

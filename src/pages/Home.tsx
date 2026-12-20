@@ -1,5 +1,17 @@
 import { openUrl } from "@tauri-apps/plugin-opener";
-import { ArrowRight, ArrowUpRight, Download, Gauge, RotateCw, Timer, Type } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  AudioLines,
+  ClipboardPaste,
+  Download,
+  Globe,
+  Mic,
+  RotateCw,
+  Sparkles,
+  TrendingUp,
+} from "lucide-react";
+import { useMemo } from "react";
 import { LocalBanner } from "../components/LocalModel";
 import { useLocalModels, useSize, type LocalModels } from "../components/useLocalModels";
 import { usePercent, useUpdate, useUpdateError } from "../components/useUpdate";
@@ -9,14 +21,19 @@ import { useT } from "../i18n/context";
 import { EmptyHistory, HistoryDays } from "../components/HistoryList";
 import { KeysSentence } from "../components/KeysSentence";
 import { useKeycaps } from "../components/useKeycaps";
-import { api, type Problem } from "../lib/api";
+import { api, modelFor, type HistoryEntry, type Problem } from "../lib/api";
 import { formatDuration, minutesSaved, wordsPerMinute } from "../lib/insights";
+import { LANGUAGES } from "../lib/languages";
+import { providerName } from "../lib/look";
 import { describeProblem, isMicrophoneProblem } from "../lib/problems";
 import { useHablar } from "../state";
-import { Banner, Button, FlowPill, Keycaps, PageHeader, Stat } from "../ui";
+import { Banner, Button, FlowPill, IconTile, Keycaps, Segmented } from "../ui";
 
 /** Dictations shown on the home page. */
 const RECENT = 5;
+
+const CHIP =
+  "inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-[12px] font-medium text-text-2 shadow-[inset_0_0_0_1px_var(--border)]";
 
 export function Home({
   openSettings,
@@ -33,21 +50,63 @@ export function Home({
 
   return (
     <div className="flex flex-col gap-5">
-      <PageHeader title={greeting} subtitle={t("home.subtitle")} />
-      <Hero />
+      <header className="rise flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div>
+          <h1 className="font-display text-title text-text">{greeting}</h1>
+          <p className="mt-1.5 text-[14px] text-text-2">{t("home.subtitle")}</p>
+        </div>
+        <HeaderChips />
+      </header>
       <Problems openSettings={openSettings} local={local} />
       <LocalBanner local={local} />
       <UpdateBanner />
-      <Stats />
-      <Recent openHistory={openHistory} />
+      <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
+        <div className="flex flex-col lg:col-span-7">
+          <Hero />
+        </div>
+        <div className="flex flex-col lg:col-span-5">
+          <Stats />
+        </div>
+      </div>
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+        <div className="lg:col-span-8">
+          <Recent openHistory={openHistory} />
+        </div>
+        <div className="lg:col-span-4">
+          <Pipeline openSettings={openSettings} />
+        </div>
+      </div>
     </div>
   );
 }
 
-/** The one thing to remember, on an ink card. */
+/** The microphone and spoken language, said once under the greeting. */
+function HeaderChips() {
+  const { t } = useT();
+  const { settings } = useHablar();
+  const language =
+    settings.language === "auto"
+      ? t("settings.transcription.languageAuto")
+      : (LANGUAGES.find((l) => l.code === settings.language)?.name ??
+        settings.language.toUpperCase());
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <span className={CHIP}>
+        <Mic className="size-3.5 text-accent" />
+        {settings.microphone ? t("home.selectedMic") : t("settings.microphone.default")}
+      </span>
+      <span className={CHIP}>
+        <Globe className="size-3.5 text-accent" />
+        {language}
+      </span>
+    </div>
+  );
+}
+
+/** The one thing to remember, on an ink card. Its pill follows the dictation. */
 function Hero() {
   const { t, locale } = useT();
-  const { settings, status } = useHablar();
+  const { settings, status, update } = useHablar();
   const keys = useKeycaps()(settings.shortcut);
 
   let title;
@@ -72,17 +131,35 @@ function Hero() {
   }
 
   return (
-    <section
-      className="rise grain relative overflow-hidden rounded-[22px] bg-ink px-7 pt-7 pb-6 text-on-ink shadow-raised"
-      style={{ animationDelay: "60ms" }}
-    >
+    <section className="rise relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-[20px] bg-ink p-6 text-on-ink shadow-raised">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full bg-[radial-gradient(circle,rgb(70_196_134/0.32),transparent_65%)]"
+        className="pointer-events-none absolute -top-24 -right-20 size-80 rounded-full bg-[radial-gradient(circle,rgb(var(--accent-rgb)/0.35),transparent_65%)]"
       />
-      <h2 className="relative font-display text-[34px] leading-[1.15] text-on-ink">{title}</h2>
-      <div className="relative mt-5 flex items-end justify-between gap-4">
-        <p className="max-w-[40ch] text-[13px] leading-relaxed text-on-ink-2">{hint}</p>
+      <div className="relative flex flex-wrap items-center justify-between gap-3">
+        <span className="text-[10.5px] font-semibold tracking-[0.14em] text-accent uppercase">
+          {t("home.studio")}
+        </span>
+        <Segmented
+          tone="ink"
+          value={settings.shortcutMode}
+          onChange={(mode) => update({ shortcutMode: mode })}
+          options={[
+            { value: "smart", label: t("settings.shortcut.smart") },
+            { value: "hold", label: t("settings.shortcut.hold") },
+            { value: "toggle", label: t("settings.shortcut.toggle") },
+          ]}
+        />
+      </div>
+      <div className="relative flex flex-col gap-2">
+        <h2 className="font-display text-[32px] leading-[1.12] text-on-ink">{title}</h2>
+        <p className="max-w-[42ch] text-[13px] leading-relaxed text-on-ink-2">{hint}</p>
+      </div>
+      <div className="relative flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
+        <span className="flex items-center gap-2 text-[12px] text-on-ink-2">
+          <Sparkles className="size-4 text-accent" />
+          {settings.cleanup.enabled ? t("home.cleanupOn") : t("home.cleanupOff")}
+        </span>
         <FlowPill state={pill} />
       </div>
     </section>
@@ -261,15 +338,135 @@ function UpdateBanner() {
 
 function Stats() {
   const { t, locale } = useT();
-  const { stats } = useHablar();
+  const { stats, history } = useHablar();
   const number = new Intl.NumberFormat(locale);
   const speed = wordsPerMinute(stats);
   return (
-    <div className="rise grid grid-cols-3 gap-3" style={{ animationDelay: "120ms" }}>
-      <Stat icon={Type} tint="lime" value={number.format(stats.words)} label={t("home.stats.words")} />
-      <Stat icon={Timer} tint="mint" value={formatDuration(minutesSaved(stats), locale)} label={t("home.stats.saved")} />
-      <Stat icon={Gauge} tint="teal" value={speed ? number.format(speed) : "-"} label={t("home.stats.speed")} />
+    <section className="rise flex h-full flex-col justify-between gap-5 rounded-card bg-surface p-5 shadow-card">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-col gap-1">
+          <span className="text-[10.5px] font-semibold tracking-[0.12em] text-text-3 uppercase">
+            {t("home.stats.words")}
+          </span>
+          <span className="font-display text-[38px] leading-none text-text tabular-nums">
+            {number.format(stats.words)}
+          </span>
+        </div>
+        <IconTile icon={TrendingUp} tint="mint" />
+      </div>
+      <WeekBars history={history} />
+      <div className="grid grid-cols-2 gap-4 border-t border-border pt-4">
+        <div className="flex flex-col gap-1">
+          <span className="font-display text-[22px] leading-none text-text tabular-nums">
+            {formatDuration(minutesSaved(stats), locale)}
+          </span>
+          <span className="text-[12px] text-text-3">{t("home.stats.saved")}</span>
+        </div>
+        <div className="flex flex-col gap-1">
+          <span className="font-display text-[22px] leading-none text-text tabular-nums">
+            {speed ? number.format(speed) : "-"}
+          </span>
+          <span className="text-[12px] text-text-3">{t("home.stats.speed")}</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** This week's dictations, from the history's timestamps: one bar per day. */
+function WeekBars({ history }: { history: HistoryEntry[] }) {
+  const { locale } = useT();
+  const days = useMemo(() => {
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    const day = 86_400_000;
+    return Array.from({ length: 7 }, (_, i) => {
+      const from = start.getTime() - (6 - i) * day;
+      const words = history
+        .filter((entry) => entry.id >= from && entry.id < from + day)
+        .reduce((n, entry) => n + entry.text.trim().split(/\s+/).filter(Boolean).length, 0);
+      return { from, words };
+    });
+  }, [history]);
+  const max = Math.max(1, ...days.map((d) => d.words));
+  const weekday = new Intl.DateTimeFormat(locale, { weekday: "narrow" });
+  return (
+    <div className="flex h-24 items-end justify-between gap-2" aria-hidden="true">
+      {days.map((d) => (
+        <div key={d.from} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
+          <div
+            className={`w-full rounded-sm ${d.words > 0 && d.words === max ? "bg-accent" : "bg-surface-2"}`}
+            style={{ height: `${Math.max(6, Math.round((d.words / max) * 64))}px` }}
+          />
+          <span className="font-mono text-[9.5px] text-text-3">{weekday.format(d.from)}</span>
+        </div>
+      ))}
     </div>
+  );
+}
+
+/** What happens to each dictation, from microphone to text, in one glance. */
+function Pipeline({ openSettings }: { openSettings: () => void }) {
+  const { t } = useT();
+  const { settings, provider, info } = useHablar();
+  const mac = info.platform === "macos";
+  const output = {
+    paste: "settings.output.paste",
+    copy: "settings.output.copy",
+    pasteAndCopy: "settings.output.pasteAndCopy",
+  }[settings.output];
+  const rows = [
+    {
+      icon: Mic,
+      title: t("home.pipeline.capture"),
+      detail: settings.microphone ? t("home.selectedMic") : t("settings.microphone.default"),
+    },
+    {
+      icon: AudioLines,
+      title: t("home.pipeline.transcribe"),
+      detail: `${providerName(provider, t)} · ${provider ? modelFor(settings, provider) : ""}`,
+    },
+    {
+      icon: Sparkles,
+      title: t("home.pipeline.cleanup"),
+      detail: settings.cleanup.enabled ? settings.cleanup.model : t("home.off"),
+    },
+    {
+      icon: ClipboardPaste,
+      title: t("home.pipeline.output"),
+      detail: mac
+        ? t(output)
+        : `${t(output)} (${settings.pasteChord === "ctrlV" ? "Ctrl+V" : "Ctrl+Shift+V"})`,
+    },
+  ];
+  return (
+    <aside className="rise flex flex-col gap-4 rounded-card bg-surface p-5 shadow-card">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="font-display text-heading text-text">{t("home.pipeline.title")}</h2>
+        <button
+          type="button"
+          onClick={openSettings}
+          className="text-[12px] font-medium text-accent-text hover:underline"
+        >
+          {t("home.pipeline.configure")}
+        </button>
+      </div>
+      <ol className="flex flex-col gap-4">
+        {rows.map(({ icon: Icon, title, detail }) => (
+          <li key={title} className="flex items-start gap-3">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-accent">
+              <Icon className="size-4" strokeWidth={1.9} />
+            </span>
+            <span className="flex min-w-0 flex-col">
+              <span className="text-[13px] font-medium text-text">{title}</span>
+              <span className="truncate text-[12px] text-text-3" title={detail}>
+                {detail}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </aside>
   );
 }
 
@@ -279,7 +476,7 @@ function Recent({ openHistory }: { openHistory: () => void }) {
   const { history } = useHablar();
 
   return (
-    <section className="rise mt-3 flex flex-col gap-3" style={{ animationDelay: "180ms" }}>
+    <section className="rise flex flex-col gap-3">
       <div className="flex items-baseline justify-between">
         <h2 className="font-display text-heading text-text">{t("home.recent")}</h2>
         {history.length > 0 && (

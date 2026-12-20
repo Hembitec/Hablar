@@ -22,7 +22,12 @@
     "home": "Start",
     "history": "Geschiedenis",
     "vocabulary": "Woordenlijst",
-    "settings": "Instellingen"
+    "settings": "Instellingen",
+    "voiceStudio": "Spraakstudio",
+    "workspace": "Werkruimte",
+    "system": "Systeem",
+    "trigger": "Trigger",
+    "aiCleanup": "AI-opschoning"
   },
   "status": {
     "ready": "Klaar",
@@ -198,7 +203,20 @@
     "seeAll": "Alles bekijken",
     "empty": "Je dictaten verschijnen hier.",
     "emptyHint": "Probeer het nu, in elke app.",
-    "seconds": "{s} s"
+    "seconds": "{s} s",
+    "studio": "Globaal dicteren",
+    "cleanupOn": "AI-opschoning aan",
+    "cleanupOff": "AI-opschoning uit",
+    "off": "Uit",
+    "selectedMic": "Gekozen microfoon",
+    "pipeline": {
+      "title": "Pijplijn",
+      "configure": "Instellen",
+      "capture": "Opname",
+      "transcribe": "Transcriptie",
+      "cleanup": "AI-opschoning",
+      "output": "Uitvoer"
+    }
   },
   "history": {
     "title": "Geschiedenis",
@@ -215,7 +233,10 @@
       "note": "De opname blijft tot het versturen op deze computer, maximaal 7 dagen."
     },
     "paste": "Opnieuw plakken",
-    "pasteFailed": "Plakken mislukt"
+    "pasteFailed": "Plakken mislukt",
+    "filters": "Dictees filteren",
+    "filterAll": "Alle",
+    "filterToday": "Vandaag"
   },
   "vocabulary": {
     "title": "Woordenlijst",
@@ -224,7 +245,14 @@
     "add": "Toevoegen",
     "remove": "{word} verwijderen",
     "empty": "Nog geen woorden. Bijvoorbeeld:",
-    "count": "{n} woorden"
+    "count": "{n} woorden",
+    "activeCount": "{n} actieve termen",
+    "how": {
+      "title": "Hoe het werkt",
+      "step1": "Je woorden gaan met elk dictee mee als spellinghint.",
+      "step2": "Whisper-modellen gebruiken de hint; Parakeet negeert hem.",
+      "step3": "Alles blijft op deze computer."
+    }
   },
   "problems": {
     "unknownProvider": "Kies een dienst in de instellingen.",
@@ -390,6 +418,14 @@
       "prompt": "Instructie",
       "promptHint": "Wat het model met elk transcript moet doen. Laat leeg voor de standaardinstructie.",
       "promptPlaceholder": "Schoon dit dictee op…"
+    },
+    "savedLocally": "Wijzigingen lokaal opgeslagen",
+    "filters": {
+      "label": "Instellingencategorieën",
+      "all": "Alle instellingen",
+      "engine": "Transcriptie en sneltoets",
+      "ai": "AI-opschoning",
+      "general": "Algemeen en over"
     }
   },
   "updates": {

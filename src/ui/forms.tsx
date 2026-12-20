@@ -122,13 +122,23 @@ export function Segmented<T extends string>({
   options,
   value,
   onChange,
+  tone = "default",
 }: {
   options: { value: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
+  /** `ink` for dark cards, like the home hero. */
+  tone?: "default" | "ink";
 }) {
+  const ink = tone === "ink";
   return (
-    <div className="inline-flex self-start rounded-full bg-surface-2 p-1 shadow-[inset_0_0_0_1px_var(--border)]">
+    <div
+      className={`inline-flex self-start rounded-full p-1 ${
+        ink
+          ? "bg-white/8 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14)]"
+          : "bg-surface-2 shadow-[inset_0_0_0_1px_var(--border)]"
+      }`}
+    >
       {options.map((option) => {
         const active = option.value === value;
         return (
@@ -137,8 +147,14 @@ export function Segmented<T extends string>({
             type="button"
             onClick={() => onChange(option.value)}
             aria-pressed={active}
-            className={`h-8 rounded-full px-4 text-[13px] font-medium transition-all duration-200 ${
-              active ? "bg-surface text-text shadow-card" : "text-text-3 hover:text-text"
+            className={`h-7 rounded-full px-3 text-[11.5px] font-medium transition-all duration-200 ${
+              active
+                ? ink
+                  ? "bg-white/16 text-on-ink"
+                  : "bg-surface text-text shadow-card"
+                : ink
+                  ? "text-on-ink-2 hover:text-on-ink"
+                  : "text-text-3 hover:text-text"
             }`}
           >
             {option.label}
@@ -222,6 +238,43 @@ export function Disclosure({ label, children }: { label: string; children: React
         {label}
       </button>
       {open && <div className="rise mt-3 flex flex-col gap-4">{children}</div>}
+    </div>
+  );
+}
+
+/** Filter pills, one row: the chosen one filled, the others outlined. */
+export function PillTabs<T extends string>({
+  options,
+  value,
+  onChange,
+  label,
+}: {
+  options: { value: T; label: string }[];
+  value: T;
+  onChange: (value: T) => void;
+  label: string;
+}) {
+  return (
+    <div role="tablist" aria-label={label} className="flex flex-wrap items-center gap-2">
+      {options.map((option) => {
+        const active = option.value === value;
+        return (
+          <button
+            key={option.value}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            onClick={() => onChange(option.value)}
+            className={`h-8 rounded-full px-3.5 text-[12px] font-medium transition-colors ${
+              active
+                ? "bg-primary text-on-primary"
+                : "bg-surface text-text-2 shadow-[inset_0_0_0_1px_var(--border)] hover:text-text"
+            }`}
+          >
+            {option.label}
+          </button>
+        );
+      })}
     </div>
   );
 }

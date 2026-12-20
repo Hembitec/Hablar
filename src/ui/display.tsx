@@ -24,12 +24,12 @@ export function Card({
 export type Tint = "mint" | "forest" | "teal" | "lime" | "sage" | "stone";
 
 const TINTS: Record<Tint, string> = {
-  mint: "bg-[#dff4e8] text-[#146a46] dark:bg-[#123425] dark:text-[#7fe3ae]",
-  forest: "bg-[#d3e9dc] text-[#0e5137] dark:bg-[#0f2f24] dark:text-[#8edcb9]",
-  teal: "bg-[#d7f0ec] text-[#0e6458] dark:bg-[#0d2e2d] dark:text-[#72dccd]",
-  lime: "bg-[#e8f3d3] text-[#4a6616] dark:bg-[#253217] dark:text-[#bfe37c]",
-  sage: "bg-[#e3ede6] text-[#3c5849] dark:bg-[#1a2c23] dark:text-[#a9c9b7]",
-  stone: "bg-[#e9ede9] text-[#4e5f55] dark:bg-[#1c2922] dark:text-[#b3c4ba]",
+  mint: "bg-[var(--tint-mint)] text-[var(--tint-mint-fg)]",
+  forest: "bg-[var(--tint-forest)] text-[var(--tint-forest-fg)]",
+  teal: "bg-[var(--tint-teal)] text-[var(--tint-teal-fg)]",
+  lime: "bg-[var(--tint-lime)] text-[var(--tint-lime-fg)]",
+  sage: "bg-[var(--tint-sage)] text-[var(--tint-sage-fg)]",
+  stone: "bg-[var(--tint-stone)] text-[var(--tint-stone-fg)]",
 };
 
 /** An icon on a soft colour tile; each part of the app keeps its tint. */
@@ -145,6 +145,43 @@ export function StatusDot({ tone }: { tone: DotTone }) {
     attention: "bg-danger",
   }[tone];
   return <span className={`inline-block size-2 shrink-0 rounded-full ${color}`} />;
+}
+
+/** A titled settings card: icon, title, description, then its controls. */
+export function SectionCard({
+  icon,
+  tint = "sage",
+  title,
+  description,
+  actions,
+  children,
+  className = "",
+}: {
+  icon?: LucideIcon;
+  tint?: Tint;
+  title: string;
+  description?: string;
+  actions?: ReactNode;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <section className={`rounded-card bg-surface p-5 shadow-card lg:p-6 ${className}`}>
+      <header className="flex items-start justify-between gap-3">
+        <div className="flex items-start gap-3">
+          {icon && <IconTile icon={icon} tint={tint} />}
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <h2 className="font-display text-heading text-text">{title}</h2>
+            {description && (
+              <p className="text-[12.5px] leading-snug text-text-3">{description}</p>
+            )}
+          </div>
+        </div>
+        {actions}
+      </header>
+      <div className="mt-4 flex flex-col gap-3">{children}</div>
+    </section>
+  );
 }
 
 export function Stat({

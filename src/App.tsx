@@ -87,7 +87,7 @@ function Shell() {
       <Sidebar page={page} onNavigate={setPage} />
       <main className="relative flex-1 overflow-y-auto">
         <div data-tauri-drag-region className="sticky top-0 z-10 h-11" />
-        <div key={page} className="mx-auto max-w-[700px] px-10 pb-14">
+        <div key={page} className="mx-auto max-w-[1040px] px-8 pb-14 lg:px-10">
           {page === "home" && (
             <Home
               openSettings={() => setPage("settings")}

@@ -22,7 +22,12 @@
     "home": "Home",
     "history": "Cronologia",
     "vocabulary": "Vocabolario",
-    "settings": "Impostazioni"
+    "settings": "Impostazioni",
+    "voiceStudio": "Studio vocale",
+    "workspace": "Area di lavoro",
+    "system": "Sistema",
+    "trigger": "Attivatore",
+    "aiCleanup": "Pulizia IA"
   },
   "status": {
     "ready": "Pronto",
@@ -198,7 +203,20 @@
     "seeAll": "Vedi tutte",
     "empty": "Le tue dettature appariranno qui.",
     "emptyHint": "Prova ora, in qualsiasi app.",
-    "seconds": "{s} s"
+    "seconds": "{s} s",
+    "studio": "Dettatura globale",
+    "cleanupOn": "Pulizia IA attiva",
+    "cleanupOff": "Pulizia IA disattivata",
+    "off": "Disattivata",
+    "selectedMic": "Microfono selezionato",
+    "pipeline": {
+      "title": "Flusso",
+      "configure": "Configura",
+      "capture": "Cattura",
+      "transcribe": "Trascrizione",
+      "cleanup": "Pulizia IA",
+      "output": "Uscita"
+    }
   },
   "history": {
     "title": "Cronologia",
@@ -215,7 +233,10 @@
       "note": "L'audio resta su questo computer finché non viene inviato, per 7 giorni al massimo."
     },
     "paste": "Incolla di nuovo",
-    "pasteFailed": "Impossibile incollare"
+    "pasteFailed": "Impossibile incollare",
+    "filters": "Filtra le dettature",
+    "filterAll": "Tutte",
+    "filterToday": "Oggi"
   },
   "vocabulary": {
     "title": "Vocabolario",
@@ -224,7 +245,14 @@
     "add": "Aggiungi",
     "remove": "Rimuovi {word}",
     "empty": "Ancora nessuna parola. Per esempio:",
-    "count": "{n} parole"
+    "count": "{n} parole",
+    "activeCount": "{n} termini attivi",
+    "how": {
+      "title": "Come funziona",
+      "step1": "Le tue parole accompagnano ogni dettatura come suggerimento ortografico.",
+      "step2": "I modelli Whisper usano il suggerimento; Parakeet lo ignora.",
+      "step3": "Tutto resta su questo computer."
+    }
   },
   "problems": {
     "unknownProvider": "Scegli un servizio nelle impostazioni.",
@@ -390,6 +418,14 @@
       "prompt": "Istruzione",
       "promptHint": "Cosa deve fare il modello con ogni trascrizione. Lascia vuoto per l'istruzione predefinita.",
       "promptPlaceholder": "Ripulisci questa dettatura…"
+    },
+    "savedLocally": "Modifiche salvate localmente",
+    "filters": {
+      "label": "Categorie di impostazioni",
+      "all": "Tutte le impostazioni",
+      "engine": "Trascrizione e scorciatoia",
+      "ai": "Pulizia IA",
+      "general": "Generali e info"
     }
   },
   "updates": {

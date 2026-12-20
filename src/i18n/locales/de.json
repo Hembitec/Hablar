@@ -22,7 +22,12 @@
     "home": "Start",
     "history": "Verlauf",
     "vocabulary": "Vokabular",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "voiceStudio": "Sprachstudio",
+    "workspace": "Arbeitsbereich",
+    "system": "System",
+    "trigger": "Auslöser",
+    "aiCleanup": "KI-Bereinigung"
   },
   "status": {
     "ready": "Bereit",
@@ -198,7 +203,20 @@
     "seeAll": "Alle anzeigen",
     "empty": "Deine Diktate erscheinen hier.",
     "emptyHint": "Probier es gleich aus, in jeder App.",
-    "seconds": "{s} s"
+    "seconds": "{s} s",
+    "studio": "Globales Diktat",
+    "cleanupOn": "KI-Bereinigung an",
+    "cleanupOff": "KI-Bereinigung aus",
+    "off": "Aus",
+    "selectedMic": "Gewähltes Mikrofon",
+    "pipeline": {
+      "title": "Ablauf",
+      "configure": "Konfigurieren",
+      "capture": "Aufnahme",
+      "transcribe": "Transkription",
+      "cleanup": "KI-Bereinigung",
+      "output": "Ausgabe"
+    }
   },
   "history": {
     "title": "Verlauf",
@@ -215,7 +233,10 @@
       "note": "Die Aufnahme bleibt bis zum Senden auf diesem Computer, höchstens 7 Tage lang."
     },
     "paste": "Erneut einfügen",
-    "pasteFailed": "Einfügen fehlgeschlagen"
+    "pasteFailed": "Einfügen fehlgeschlagen",
+    "filters": "Diktate filtern",
+    "filterAll": "Alle",
+    "filterToday": "Heute"
   },
   "vocabulary": {
     "title": "Vokabular",
@@ -224,7 +245,14 @@
     "add": "Hinzufügen",
     "remove": "{word} entfernen",
     "empty": "Noch keine Wörter. Zum Beispiel:",
-    "count": "{n} Wörter"
+    "count": "{n} Wörter",
+    "activeCount": "{n} aktive Begriffe",
+    "how": {
+      "title": "So funktioniert es",
+      "step1": "Deine Wörter werden bei jedem Diktat als Rechtschreibhinweis mitgeschickt.",
+      "step2": "Whisper-Modelle nutzen den Hinweis; Parakeet ignoriert ihn.",
+      "step3": "Alles bleibt auf diesem Computer."
+    }
   },
   "problems": {
     "unknownProvider": "Wähle in den Einstellungen einen Dienst.",
@@ -390,6 +418,14 @@
       "prompt": "Anweisung",
       "promptHint": "Was das Modell mit jedem Transkript tun soll. Leer lassen für die Standardanweisung.",
       "promptPlaceholder": "Räume dieses Diktat auf…"
+    },
+    "savedLocally": "Änderungen lokal gespeichert",
+    "filters": {
+      "label": "Einstellungs-Kategorien",
+      "all": "Alle Einstellungen",
+      "engine": "Transkription & Tastenkürzel",
+      "ai": "KI-Bereinigung",
+      "general": "Allgemein & Info"
     }
   },
   "updates": {

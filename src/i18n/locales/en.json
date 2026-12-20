@@ -22,7 +22,12 @@
     "home": "Home",
     "history": "History",
     "vocabulary": "Vocabulary",
-    "settings": "Settings"
+    "settings": "Settings",
+    "voiceStudio": "Voice studio",
+    "workspace": "Workspace",
+    "system": "System",
+    "trigger": "Trigger",
+    "aiCleanup": "AI cleanup"
   },
   "status": {
     "ready": "Ready",
@@ -198,7 +203,20 @@
     "seeAll": "See all",
     "empty": "Your dictations will appear here.",
     "emptyHint": "Try it now, in any app.",
-    "seconds": "{s} s"
+    "seconds": "{s} s",
+    "studio": "Global dictation",
+    "cleanupOn": "AI cleanup on",
+    "cleanupOff": "AI cleanup off",
+    "off": "Off",
+    "selectedMic": "Selected microphone",
+    "pipeline": {
+      "title": "Pipeline",
+      "configure": "Configure",
+      "capture": "Capture",
+      "transcribe": "Transcribe",
+      "cleanup": "AI cleanup",
+      "output": "Output"
+    }
   },
   "history": {
     "title": "History",
@@ -215,7 +233,10 @@
       "note": "The audio stays on this computer until it's sent, for 7 days at most."
     },
     "paste": "Paste again",
-    "pasteFailed": "Could not paste"
+    "pasteFailed": "Could not paste",
+    "filters": "Filter dictations",
+    "filterAll": "All",
+    "filterToday": "Today"
   },
   "vocabulary": {
     "title": "Vocabulary",
@@ -224,7 +245,14 @@
     "add": "Add",
     "remove": "Remove {word}",
     "empty": "No words yet. For example:",
-    "count": "{n} words"
+    "count": "{n} words",
+    "activeCount": "{n} active terms",
+    "how": {
+      "title": "How it works",
+      "step1": "Your words are sent with each dictation as a spelling hint.",
+      "step2": "Whisper models use the hint; Parakeet ignores it.",
+      "step3": "Everything stays on this computer."
+    }
   },
   "problems": {
     "unknownProvider": "Choose a service in the settings.",
@@ -390,6 +418,14 @@
       "prompt": "Instruction",
       "promptHint": "What the model is told to do with every transcript. Leave it empty for the default.",
       "promptPlaceholder": "Clean up this dictation…"
+    },
+    "savedLocally": "Changes saved locally",
+    "filters": {
+      "label": "Settings categories",
+      "all": "All settings",
+      "engine": "Transcription & Shortcut",
+      "ai": "AI Cleanup",
+      "general": "General & About"
     }
   },
   "updates": {

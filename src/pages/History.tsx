@@ -5,7 +5,7 @@ import { UnsentList } from "../components/UnsentList";
 import { useT } from "../i18n/context";
 import { api } from "../lib/api";
 import { useHablar } from "../state";
-import { Button, Input, PageHeader } from "../ui";
+import { Button, Input, PillTabs } from "../ui";
 
 /** Dictations drawn at a time; more on demand keeps long histories quick. */
 const PAGE = 60;
@@ -14,28 +14,50 @@ const PAGE = 60;
 const fold = (text: string) =>
   text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
+type Filter = "all" | "today";
+
 export function HistoryPage() {
   const { t, locale } = useT();
   const { history } = useHablar();
   const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<Filter>("all");
   const [shown, setShown] = useState(PAGE);
 
   const matches = useMemo(() => {
     const needle = fold(query.trim());
-    return needle ? history.filter((entry) => fold(entry.text).includes(needle)) : history;
-  }, [history, query]);
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    return history.filter(
+      (entry) =>
+        (filter === "all" || entry.id >= start.getTime()) &&
+        (!needle || fold(entry.text).includes(needle)),
+    );
+  }, [history, query, filter]);
 
   // A new search starts from the top.
-  useEffect(() => setShown(PAGE), [query]);
+  useEffect(() => setShown(PAGE), [query, filter]);
 
   const count = new Intl.NumberFormat(locale).format(history.length);
 
   return (
     <>
-      <PageHeader
-        title={t("history.title")}
-        subtitle={history.length === 1 ? t("history.countOne") : t("history.count", { n: count })}
-      />
+      <header className="rise mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div>
+          <h1 className="font-display text-title text-text">{t("history.title")}</h1>
+          <p className="mt-1.5 text-[14px] text-text-2">
+            {history.length === 1 ? t("history.countOne") : t("history.count", { n: count })}
+          </p>
+        </div>
+        <PillTabs
+          label={t("history.filters")}
+          value={filter}
+          onChange={setFilter}
+          options={[
+            { value: "all", label: t("history.filterAll") },
+            { value: "today", label: t("history.filterToday") },
+          ]}
+        />
+      </header>
 
       {/* Unsent dictations first: they wait for the person. */}
       <div className="mb-5 empty:hidden">

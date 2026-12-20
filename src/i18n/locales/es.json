@@ -22,7 +22,12 @@
     "home": "Inicio",
     "history": "Historial",
     "vocabulary": "Vocabulario",
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "voiceStudio": "Estudio de voz",
+    "workspace": "Espacio de trabajo",
+    "system": "Sistema",
+    "trigger": "Activador",
+    "aiCleanup": "Limpieza con IA"
   },
   "status": {
     "ready": "Listo",
@@ -198,7 +203,20 @@
     "seeAll": "Ver todo",
     "empty": "Tus dictados aparecerán aquí.",
     "emptyHint": "Pruébalo ahora, en cualquier app.",
-    "seconds": "{s} s"
+    "seconds": "{s} s",
+    "studio": "Dictado global",
+    "cleanupOn": "Limpieza con IA activada",
+    "cleanupOff": "Limpieza con IA desactivada",
+    "off": "Desactivada",
+    "selectedMic": "Micrófono seleccionado",
+    "pipeline": {
+      "title": "Flujo",
+      "configure": "Configurar",
+      "capture": "Captura",
+      "transcribe": "Transcribir",
+      "cleanup": "Limpieza IA",
+      "output": "Salida"
+    }
   },
   "history": {
     "title": "Historial",
@@ -215,7 +233,10 @@
       "note": "El audio se queda en este equipo hasta que se envíe, 7 días como máximo."
     },
     "paste": "Pegar de nuevo",
-    "pasteFailed": "No se pudo pegar"
+    "pasteFailed": "No se pudo pegar",
+    "filters": "Filtrar dictados",
+    "filterAll": "Todos",
+    "filterToday": "Hoy"
   },
   "vocabulary": {
     "title": "Vocabulario",
@@ -224,7 +245,14 @@
     "add": "Añadir",
     "remove": "Quitar {word}",
     "empty": "Aún no hay palabras. Por ejemplo:",
-    "count": "{n} palabras"
+    "count": "{n} palabras",
+    "activeCount": "{n} términos activos",
+    "how": {
+      "title": "Cómo funciona",
+      "step1": "Tus palabras se envían con cada dictado como sugerencia ortográfica.",
+      "step2": "Los modelos Whisper usan la sugerencia; Parakeet la ignora.",
+      "step3": "Todo se queda en este ordenador."
+    }
   },
   "problems": {
     "unknownProvider": "Elige un servicio en los ajustes.",
@@ -390,6 +418,14 @@
       "prompt": "Instrucción",
       "promptHint": "Lo que se le pide al modelo con cada transcripción. Déjalo vacío para la instrucción por defecto.",
       "promptPlaceholder": "Limpia este dictado…"
+    },
+    "savedLocally": "Cambios guardados localmente",
+    "filters": {
+      "label": "Categorías de ajustes",
+      "all": "Todos los ajustes",
+      "engine": "Transcripción y atajo",
+      "ai": "Limpieza IA",
+      "general": "General y acerca de"
     }
   },
   "updates": {

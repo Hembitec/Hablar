@@ -22,7 +22,12 @@
     "home": "首页",
     "history": "历史记录",
     "vocabulary": "词汇表",
-    "settings": "设置"
+    "settings": "设置",
+    "voiceStudio": "语音工作室",
+    "workspace": "工作区",
+    "system": "系统",
+    "trigger": "触发键",
+    "aiCleanup": "AI 润色"
   },
   "status": {
     "ready": "就绪",
@@ -198,7 +203,20 @@
     "seeAll": "查看全部",
     "empty": "你的听写内容会显示在这里。",
     "emptyHint": "现在就在任意应用里试试吧。",
-    "seconds": "{s} 秒"
+    "seconds": "{s} 秒",
+    "studio": "全局听写",
+    "cleanupOn": "AI 润色已开启",
+    "cleanupOff": "AI 润色已关闭",
+    "off": "已关闭",
+    "selectedMic": "已选麦克风",
+    "pipeline": {
+      "title": "流程",
+      "configure": "配置",
+      "capture": "录音",
+      "transcribe": "转写",
+      "cleanup": "AI 润色",
+      "output": "输出"
+    }
   },
   "history": {
     "title": "历史记录",
@@ -215,7 +233,10 @@
       "note": "音频在发送前会保存在这台电脑上，最多保留 7 天。"
     },
     "paste": "再次粘贴",
-    "pasteFailed": "粘贴失败"
+    "pasteFailed": "粘贴失败",
+    "filters": "筛选听写",
+    "filterAll": "全部",
+    "filterToday": "今天"
   },
   "vocabulary": {
     "title": "词汇表",
@@ -224,7 +245,14 @@
     "add": "添加",
     "remove": "移除 {word}",
     "empty": "还没有词语。例如：",
-    "count": "{n} 个词"
+    "count": "{n} 个词",
+    "activeCount": "{n} 个生效词条",
+    "how": {
+      "title": "工作原理",
+      "step1": "你的词条会随每次听写作为拼写提示发送。",
+      "step2": "Whisper 模型会使用提示；Parakeet 会忽略它。",
+      "step3": "所有内容都留在这台电脑上。"
+    }
   },
   "problems": {
     "unknownProvider": "请在设置中选择一个服务。",
@@ -390,6 +418,14 @@
       "prompt": "指令",
       "promptHint": "告诉模型如何处理每段转录。留空则使用默认指令。",
       "promptPlaceholder": "整理这段听写…"
+    },
+    "savedLocally": "更改已保存在本地",
+    "filters": {
+      "label": "设置分类",
+      "all": "所有设置",
+      "engine": "转写与快捷键",
+      "ai": "AI 润色",
+      "general": "通用与关于"
     }
   },
   "updates": {

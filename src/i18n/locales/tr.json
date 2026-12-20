@@ -22,7 +22,12 @@
     "home": "Ana Sayfa",
     "history": "Geçmiş",
     "vocabulary": "Sözlük",
-    "settings": "Ayarlar"
+    "settings": "Ayarlar",
+    "voiceStudio": "Ses stüdyosu",
+    "workspace": "Çalışma alanı",
+    "system": "Sistem",
+    "trigger": "Tetikleyici",
+    "aiCleanup": "Yapay zekâ temizliği"
   },
   "status": {
     "ready": "Hazır",
@@ -198,7 +203,20 @@
     "seeAll": "Tümünü gör",
     "empty": "Dikteleriniz burada görünecek.",
     "emptyHint": "Hemen deneyin, istediğiniz uygulamada.",
-    "seconds": "{s} sn"
+    "seconds": "{s} sn",
+    "studio": "Genel dikte",
+    "cleanupOn": "Yapay zekâ temizliği açık",
+    "cleanupOff": "Yapay zekâ temizliği kapalı",
+    "off": "Kapalı",
+    "selectedMic": "Seçili mikrofon",
+    "pipeline": {
+      "title": "Akış",
+      "configure": "Yapılandır",
+      "capture": "Kayıt",
+      "transcribe": "Yazıya dökme",
+      "cleanup": "Yapay zekâ temizliği",
+      "output": "Çıktı"
+    }
   },
   "history": {
     "title": "Geçmiş",
@@ -215,7 +233,10 @@
       "note": "Ses kaydı, gönderilene kadar en fazla 7 gün bu bilgisayarda kalır."
     },
     "paste": "Tekrar yapıştır",
-    "pasteFailed": "Yapıştırılamadı"
+    "pasteFailed": "Yapıştırılamadı",
+    "filters": "Dikteleri filtrele",
+    "filterAll": "Tümü",
+    "filterToday": "Bugün"
   },
   "vocabulary": {
     "title": "Sözlük",
@@ -224,7 +245,14 @@
     "add": "Ekle",
     "remove": "Kaldır: {word}",
     "empty": "Henüz kelime yok. Örneğin:",
-    "count": "{n} kelime"
+    "count": "{n} kelime",
+    "activeCount": "{n} etkin terim",
+    "how": {
+      "title": "Nasıl çalışır",
+      "step1": "Sözcükleriniz her dikteyle birlikte yazım ipucu olarak gönderilir.",
+      "step2": "Whisper modelleri ipucunu kullanır; Parakeet yok sayar.",
+      "step3": "Her şey bu bilgisayarda kalır."
+    }
   },
   "problems": {
     "unknownProvider": "Ayarlardan bir hizmet seçin.",
@@ -390,6 +418,14 @@
       "prompt": "Talimat",
       "promptHint": "Modelin her transkriptle ne yapacağı. Varsayılan için boş bırak.",
       "promptPlaceholder": "Bu dikteyi temizle…"
+    },
+    "savedLocally": "Değişiklikler yerel olarak kaydedildi",
+    "filters": {
+      "label": "Ayar kategorileri",
+      "all": "Tüm ayarlar",
+      "engine": "Yazıya dökme ve kısayol",
+      "ai": "Yapay zekâ temizliği",
+      "general": "Genel ve hakkında"
     }
   },
   "updates": {

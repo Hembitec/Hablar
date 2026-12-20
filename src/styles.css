@@ -9,44 +9,41 @@
  * stay reserved for errors and warnings.
  */
 :root {
-  --canvas: #edf4ef;
-  --sidebar: #124a35;
-  --sidebar-border: rgb(255 255 255 / 0.1);
-  --sidebar-text: #f0f8f3;
-  --sidebar-text-2: #bfd2c9;
-  --sidebar-text-3: #a9c0b6;
+  --canvas: #f5fbf3;
+  --sidebar: #ffffff;
+  --sidebar-border: rgb(23 29 25 / 0.1);
+  --sidebar-text: #171d19;
+  --sidebar-text-2: #3d4a41;
+  --sidebar-text-3: #6d7a70;
   --surface: #ffffff;
-  --surface-2: #f1f7f2;
-  --border: rgb(12 59 42 / 0.1);
-  --border-strong: rgb(12 59 42 / 0.2);
-  --text: #10261c;
-  --text-2: #395447;
-  --text-3: #526b5e;
-  --primary: #136b49;
+  --surface-2: #eff5ee;
+  --border: rgb(61 74 65 / 0.14);
+  --border-strong: rgb(61 74 65 / 0.26);
+  --text: #171d19;
+  --text-2: #3d4a41;
+  --text-3: #52655a;
+  --primary: #006d43;
   --on-primary: #ffffff;
-  --accent: #198457;
-  --accent-rgb: 25 132 87;
-  --accent-soft: rgb(25 132 87 / 0.12);
-  /* Green dark enough for small text on light surfaces. */
-  --accent-text: #126043;
-  /* Text on an accent fill: white reads on the mid green. */
+  --accent: #006d43;
+  --accent-rgb: 0 109 67;
+  --accent-soft: rgb(0 109 67 / 0.1);
+  --accent-text: #005736;
   --on-accent: #ffffff;
   --success: #17734c;
   --success-soft: rgb(23 115 76 / 0.12);
   --warning: #9a5a0d;
   --warning-soft: rgb(154 90 13 / 0.12);
-  --danger: #b3261e;
-  --danger-soft: rgb(179 38 30 / 0.09);
-  --danger-text: #9c211b;
-  /* The dark green "ink" surfaces: hero card, key card, the dictation pill. */
-  --ink: #0d3a29;
-  --ink-2: #185440;
+  --danger: #ba1a1a;
+  --danger-soft: rgb(186 26 26 / 0.09);
+  --danger-text: #93000a;
+  --ink: #00341e;
+  --ink-2: #0b4a2e;
   --on-ink: #f2faf5;
   --on-ink-2: rgb(242 250 245 / 0.76);
   --stage-dot: rgb(255 255 255 / 0.1);
-  --elev-card: 0 1px 2px rgb(12 59 42 / 0.05), 0 0 0 1px var(--border);
-  --elev-raised: 0 18px 40px -18px rgb(9 50 35 / 0.32), 0 0 0 1px var(--border);
-  --grain-opacity: 0.26;
+  --elev-card: 0 1px 2px rgb(23 29 25 / 0.04), 0 0 0 1px var(--border);
+  --elev-raised: 0 18px 40px -18px rgb(0 52 30 / 0.32), 0 0 0 1px var(--border);
+  --grain-opacity: 0.2;
   color-scheme: light;
 }
 
@@ -56,34 +53,33 @@
  */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --canvas: #08130e;
-    --sidebar: #0c1f17;
-    --sidebar-border: rgb(255 255 255 / 0.07);
-    --sidebar-text: #edf6f0;
-    --sidebar-text-2: #bcc7c0;
-    --sidebar-text-3: #a5b1ab;
-    --surface: #10241b;
-    --surface-2: #163023;
-    --border: rgb(180 235 205 / 0.09);
-    --border-strong: rgb(180 235 205 / 0.18);
-    --text: #edf6f0;
-    --text-2: #b8d0c2;
-    --text-3: #8ba89a;
-    --primary: #4ecf90;
-    --on-primary: #052013;
-    --accent: #46c486;
-    --accent-rgb: 70 196 134;
-    --accent-soft: rgb(70 196 134 / 0.16);
+    --canvas: #0f1511;
+    --sidebar: #0a100c;
+    --sidebar-border: rgb(255 255 255 / 0.08);
+    --sidebar-text: #dee4dd;
+    --sidebar-text-2: #bccabe;
+    --sidebar-text-3: #87948a;
+    --surface: #171d19;
+    --surface-2: #1b211d;
+    --border: rgb(188 202 190 / 0.12);
+    --border-strong: rgb(188 202 190 / 0.22);
+    --text: #dee4dd;
+    --text-2: #bccabe;
+    --text-3: #87948a;
+    --primary: #67dc9e;
+    --on-primary: #003921;
+    --accent: #67dc9e;
+    --accent-rgb: 103 220 158;
+    --accent-soft: rgb(103 220 158 / 0.14);
     --accent-text: #83e3b2;
-    /* Text on an accent fill: the dark ink reads on the bright green. */
     --on-accent: #04170d;
     --success: #5cd695;
     --success-soft: rgb(92 214 149 / 0.14);
     --warning: #e7b055;
     --warning-soft: rgb(231 176 85 / 0.14);
-    --danger: #ff8f85;
-    --danger-soft: rgb(255 143 133 / 0.13);
-    --danger-text: #ffa39b;
+    --danger: #ffb4ab;
+    --danger-soft: rgb(255 180 171 / 0.13);
+    --danger-text: #ffdad6;
     --ink: #071b12;
     --ink-2: #0f3222;
     --on-ink: #f2faf5;
@@ -91,39 +87,39 @@
     --stage-dot: rgb(255 255 255 / 0.08);
     --elev-card: 0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / 0.25);
     --elev-raised: 0 18px 40px -18px rgb(0 0 0 / 0.65), 0 0 0 1px var(--border);
-    --grain-opacity: 0.16;
+    --grain-opacity: 0.14;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --canvas: #08130e;
-  --sidebar: #0c1f17;
-  --sidebar-border: rgb(255 255 255 / 0.07);
-  --sidebar-text: #edf6f0;
-  --sidebar-text-2: #bcc7c0;
-  --sidebar-text-3: #a5b1ab;
-  --surface: #10241b;
-  --surface-2: #163023;
-  --border: rgb(180 235 205 / 0.09);
-  --border-strong: rgb(180 235 205 / 0.18);
-  --text: #edf6f0;
-  --text-2: #b8d0c2;
-  --text-3: #8ba89a;
-  --primary: #4ecf90;
-  --on-primary: #052013;
-  --accent: #46c486;
-  --accent-rgb: 70 196 134;
-  --accent-soft: rgb(70 196 134 / 0.16);
+  --canvas: #0f1511;
+  --sidebar: #0a100c;
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --sidebar-text: #dee4dd;
+  --sidebar-text-2: #bccabe;
+  --sidebar-text-3: #87948a;
+  --surface: #171d19;
+  --surface-2: #1b211d;
+  --border: rgb(188 202 190 / 0.12);
+  --border-strong: rgb(188 202 190 / 0.22);
+  --text: #dee4dd;
+  --text-2: #bccabe;
+  --text-3: #87948a;
+  --primary: #67dc9e;
+  --on-primary: #003921;
+  --accent: #67dc9e;
+  --accent-rgb: 103 220 158;
+  --accent-soft: rgb(103 220 158 / 0.14);
   --accent-text: #83e3b2;
   --on-accent: #04170d;
   --success: #5cd695;
   --success-soft: rgb(92 214 149 / 0.14);
   --warning: #e7b055;
   --warning-soft: rgb(231 176 85 / 0.14);
-  --danger: #ff8f85;
-  --danger-soft: rgb(255 143 133 / 0.13);
-  --danger-text: #ffa39b;
+  --danger: #ffb4ab;
+  --danger-soft: rgb(255 180 171 / 0.13);
+  --danger-text: #ffdad6;
   --ink: #071b12;
   --ink-2: #0f3222;
   --on-ink: #f2faf5;
@@ -131,20 +127,57 @@
   --stage-dot: rgb(255 255 255 / 0.08);
   --elev-card: 0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / 0.25);
   --elev-raised: 0 18px 40px -18px rgb(0 0 0 / 0.65), 0 0 0 1px var(--border);
-  --grain-opacity: 0.16;
+  --grain-opacity: 0.14;
   color-scheme: dark;
 }
 
-/* Tailwind's `dark:` follows the same rule as the tokens. */
-@custom-variant dark {
-  @media (prefers-color-scheme: dark) {
-    &:where(:root:not([data-theme="light"]) *) {
-      @slot;
-    }
+/* Icon-tile tints. They follow the theme like every other token: Tailwind's
+ * dark: utilities only see the system preference, not the app's override. */
+:root {
+  --tint-mint: #dff4e8;
+  --tint-mint-fg: #146a46;
+  --tint-forest: #d3e9dc;
+  --tint-forest-fg: #0e5137;
+  --tint-teal: #d7f0ec;
+  --tint-teal-fg: #0e6458;
+  --tint-lime: #e8f3d3;
+  --tint-lime-fg: #4a6616;
+  --tint-sage: #e3ede6;
+  --tint-sage-fg: #3c5849;
+  --tint-stone: #e9ede9;
+  --tint-stone-fg: #4e5f55;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --tint-mint: #123425;
+    --tint-mint-fg: #7fe3ae;
+    --tint-forest: #0f2f24;
+    --tint-forest-fg: #8edcb9;
+    --tint-teal: #0d2e2d;
+    --tint-teal-fg: #72dccd;
+    --tint-lime: #253217;
+    --tint-lime-fg: #bfe37c;
+    --tint-sage: #1a2c23;
+    --tint-sage-fg: #a9c9b7;
+    --tint-stone: #1c2922;
+    --tint-stone-fg: #b3c4ba;
   }
-  &:where(:root[data-theme="dark"] *) {
-    @slot;
-  }
+}
+
+:root[data-theme="dark"] {
+  --tint-mint: #123425;
+  --tint-mint-fg: #7fe3ae;
+  --tint-forest: #0f2f24;
+  --tint-forest-fg: #8edcb9;
+  --tint-teal: #0d2e2d;
+  --tint-teal-fg: #72dccd;
+  --tint-lime: #253217;
+  --tint-lime-fg: #bfe37c;
+  --tint-sage: #1a2c23;
+  --tint-sage-fg: #a9c9b7;
+  --tint-stone: #1c2922;
+  --tint-stone-fg: #b3c4ba;
 }
 
 @theme inline {
@@ -191,7 +224,7 @@
   --text-heading: 1.375rem;
   --text-heading--line-height: 1.2;
 
-  --radius-card: 1.125rem;
+  --radius-card: 1rem;
   --shadow-card: var(--elev-card);
   --shadow-raised: var(--elev-raised);
 }

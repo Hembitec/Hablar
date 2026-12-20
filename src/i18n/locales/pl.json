@@ -22,7 +22,12 @@
     "home": "Start",
     "history": "Historia",
     "vocabulary": "Słownik",
-    "settings": "Ustawienia"
+    "settings": "Ustawienia",
+    "voiceStudio": "Studio głosu",
+    "workspace": "Obszar roboczy",
+    "system": "System",
+    "trigger": "Wyzwalacz",
+    "aiCleanup": "Czyszczenie AI"
   },
   "status": {
     "ready": "Gotowy",
@@ -198,7 +203,20 @@
     "seeAll": "Pokaż wszystkie",
     "empty": "Tu pojawią się twoje dyktowania.",
     "emptyHint": "Wypróbuj teraz, w dowolnej aplikacji.",
-    "seconds": "{s} s"
+    "seconds": "{s} s",
+    "studio": "Dyktowanie globalne",
+    "cleanupOn": "Czyszczenie AI włączone",
+    "cleanupOff": "Czyszczenie AI wyłączone",
+    "off": "Wyłączone",
+    "selectedMic": "Wybrany mikrofon",
+    "pipeline": {
+      "title": "Przepływ",
+      "configure": "Konfiguruj",
+      "capture": "Nagrywanie",
+      "transcribe": "Transkrypcja",
+      "cleanup": "Czyszczenie AI",
+      "output": "Wyjście"
+    }
   },
   "history": {
     "title": "Historia",
@@ -215,7 +233,10 @@
       "note": "Nagranie zostaje na tym komputerze do czasu wysłania, najdłużej przez 7 dni."
     },
     "paste": "Wklej ponownie",
-    "pasteFailed": "Nie udało się wkleić"
+    "pasteFailed": "Nie udało się wkleić",
+    "filters": "Filtruj dyktowania",
+    "filterAll": "Wszystkie",
+    "filterToday": "Dzisiaj"
   },
   "vocabulary": {
     "title": "Słownik",
@@ -224,7 +245,14 @@
     "add": "Dodaj",
     "remove": "Usuń „{word}”",
     "empty": "Na razie brak słów. Na przykład:",
-    "count": "Słowa: {n}"
+    "count": "Słowa: {n}",
+    "activeCount": "{n} aktywnych terminów",
+    "how": {
+      "title": "Jak to działa",
+      "step1": "Twoje słowa są wysyłane z każdym dyktowaniem jako podpowiedź ortograficzna.",
+      "step2": "Modele Whisper używają podpowiedzi; Parakeet ją ignoruje.",
+      "step3": "Wszystko zostaje na tym komputerze."
+    }
   },
   "problems": {
     "unknownProvider": "Wybierz usługę w ustawieniach.",
@@ -390,6 +418,14 @@
       "prompt": "Instrukcja",
       "promptHint": "Co model ma robić z każdą transkrypcją. Zostaw puste, aby użyć domyślnej.",
       "promptPlaceholder": "Oczyść to dyktowanie…"
+    },
+    "savedLocally": "Zmiany zapisane lokalnie",
+    "filters": {
+      "label": "Kategorie ustawień",
+      "all": "Wszystkie ustawienia",
+      "engine": "Transkrypcja i skrót",
+      "ai": "Czyszczenie AI",
+      "general": "Ogólne i informacje"
     }
   },
   "updates": {
