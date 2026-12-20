@@ -1781,7 +1781,7 @@ dependencies = [
 
 [[package]]
 name = "hablar"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "arboard",
  "core-foundation 0.10.1",
