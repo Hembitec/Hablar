@@ -58,7 +58,7 @@ A quick tap instead of a hold keeps listening until your next press. You can cli
 | **31 spoken languages** | Auto-detect, or pick yours for faster, more accurate results. |
 | **Light or dark** | Or follow your system. The interface speaks 12 languages. |
 | **Your microphone** | Use the system default or pick one. Sound cues can be turned off. |
-| **Updates itself** | Signed releases install between two dictations; unsigned builds are installed manually from the Releases page. |
+| **Updates itself** | New versions install themselves between two dictations. |
 
 ## Speech-to-text providers and pricing
 
@@ -99,13 +99,13 @@ Already downloaded a speech model for another app, such as HEX or Handy? Under *
 
 | Platform | Latest version |
 | --- | --- |
-| macOS 11 or later (Apple Silicon and Intel) | [Hablar-macOS.dmg](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-macOS.dmg), universal (unsigned build) |
+| macOS 11 or later (Apple Silicon and Intel) | [Hablar-macOS.dmg](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-macOS.dmg), universal, not notarized |
 | Windows 10 and 11 | [Installer (.exe)](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Windows-x64-setup.exe) or [.msi](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Windows-x64.msi) |
 | Linux (x64) | [.AppImage](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Linux-x86_64.AppImage), [.deb](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Linux-amd64.deb) or [.rpm](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Linux-x86_64.rpm) |
 
-**Heads up:** the 0.2.0 downloads are **unsigned** — they were built without Apple, Windows or updater signing keys — so macOS Gatekeeper and Windows SmartScreen will warn you (see below), and in-app updates are off for this release. Install new versions from the [Releases page](https://github.com/Hembitec/Hablar/releases) over the old one.
+**Heads up:** the downloads are **not signed by Apple or Microsoft** yet, so macOS Gatekeeper and Windows SmartScreen will warn you the first time (see [Troubleshooting](#troubleshooting)). In-app updates are signed with the project's own updater key and work.
 
-Hablar checks GitHub for a new version at launch and every few hours, and installs it between two dictations once releases are built with the project's signing key. Updates must carry that signature, or Hablar refuses them. The `.rpm` is the exception: install new versions from here.
+Hablar checks GitHub for a new version at launch and every few hours, and installs it between two dictations. Updates must carry the project's signature, or Hablar refuses them. The `.rpm` is the exception: install new versions from here.
 
 Every download can be checked against the `SHA256SUMS` file attached to the release: run `sha256sum -c SHA256SUMS` on macOS or Linux, or compare `Get-FileHash` on Windows.
 
@@ -159,7 +159,7 @@ If the AppImage doesn't start, make it executable (`chmod +x`) and check that FU
 <details>
 <summary><b>Updates don't install</b></summary>
 
-In-app updates are off for 0.2.0, which is unsigned: **Check for updates** in Settings → About won't install a new version. Download the latest installer from the [Releases page](https://github.com/Hembitec/Hablar/releases) and install it over the old one. The `.rpm` is always updated that way.
+If you still run an older unsigned build (0.2.0), in-app updates are off in it: install the latest version once from the [Releases page](https://github.com/Hembitec/Hablar/releases) over the old one. From 0.2.1 on, Hablar updates itself; the `.rpm` is always updated from the Releases page.
 
 </details>
 

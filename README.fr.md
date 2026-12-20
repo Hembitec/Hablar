@@ -58,7 +58,7 @@ Un appui bref au lieu d'un appui long garde l'écoute ouverte jusqu'au suivant. 
 | **31 langues parlées** | Détection automatique, ou choisissez la vôtre pour une transcription plus rapide et plus juste. |
 | **Clair ou sombre** | Ou selon votre système. Interface en 12 langues. |
 | **Votre micro** | Celui du système ou celui de votre choix. Les sons peuvent être coupés. |
-| **Se met à jour seul** | Les versions signées s'installent entre deux dictées ; les builds non signés s'installent à la main depuis la page des versions. |
+| **Se met à jour seul** | Les nouvelles versions s'installent d'elles-mêmes entre deux dictées. |
 
 ## Services de transcription et tarifs
 
@@ -99,13 +99,13 @@ Vous avez déjà téléchargé un modèle vocal pour une autre app, comme HEX ou
 
 | Système | Dernière version |
 | --- | --- |
-| macOS 11 ou plus récent (Apple Silicon et Intel) | [Hablar-macOS.dmg](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-macOS.dmg), universel (build non signé) |
+| macOS 11 ou plus récent (Apple Silicon et Intel) | [Hablar-macOS.dmg](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-macOS.dmg), universel, non notarisé |
 | Windows 10 et 11 | [Installeur (.exe)](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Windows-x64-setup.exe) ou [.msi](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Windows-x64.msi) |
 | Linux (x64) | [.AppImage](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Linux-x86_64.AppImage), [.deb](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Linux-amd64.deb) ou [.rpm](https://github.com/Hembitec/Hablar/releases/latest/download/Hablar-Linux-x86_64.rpm) |
 
-**À savoir :** les téléchargements 0.2.0 ne sont **pas signés** — ils ont été produits sans clés de signature Apple, Windows ni de mise à jour — donc macOS et Windows afficheront un avertissement (voir ci-dessous), et la mise à jour intégrée est désactivée pour cette version. Installez les nouvelles versions depuis la [page des versions](https://github.com/Hembitec/Hablar/releases) par-dessus l'ancienne.
+**À savoir :** les téléchargements ne sont **pas signés par Apple ni Microsoft** pour l'instant, donc macOS et Windows afficheront un avertissement la première fois (voir la section Dépannage). La mise à jour intégrée, elle, est signée avec la clé du projet et fonctionne.
 
-Hablar cherche une nouvelle version sur GitHub au lancement puis toutes les quelques heures, et l'installe entre deux dictées dès que les versions sont produites avec la clé de signature du projet. Une mise à jour doit porter cette signature, sinon Hablar la refuse. Seul le `.rpm` fait exception : installez les nouvelles versions depuis ici.
+Hablar cherche une nouvelle version sur GitHub au lancement puis toutes les quelques heures, et l'installe entre deux dictées. Une mise à jour doit porter la signature du projet, sinon Hablar la refuse. Seul le `.rpm` fait exception : installez les nouvelles versions depuis ici.
 
 Chaque téléchargement se vérifie avec le fichier `SHA256SUMS` joint à la version : lancez `sha256sum -c SHA256SUMS` sous macOS ou Linux, ou comparez avec `Get-FileHash` sous Windows.
 
@@ -159,7 +159,7 @@ Si l'AppImage ne démarre pas, rendez-la exécutable (`chmod +x`) et vérifiez q
 <details>
 <summary><b>Les mises à jour ne s'installent pas</b></summary>
 
-La mise à jour intégrée est désactivée pour la 0.2.0, qui n'est pas signée : **Vérifier les mises à jour** dans Réglages → À propos n'installera pas de nouvelle version. Téléchargez le dernier installeur depuis la [page des versions](https://github.com/Hembitec/Hablar/releases) et installez-le par-dessus l'ancien. Le `.rpm` se met toujours à jour ainsi.
+Si vous avez encore un ancien build non signé (0.2.0), la mise à jour intégrée y est désactivée : installez une fois la dernière version depuis la [page des versions](https://github.com/Hembitec/Hablar/releases) par-dessus l'ancienne. À partir de la 0.2.1, Hablar se met à jour tout seul ; le `.rpm` se met toujours à jour depuis la page des versions.
 
 </details>
 

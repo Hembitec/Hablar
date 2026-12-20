@@ -339,7 +339,7 @@ mockIPC(
     const a = args as Record<string, unknown>;
     switch (cmd) {
       case "app_info":
-        return { platform, version: "0.2.0" };
+        return { platform, version: "0.2.1" };
       case "get_settings":
         return settings;
       case "save_settings":
