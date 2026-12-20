@@ -71,7 +71,7 @@ impl Default for Cleanup {
         Self {
             enabled: false,
             base_url: "https://api.groq.com/openai/v1".to_string(),
-            model: "llama-3.3-70b-versatile".to_string(),
+            model: "openai/gpt-oss-20b".to_string(),
             prompt: DEFAULT_CLEANUP_PROMPT.to_string(),
             api_key: String::new(),
         }
@@ -269,6 +269,13 @@ fn normalize(mut settings: Settings) -> Settings {
         settings.cleanup.base_url = Cleanup::default().base_url;
         settings.cleanup.model = Cleanup::default().model;
     }
+    // Groq retired the first Groq default: an untouched one follows too.
+    if settings.cleanup.api_key.is_empty()
+        && settings.cleanup.base_url == "https://api.groq.com/openai/v1"
+        && settings.cleanup.model == "llama-3.3-70b-versatile"
+    {
+        settings.cleanup.model = Cleanup::default().model;
+    }
     settings
 }
 
@@ -417,7 +424,7 @@ mod tests {
         let cleanup = Settings::default().cleanup;
         assert!(!cleanup.enabled);
         assert_eq!(cleanup.base_url, "https://api.groq.com/openai/v1");
-        assert_eq!(cleanup.model, "llama-3.3-70b-versatile");
+        assert_eq!(cleanup.model, "openai/gpt-oss-20b");
         assert!(!cleanup.prompt.is_empty());
         assert!(cleanup.api_key.is_empty());
     }
@@ -438,8 +445,26 @@ mod tests {
         fs::write(&path, legacy).unwrap();
         let settings = SettingsStore::load(path).get();
         assert_eq!(settings.cleanup.base_url, "https://api.groq.com/openai/v1");
-        assert_eq!(settings.cleanup.model, "llama-3.3-70b-versatile");
+        assert_eq!(settings.cleanup.model, "openai/gpt-oss-20b");
         assert_eq!(settings.cleanup.prompt, "Keep it short.");
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn the_retired_groq_cleanup_default_moves_on() {
+        let dir = scratch("cleanup-groq-default");
+        let path = dir.join("settings.json");
+        let legacy = r#"{
+            "cleanup": {
+                "baseUrl": "https://api.groq.com/openai/v1",
+                "model": "llama-3.3-70b-versatile",
+                "apiKey": ""
+            }
+        }"#;
+        fs::write(&path, legacy).unwrap();
+        let settings = SettingsStore::load(path).get();
+        assert_eq!(settings.cleanup.base_url, "https://api.groq.com/openai/v1");
+        assert_eq!(settings.cleanup.model, "openai/gpt-oss-20b");
         fs::remove_dir_all(&dir).unwrap();
     }
 

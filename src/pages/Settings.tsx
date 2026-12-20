@@ -611,7 +611,7 @@ function CleanupSection() {
         <Input
           value={cleanup.model}
           onChange={(e) => patch({ model: e.target.value })}
-          placeholder="llama-3.3-70b-versatile"
+          placeholder="openai/gpt-oss-20b"
           className="font-mono text-[13px]"
         />
       </Field>

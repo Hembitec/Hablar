@@ -410,7 +410,7 @@
       "baseUrl": "Adresse de l'API",
       "baseUrlHint": "Compatible OpenAI, sans /chat/completions : https://api.groq.com/openai/v1, https://api.openai.com/v1…",
       "model": "Modèle",
-      "modelHint": "Le modèle de discussion qui nettoie le texte, par exemple llama-3.3-70b-versatile ou gpt-4o-mini.",
+      "modelHint": "Le modèle de discussion qui nettoie le texte, par exemple openai/gpt-oss-20b.",
       "apiKey": "Clé API",
       "apiKeyHint": "Stockée sur cet ordinateur comme vos clés de transcription. Laissez vide pour utiliser votre clé Groq quand l'adresse est celle de Groq.",
       "apiKeyPlaceholder": "sk-…",
