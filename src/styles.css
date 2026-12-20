@@ -212,9 +212,9 @@
   --color-on-ink: var(--on-ink);
   --color-on-ink-2: var(--on-ink-2);
 
-  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: "Gelasio", ui-serif, Georgia, serif;
+  --font-sans: "Commissioner", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
 
   /* Type scale: display sizes are serif, the rest sans. */
   --text-hero: 2.75rem;

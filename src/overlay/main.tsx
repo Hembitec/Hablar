@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "@fontsource-variable/schibsted-grotesk";
+import "@fontsource/commissioner/400.css";
+import "@fontsource/commissioner/500.css";
 import "./overlay.css";
 import { Overlay } from "./Overlay";
 

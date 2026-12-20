@@ -114,13 +114,20 @@ export function SettingsPage() {
           ]}
         />
       </header>
-      {show("engine") && <Transcription />}
-      {show("engine") && <Shortcut />}
-      {show("engine") && <MicrophoneSection />}
-      {show("engine") && <TextSection />}
-      {show("ai") && <CleanupSection />}
-      {show("general") && <General />}
-      {show("general") && <About />}
+      {/* Two cards to a row on wide windows; a filtered view uses the width. */}
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+        <div className={`flex flex-col gap-5 ${filter === "all" ? "lg:col-span-7" : "lg:col-span-12"}`}>
+          {show("engine") && <Transcription />}
+          {show("ai") && <CleanupSection />}
+        </div>
+        <div className={`flex flex-col gap-5 ${filter === "all" ? "lg:col-span-5" : "lg:col-span-12"}`}>
+          {show("engine") && <Shortcut />}
+          {show("engine") && <MicrophoneSection />}
+          {show("engine") && <TextSection />}
+          {show("general") && <General />}
+          {show("general") && <About />}
+        </div>
+      </div>
     </div>
   );
 }
@@ -812,7 +819,7 @@ function General() {
         <Select
           value={settings.uiLanguage}
           onChange={(e) => update({ uiLanguage: e.target.value as UiLanguage })}
-          className="w-40"
+          className="w-40 max-w-full"
         >
           <option value="auto">{t("settings.general.system")}</option>
           {LOCALES.map((l) => (

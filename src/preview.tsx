@@ -3,11 +3,13 @@ import { mockIPC, mockWindows } from "@tauri-apps/api/mocks";
 import { emit } from "@tauri-apps/api/event";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
-import "@fontsource-variable/schibsted-grotesk";
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource/gelasio/400.css";
+import "@fontsource/gelasio/400-italic.css";
+import "@fontsource/commissioner/400.css";
+import "@fontsource/commissioner/500.css";
+import "@fontsource/commissioner/600.css";
+import "@fontsource/source-code-pro/400.css";
+import "@fontsource/source-code-pro/500.css";
 
 const params = new URLSearchParams(location.search);
 const view = params.get("view") ?? "main";
@@ -323,10 +325,10 @@ const statusChanged = (next: Partial<typeof status>) => {
 // `error` is a failed install (on Home and in Settings), `offline` a failed check.
 const UPDATE_STATES: Record<string, object> = {
   available: { state: "available", version: "0.2.1" },
-  downloading: { state: "downloading", version: "0.2.1", progress: 0.42 },
-  waiting: { state: "restarting", version: "0.2.1", waiting: true },
-  restarting: { state: "restarting", version: "0.2.1", waiting: false },
-  error: { state: "failed", error: { kind: "failed", detail: "the disk is full" }, version: "0.2.1" },
+  downloading: { state: "downloading", version: "0.2.3", progress: 0.42 },
+  waiting: { state: "restarting", version: "0.2.3", waiting: true },
+  restarting: { state: "restarting", version: "0.2.3", waiting: false },
+  error: { state: "failed", error: { kind: "failed", detail: "the disk is full" }, version: "0.2.3" },
   offline: { state: "failed", error: { kind: "offline" }, version: null },
   uptodate: { state: "upToDate" },
   disabled: { state: "disabled" },
@@ -339,7 +341,7 @@ mockIPC(
     const a = args as Record<string, unknown>;
     switch (cmd) {
       case "app_info":
-        return { platform, version: "0.2.1" };
+        return { platform, version: "0.2.2" };
       case "get_settings":
         return settings;
       case "save_settings":

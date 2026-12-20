@@ -1,10 +1,12 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
-import "@fontsource-variable/schibsted-grotesk";
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource/gelasio/400.css";
+import "@fontsource/gelasio/400-italic.css";
+import "@fontsource/commissioner/400.css";
+import "@fontsource/commissioner/500.css";
+import "@fontsource/commissioner/600.css";
+import "@fontsource/source-code-pro/400.css";
+import "@fontsource/source-code-pro/500.css";
 import "./styles.css";
 import App from "./App";
 

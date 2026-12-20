@@ -152,7 +152,7 @@ function Hero() {
         />
       </div>
       <div className="relative flex flex-col gap-2">
-        <h2 className="font-display text-[32px] leading-[1.12] text-on-ink">{title}</h2>
+        <h2 className="font-display text-[29px] leading-[1.12] text-on-ink">{title}</h2>
         <p className="max-w-[42ch] text-[13px] leading-relaxed text-on-ink-2">{hint}</p>
       </div>
       <div className="relative flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
@@ -357,13 +357,13 @@ function Stats() {
       <WeekBars history={history} />
       <div className="grid grid-cols-2 gap-4 border-t border-border pt-4">
         <div className="flex flex-col gap-1">
-          <span className="font-display text-[22px] leading-none text-text tabular-nums">
+          <span className="font-display text-[19px] leading-none text-text tabular-nums">
             {formatDuration(minutesSaved(stats), locale)}
           </span>
           <span className="text-[12px] text-text-3">{t("home.stats.saved")}</span>
         </div>
         <div className="flex flex-col gap-1">
-          <span className="font-display text-[22px] leading-none text-text tabular-nums">
+          <span className="font-display text-[19px] leading-none text-text tabular-nums">
             {speed ? number.format(speed) : "-"}
           </span>
           <span className="text-[12px] text-text-3">{t("home.stats.speed")}</span>

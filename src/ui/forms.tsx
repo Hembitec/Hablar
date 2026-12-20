@@ -80,7 +80,7 @@ export function Select({
   ...props
 }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <div className={`relative ${className}`}>
+    <div className={`relative min-w-0 ${className}`}>
       <select {...props} className={`h-10 appearance-none pr-9 pl-3.5 ${FIELD}`}>
         {children}
       </select>

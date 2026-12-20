@@ -149,7 +149,7 @@ export function ShortcutField({
             aria-label={t("settings.shortcut.label")}
             value={recording || !single ? CUSTOM : settings.shortcut}
             onChange={(e) => pick(e.target.value)}
-            className="w-56"
+            className="w-full max-w-56"
           >
             {singleKeys(info.platform).map((key) => (
               <option key={key} value={key}>

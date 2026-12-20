@@ -9,7 +9,7 @@ body,
   -webkit-user-select: none;
   user-select: none;
   cursor: default;
-  font-family: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Commissioner", ui-sans-serif, system-ui, sans-serif;
 }
 
 #root {
