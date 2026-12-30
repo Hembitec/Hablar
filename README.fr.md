@@ -22,7 +22,7 @@ Maintenez un raccourci, parlez, relâchez : vos mots s'écrivent dans n'importe 
 
 Hablar est une app de dictée libre et gratuite pour votre ordinateur : **la saisie vocale qui marche dans toutes vos apps**, vos mails, votre messagerie, vos documents, votre navigateur ou votre éditeur de code. Maintenez un raccourci, parlez naturellement, relâchez. Hablar transcrit votre voix, sur votre ordinateur ou avec un service de transcription, et écrit le texte là où se trouve votre curseur.
 
-Vous choisissez qui transcrit : **cet ordinateur**, en privé et hors ligne, avec plusieurs modèles légers à télécharger ; ou votre propre clé d'API chez **Groq** (inscription gratuite), **OpenAI**, **Fireworks** ou **votre propre serveur**, qui reste sur votre ordinateur. Aucune télémétrie.
+Vous choisissez qui transcrit : **cet ordinateur**, en privé et hors ligne, avec plusieurs modèles légers à télécharger ; ou votre propre clé d'API chez **Groq**, **Google** ou **Deepgram** (chacun avec un accès gratuit pour commencer), ou **votre propre serveur**, qui reste sur votre ordinateur. Aucune télémétrie.
 
 Vous cherchez une alternative open source à Wispr Flow, SuperWhisper ou à la dictée intégrée de votre système, qui marche pareil sous macOS, Windows et Linux ? C'est exactement ce que fait Hablar.
 
@@ -62,14 +62,14 @@ Un appui bref au lieu d'un appui long garde l'écoute ouverte jusqu'au suivant. 
 
 ## Services de transcription et tarifs
 
-Hablar est gratuit. Il transcrit sur votre ordinateur, ou avec tout service compatible avec l'API audio d'OpenAI (`POST /audio/transcriptions`), que vous payez directement, à ses tarifs. Hablar ne prend aucune commission.
+Hablar est gratuit. Il transcrit sur votre ordinateur, ou avec un service d'hébergement que vous payez directement, à ses tarifs. Hablar ne prend aucune commission. Groq, Google et Deepgram offrent tous un accès gratuit pour commencer.
 
-| Service | Modèle par défaut | Autres suggestions | Clé d'API |
+| Service | Modèle par défaut | Accès gratuit | Clé d'API |
 | --- | --- | --- | --- |
-| **Groq** (par défaut) | `whisper-large-v3-turbo` | `whisper-large-v3` | [console.groq.com/keys](https://console.groq.com/keys), inscription gratuite |
-| **OpenAI** | `gpt-4o-mini-transcribe` | `gpt-4o-transcribe`, `whisper-1` | [platform.openai.com/api-keys](https://platform.openai.com/api-keys) |
-| **Fireworks** | `whisper-v3-turbo` | `whisper-v3` | [app.fireworks.ai](https://app.fireworks.ai/settings/users/api-keys) |
-| **Votre serveur** | `whisper-1` | tout modèle qu'il sert | Facultative. Compatible [speaches](https://github.com/speaches-ai/speaches), [LocalAI](https://localai.io) et autres serveurs compatibles OpenAI. |
+| **Groq** (par défaut) | `whisper-large-v3-turbo` | Inscription gratuite, quota quotidien généreux | [console.groq.com/keys](https://console.groq.com/keys) |
+| **Google** | `gemini-transcribe-1` | Offre gratuite (30 RPM, 300 requêtes/jour ; l'audio du niveau gratuit sert à améliorer les produits Google) | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
+| **Deepgram** | `nova-3` | 200 $ de crédit offert, sans carte bancaire ni expiration | [console.deepgram.com](https://console.deepgram.com/signup?jump=keys) |
+| **Votre serveur** | `whisper-1` | Gratuit, auto-hébergé | Facultative. Compatible [speaches](https://github.com/speaches-ai/speaches), [LocalAI](https://localai.io) et autres serveurs compatibles OpenAI. |
 
 Tout autre modèle proposé par un service peut être saisi dans les réglages, et vous pouvez changer de service à tout moment : chacun garde sa propre clé.
 
@@ -90,7 +90,7 @@ Vous avez déjà téléchargé un modèle vocal pour une autre app, comme HEX ou
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-dark.webp" />
-    <img src="docs/images/settings-light.webp" width="600" alt="Réglages de Hablar : choisir Sur cet ordinateur, Groq, OpenAI, Fireworks ou son propre serveur, coller une clé d'API, la tester et choisir la langue parlée" />
+    <img src="docs/images/settings-light.webp" width="600" alt="Réglages de Hablar : choisir Sur cet ordinateur et un modèle local, ou connecter Groq, Google, Deepgram ou son propre serveur" />
   </picture>
 </p>
 
@@ -208,7 +208,7 @@ Oui. L'app est libre et gratuite, sous licence MIT. Vous la reliez à votre prop
 <details>
 <summary><b>Quel service choisir ?</b></summary>
 
-Sur cet ordinateur si vous tenez à la confidentialité et au hors-ligne, quitte à un peu moins de précision. Avec votre propre clé, Groq est le choix par défaut : il fait tourner Whisper large-v3 turbo, répond vite et propose une inscription gratuite. Prenez OpenAI ou Fireworks si vous y avez déjà un compte, ou votre propre serveur pour tout maîtriser. Vous pouvez en changer à tout moment dans les réglages.
+Sur cet ordinateur si vous tenez à la confidentialité et au hors-ligne, quitte à un peu moins de précision. Avec votre propre clé, Groq est le choix par défaut : il fait tourner Whisper large-v3 turbo, répond vite et propose une inscription gratuite. Google Gemini Transcribe propose un niveau gratuit (son audio sert à améliorer les produits Google), et Deepgram Nova 3 arrive avec 200 $ de crédit gratuit sans expiration. Ou utilisez votre propre serveur pour tout maîtriser. Vous pouvez en changer à tout moment dans les réglages.
 
 </details>
 
@@ -222,7 +222,7 @@ Oui, si vous choisissez **Sur cet ordinateur** : après un seul téléchargement
 <details>
 <summary><b>Quelle différence avec Wispr Flow, SuperWhisper ou la dictée de macOS ?</b></summary>
 
-Même idée : parler plutôt que taper, dans n'importe quelle app. L'approche de Hablar : le code est ouvert (MIT), l'app est gratuite, elle tourne sous macOS, Windows et Linux, et vous choisissez qui transcrit votre voix : votre propre ordinateur, hors ligne, ou Groq, OpenAI, Fireworks ou un serveur que vous hébergez. Hablar écrit ce que vous avez dit ; il ne le réécrit pas.
+Même idée : parler plutôt que taper, dans n'importe quelle app. L'approche de Hablar : le code est ouvert (MIT), l'app est gratuite, elle tourne sous macOS, Windows et Linux, et vous choisissez qui transcrit votre voix : votre propre ordinateur, hors ligne, ou Groq, Google, Deepgram ou un serveur que vous hébergez. Hablar écrit ce que vous avez dit ; il ne le réécrit pas.
 
 </details>
 

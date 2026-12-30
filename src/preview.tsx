@@ -334,10 +334,10 @@ const statusChanged = (next: Partial<typeof status>) => {
 // `error` is a failed install (on Home and in Settings), `offline` a failed check.
 const UPDATE_STATES: Record<string, object> = {
   available: { state: "available", version: "0.2.1" },
-  downloading: { state: "downloading", version: "0.2.3", progress: 0.42 },
-  waiting: { state: "restarting", version: "0.2.3", waiting: true },
-  restarting: { state: "restarting", version: "0.2.3", waiting: false },
-  error: { state: "failed", error: { kind: "failed", detail: "the disk is full" }, version: "0.2.3" },
+  downloading: { state: "downloading", version: "0.2.4", progress: 0.42 },
+  waiting: { state: "restarting", version: "0.2.4", waiting: true },
+  restarting: { state: "restarting", version: "0.2.4", waiting: false },
+  error: { state: "failed", error: { kind: "failed", detail: "the disk is full" }, version: "0.2.4" },
   offline: { state: "failed", error: { kind: "offline" }, version: null },
   uptodate: { state: "upToDate" },
   disabled: { state: "disabled" },
@@ -359,8 +359,8 @@ mockIPC(
       case "get_providers":
         return [
           { id: "groq", label: "Groq", baseUrl: "", defaultModel: "whisper-large-v3-turbo", models: ["whisper-large-v3-turbo", "whisper-large-v3"], requiresApiKey: true, apiKeyUrl: "https://console.groq.com/keys" },
-          { id: "openai", label: "OpenAI", baseUrl: "", defaultModel: "gpt-4o-mini-transcribe", models: ["gpt-4o-mini-transcribe", "gpt-4o-transcribe", "whisper-1"], requiresApiKey: true, apiKeyUrl: "https://platform.openai.com/api-keys" },
-          { id: "fireworks", label: "Fireworks", baseUrl: "", defaultModel: "whisper-v3-turbo", models: ["whisper-v3-turbo", "whisper-v3"], requiresApiKey: true, apiKeyUrl: "https://app.fireworks.ai" },
+          { id: "google", label: "Google", baseUrl: "", defaultModel: "gemini-transcribe-1", models: ["gemini-transcribe-1"], requiresApiKey: true, apiKeyUrl: "https://aistudio.google.com/apikey" },
+          { id: "deepgram", label: "Deepgram", baseUrl: "", defaultModel: "nova-3", models: ["nova-3", "nova-3-general", "nova-2"], requiresApiKey: true, apiKeyUrl: "https://console.deepgram.com/signup?jump=keys" },
           { id: "custom", label: "Custom", baseUrl: "", defaultModel: "whisper-1", models: [], requiresApiKey: false, apiKeyUrl: null },
           { id: "local", label: "Hablar (local)", baseUrl: "", defaultModel: "cohere-transcribe-2.0-nano", models: ["cohere-transcribe-2.0-nano", "parakeet-ultra", "whisper-large-v3-turbo"], requiresApiKey: false, apiKeyUrl: null },
         ];

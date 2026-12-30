@@ -7,10 +7,47 @@
 //! (`modifier_key_windows`).
 
 use crate::dictation::{Dictation, Event, Problem, StatusState};
+use std::collections::HashMap;
+use std::sync::{Mutex, OnceLock};
 use tauri::{AppHandle, Emitter, Manager};
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 
 const CANCEL: &str = "Escape";
+
+/// Whether each accelerator is currently down, so duplicate release events
+/// from the OS are ignored without swallowing a second, genuine press.
+static EDGES: OnceLock<Mutex<HashMap<String, bool>>> = OnceLock::new();
+
+fn edges() -> &'static Mutex<HashMap<String, bool>> {
+    EDGES.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+/// What an event from the OS means, given whether the key was down. Every
+/// press is forwarded: a second press finishes a hands-free recording even if
+/// the platform never delivers its release.
+fn edge_event(state: ShortcutState, was_down: bool) -> (bool, Option<Event>) {
+    match state {
+        ShortcutState::Pressed => (true, Some(Event::Press)),
+        ShortcutState::Released => (false, was_down.then_some(Event::Release)),
+    }
+}
+
+fn forward(app: &AppHandle, accelerator: &str, state: ShortcutState) {
+    let event = {
+        let mut down = edges().lock().unwrap_or_else(|e| e.into_inner());
+        let was_down = down.get(accelerator).copied().unwrap_or(false);
+        let (is_down, event) = edge_event(state, was_down);
+        if is_down {
+            down.insert(accelerator.to_string(), true);
+        } else {
+            down.remove(accelerator);
+        }
+        event
+    };
+    if let Some(event) = event {
+        app.state::<Dictation>().send(event);
+    }
+}
 
 /// A key used alone as the shortcut, stored under a name the accelerator
 /// syntax never produces.
@@ -59,13 +96,10 @@ pub fn register(app: &AppHandle, accelerator: &str) -> Result<(), String> {
     if let Some(key) = Key::from_setting(accelerator) {
         return register_key(app, key);
     }
+    let key = accelerator.to_string();
     app.global_shortcut()
-        .on_shortcut(accelerator, |app, _, event| {
-            let dictation = app.state::<Dictation>();
-            dictation.send(match event.state {
-                ShortcutState::Pressed => Event::Press,
-                ShortcutState::Released => Event::Release,
-            });
+        .on_shortcut(accelerator, move |app, _, event| {
+            forward(app, &key, event.state);
         })
         .map_err(|e| e.to_string())
 }
@@ -121,6 +155,10 @@ pub fn unregister(app: &AppHandle, accelerator: &str) {
     if let Err(e) = app.global_shortcut().unregister(accelerator) {
         log::debug!("Could not unregister {accelerator}: {e}");
     }
+    edges()
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .remove(accelerator);
 }
 
 pub fn is_registered(app: &AppHandle, accelerator: &str) -> bool {
@@ -216,5 +254,20 @@ mod tests {
         assert_eq!(Key::from_setting("Fn"), Some(Key::Fn));
         assert_eq!(Key::from_setting("Alt+Space"), None);
         assert_eq!(Key::from_setting("fn"), None);
+    }
+
+    #[test]
+    fn releases_are_deduplicated_but_every_press_gets_through() {
+        let (down, event) = edge_event(ShortcutState::Pressed, false);
+        assert!(down && matches!(event, Some(Event::Press)));
+        // A second press without a release still gets through: it finishes the
+        // dictation when the OS drops or delays the release event.
+        let (down, event) = edge_event(ShortcutState::Pressed, true);
+        assert!(down && matches!(event, Some(Event::Press)));
+        let (down, event) = edge_event(ShortcutState::Released, true);
+        assert!(!down && matches!(event, Some(Event::Release)));
+        // A duplicate release is ignored, as is a release with no press.
+        let (down, event) = edge_event(ShortcutState::Released, false);
+        assert!(!down && event.is_none());
     }
 }

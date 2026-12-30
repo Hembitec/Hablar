@@ -53,6 +53,7 @@ import {
   PageHeader,
   SectionCard,
   Segmented,
+  StatusDot,
   Select,
   TextArea,
   Toggle,
@@ -183,7 +184,7 @@ export function SettingsPage({ openVocabulary }: { openVocabulary?: () => void }
 /** The state of the app in one look, with a real check of the current setup. */
 function QuickCheck({ jump }: { jump: (id: SectionId) => void }) {
   const { t } = useT();
-  const { settings, provider, microphone } = useHablar();
+  const { settings, provider, microphone, status } = useHablar();
   const local = useLocalModels();
   const toKeys = useKeycaps();
   const [check, setCheck] = useState<TestCheck>({ state: "idle" });
@@ -208,6 +209,9 @@ function QuickCheck({ jump }: { jump: (id: SectionId) => void }) {
       : microphone === "denied"
         ? t("settings.quick.micDenied")
         : t("settings.quick.micUnknown");
+  const problem = status.problem
+    ? describeProblem(status.problem, t("providers.customName"))
+    : null;
   const service = provider ? providerName(provider, t) : "—";
   const model =
     settings.provider === LOCAL
@@ -216,8 +220,34 @@ function QuickCheck({ jump }: { jump: (id: SectionId) => void }) {
 
   return (
     <Card className="rise flex flex-col gap-3.5 px-5 py-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <h2 className="text-[13.5px] font-semibold text-text">{t("settings.quick.title")}</h2>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-2.5 py-1 text-[11.5px] font-medium text-text-2">
+          <StatusDot
+            tone={
+              status.state === "recording"
+                ? "listening"
+                : status.state === "transcribing"
+                  ? "busy"
+                  : status.problem || microphone === "denied"
+                    ? "attention"
+                    : "ready"
+            }
+          />
+          {status.state === "recording"
+            ? t("status.listening")
+            : status.state === "transcribing"
+              ? t("status.writing")
+              : status.problem || microphone === "denied"
+                ? t("status.attention")
+                : t("status.ready")}
+        </span>
+        {settings.cleanup.enabled && (
+          <span className="rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-medium text-accent-text">
+            {t("nav.aiCleanup")}
+          </span>
+        )}
+        <div className="flex-1" />
         <Button size="sm" onClick={test} busy={check.state === "checking"}>
           {t("settings.quick.test")}
         </Button>
@@ -247,6 +277,7 @@ function QuickCheck({ jump }: { jump: (id: SectionId) => void }) {
           <div className="text-[13px] font-medium text-text">{micText}</div>
         </button>
       </div>
+      {problem && <Banner tone="warning">{t(problem.key, problem.params)}</Banner>}
       {check.state === "ok" && <Banner tone="success">{t("common.works")}</Banner>}
       {check.state === "failed" && <Banner tone="error">{check.message}</Banner>}
     </Card>

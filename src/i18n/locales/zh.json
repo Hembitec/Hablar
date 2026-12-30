@@ -41,8 +41,8 @@
     "customName": "你的服务器",
     "localName": "在这台电脑上",
     "groq": "速度很快 · 免费注册",
-    "openai": "非常准确 · GPT-4o Transcribe",
-    "fireworks": "快速实惠的 Whisper v3",
+    "google": "免费额度 · Gemini Transcribe",
+    "deepgram": "200 美元免费额度 · Nova 3",
     "custom": "你的 OpenAI 兼容服务器",
     "local": "私密、免费 · 可离线使用"
   },
@@ -407,7 +407,7 @@
       "title": "关于",
       "version": "版本 {version}",
       "source": "源代码",
-      "thanks": "基于 MIT 许可证的免费开源软件。麦克风采集和部分桌面集成功能来自 Handy。在这台电脑上，转写基于 transcribe.cpp，并使用 NVIDIA 与 Moondream 的 Parakeet Ultra（CC BY 4.0）以及 OpenAI 的 Whisper。",
+      "thanks": "基于 MIT 许可证的免费开源软件。麦克风采集和部分桌面集成功能来自 Handy。在这台电脑上，转写基于 transcribe.cpp，并使用 NVIDIA 与 Moondream 的 Cohere Transcribe 2.0 Nano（Apache-2.0）、Parakeet Ultra（CC BY 4.0）以及 OpenAI 的 Whisper。",
       "log": {
         "showFile": "显示日志文件"
       },

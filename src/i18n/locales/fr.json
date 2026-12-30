@@ -41,8 +41,8 @@
     "customName": "Votre serveur",
     "localName": "Sur cet ordinateur",
     "groq": "Très rapide · inscription gratuite",
-    "openai": "Très précis · GPT-4o Transcribe",
-    "fireworks": "Whisper v3 rapide et économique",
+    "google": "Offre gratuite · Gemini Transcribe",
+    "deepgram": "200 $ de crédit offert · Nova 3",
     "custom": "Votre serveur compatible OpenAI",
     "local": "Privé et gratuit · fonctionne hors ligne"
   },

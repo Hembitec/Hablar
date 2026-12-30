@@ -41,8 +41,8 @@
     "customName": "내 서버",
     "localName": "이 컴퓨터에서",
     "groq": "아주 빠름 · 무료 가입",
-    "openai": "아주 정확함 · GPT-4o Transcribe",
-    "fireworks": "빠르고 저렴한 Whisper v3",
+    "google": "무료 등급 · Gemini Transcribe",
+    "deepgram": "200 달러 무료 크레딧 · Nova 3",
     "custom": "OpenAI 호환 내 서버",
     "local": "비공개, 무료 · 오프라인에서도 작동"
   },
@@ -407,7 +407,7 @@
       "title": "정보",
       "version": "버전 {version}",
       "source": "소스 코드",
-      "thanks": "MIT 라이선스로 공개된 무료 오픈 소스 소프트웨어예요. 마이크 입력과 데스크톱 연동의 일부는 Handy에서 가져왔어요. 이 컴퓨터에서의 음성 인식은 transcribe.cpp를 기반으로 하며, NVIDIA와 Moondream의 Parakeet Ultra(CC BY 4.0)와 OpenAI의 Whisper를 사용해요.",
+      "thanks": "MIT 라이선스로 공개된 무료 오픈 소스 소프트웨어예요. 마이크 입력과 데스크톱 연동의 일부는 Handy에서 가져왔어요. 이 컴퓨터에서의 음성 인식은 transcribe.cpp를 기반으로 하며, NVIDIA와 Moondream의 Cohere Transcribe 2.0 Nano(Apache-2.0), Parakeet Ultra(CC BY 4.0)와 OpenAI의 Whisper를 사용해요.",
       "log": {
         "showFile": "로그 파일 보기"
       },

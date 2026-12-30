@@ -1,8 +1,8 @@
-//! Speech-to-text providers. Every one but `local` speaks the OpenAI audio
-//! API: a multipart `POST {base_url}/audio/transcriptions` answered with
-//! `{"text": "..."}`. That covers Groq, OpenAI, Fireworks and self-hosted
-//! Whisper servers (speaches, LocalAI, ...). `local` runs a model on this
-//! computer instead (see `local`).
+//! Speech-to-text providers. Groq and self-hosted servers speak the OpenAI
+//! audio API (a multipart `POST {base_url}/audio/transcriptions` answered with
+//! `{"text": "..."}`); Google and Deepgram have their own JSON/raw-audio
+//! endpoints, handled alongside it. `local` runs a model on this computer
+//! instead (see `local`).
 
 use crate::local;
 use crate::settings::Settings;
@@ -15,10 +15,10 @@ pub const CUSTOM: &str = "custom";
 pub const DEFAULT_PROVIDER: &str = "groq";
 pub const DEFAULT_CUSTOM_BASE_URL: &str = "http://localhost:8000/v1";
 
-/// Fireworks serves each Whisper model from its own host:
-/// https://docs.fireworks.ai/guides/querying-asr-models
-const FIREWORKS_TURBO_BASE_URL: &str = "https://audio-turbo.us-virginia-1.direct.fireworks.ai/v1";
-const FIREWORKS_V3_BASE_URL: &str = "https://audio-prod.us-virginia-1.direct.fireworks.ai/v1";
+/// Google's pre-recorded transcription runs on the Interactions API, with the
+/// audio inline (20 MB request limit; dictations are far below it).
+const GOOGLE_BASE_URL: &str = "https://generativelanguage.googleapis.com/v1beta";
+const DEEPGRAM_BASE_URL: &str = "https://api.deepgram.com/v1";
 
 /// Long dictations take a while to upload and decode; past this the request
 /// is abandoned.
@@ -53,22 +53,22 @@ pub const PROVIDERS: &[Provider] = &[
         api_key_url: Some("https://console.groq.com/keys"),
     },
     Provider {
-        id: "openai",
-        label: "OpenAI",
-        base_url: "https://api.openai.com/v1",
-        default_model: "gpt-4o-mini-transcribe",
-        models: &["gpt-4o-mini-transcribe", "gpt-4o-transcribe", "whisper-1"],
+        id: "google",
+        label: "Google",
+        base_url: GOOGLE_BASE_URL,
+        default_model: "gemini-transcribe-1",
+        models: &["gemini-transcribe-1"],
         requires_api_key: true,
-        api_key_url: Some("https://platform.openai.com/api-keys"),
+        api_key_url: Some("https://aistudio.google.com/apikey"),
     },
     Provider {
-        id: "fireworks",
-        label: "Fireworks",
-        base_url: FIREWORKS_TURBO_BASE_URL,
-        default_model: "whisper-v3-turbo",
-        models: &["whisper-v3-turbo", "whisper-v3"],
+        id: "deepgram",
+        label: "Deepgram",
+        base_url: DEEPGRAM_BASE_URL,
+        default_model: "nova-3",
+        models: &["nova-3", "nova-3-general", "nova-2"],
         requires_api_key: true,
-        api_key_url: Some("https://app.fireworks.ai/settings/users/api-keys"),
+        api_key_url: Some("https://console.deepgram.com/signup?jump=keys"),
     },
     Provider {
         id: CUSTOM,
@@ -79,15 +79,15 @@ pub const PROVIDERS: &[Provider] = &[
         requires_api_key: false,
         api_key_url: None,
     },
-    // A model downloaded to this computer; `models` are its two, and the
+    // A model downloaded to this computer; `models` are its three, and the
     // default is only a fallback: `local::chosen` picks one for the
     // language.
     Provider {
         id: local::ID,
         label: local::LABEL,
         base_url: "",
-        default_model: local::PARAKEET,
-        models: &[local::PARAKEET, local::WHISPER],
+        default_model: local::COHERE_NANO,
+        models: &[local::COHERE_NANO, local::PARAKEET, local::WHISPER],
         requires_api_key: false,
         api_key_url: None,
     },
@@ -198,6 +198,17 @@ impl fmt::Display for TranscribeError {
     }
 }
 
+/// The wire format a provider expects.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Protocol {
+    /// Multipart `/audio/transcriptions`, `{"text": "..."}`.
+    OpenAi,
+    /// Google's Interactions API: JSON with base64 WAV in, `steps[0]...text` out.
+    Google,
+    /// Deepgram's `/listen`: raw WAV in, `results.channels[0]...transcript` out.
+    Deepgram,
+}
+
 /// One transcription request, resolved from the settings before any audio is
 /// sent so a misconfiguration fails at once.
 #[derive(Debug)]
@@ -208,6 +219,7 @@ pub struct Request {
     model: String,
     language: Option<String>,
     prompt: Option<String>,
+    protocol: Protocol,
     /// `local` only: the downloaded model to run.
     local: Option<LocalRequest>,
 }
@@ -240,6 +252,7 @@ impl Request {
                 model: model.id.to_string(),
                 language,
                 prompt: None,
+                protocol: Protocol::OpenAi,
                 local: Some(LocalRequest {
                     model,
                     path,
@@ -269,22 +282,33 @@ impl Request {
             .unwrap_or(provider.default_model)
             .to_string();
 
-        let base_url = match (provider.id, model.as_str()) {
-            (CUSTOM, _) => settings.custom_base_url.trim(),
-            ("fireworks", "whisper-v3") => FIREWORKS_V3_BASE_URL,
+        let base_url = match provider.id {
+            CUSTOM => settings.custom_base_url.trim(),
             _ => provider.base_url,
         };
         if base_url.is_empty() {
             return Err(TranscribeError::MissingBaseUrl);
         }
+        let (endpoint, protocol) = match provider.id {
+            "google" => (
+                format!("{}/interactions", GOOGLE_BASE_URL),
+                Protocol::Google,
+            ),
+            "deepgram" => (format!("{}/listen", DEEPGRAM_BASE_URL), Protocol::Deepgram),
+            _ => (
+                format!("{}/audio/transcriptions", base_url.trim_end_matches('/')),
+                Protocol::OpenAi,
+            ),
+        };
 
         Ok(Self {
             label,
-            endpoint: format!("{}/audio/transcriptions", base_url.trim_end_matches('/')),
+            endpoint,
             api_key,
             model,
             language,
             prompt: vocabulary_prompt(&settings.vocabulary),
+            protocol,
             local: None,
         })
     }
@@ -377,6 +401,162 @@ struct TranscriptionResponse {
     text: String,
 }
 
+type TextExtractor = fn(&str, &str) -> Result<String, TranscribeError>;
+
+/// The request and response reader for the provider's wire format.
+fn openai_request(
+    client: &reqwest::Client,
+    request: &Request,
+    wav: Vec<u8>,
+) -> (reqwest::RequestBuilder, TextExtractor) {
+    let file = reqwest::multipart::Part::bytes(wav)
+        .file_name("dictation.wav")
+        .mime_str("audio/wav")
+        .expect("audio/wav is a valid mime type");
+    let mut form = reqwest::multipart::Form::new()
+        .part("file", file)
+        .text("model", request.model.clone())
+        .text("response_format", "json")
+        .text("temperature", "0");
+    if let Some(language) = &request.language {
+        form = form.text("language", language.clone());
+    }
+    if let Some(prompt) = &request.prompt {
+        form = form.text("prompt", prompt.clone());
+    }
+    let mut http = client.post(&request.endpoint).multipart(form);
+    if !request.api_key.is_empty() {
+        http = http.bearer_auth(&request.api_key);
+    }
+    (http, |body, provider| {
+        let parsed: TranscriptionResponse =
+            serde_json::from_str(body).map_err(|_| TranscribeError::InvalidResponse {
+                provider: provider.to_string(),
+            })?;
+        Ok(parsed.text)
+    })
+}
+
+/// Google's Interactions API takes JSON with the WAV inline as base64, and
+/// answers with `steps[0].content[0].text`.
+fn google_request(
+    client: &reqwest::Client,
+    request: &Request,
+    wav: &[u8],
+) -> (reqwest::RequestBuilder, TextExtractor) {
+    use base64::{engine::general_purpose::STANDARD, Engine as _};
+    let mut config = serde_json::Map::new();
+    if let Some(language) = &request.language {
+        config.insert(
+            "language_codes".to_string(),
+            serde_json::json!([google_language(language)]),
+        );
+    }
+    if let Some(prompt) = &request.prompt {
+        let terms: Vec<&str> = prompt.split(", ").filter(|t| !t.is_empty()).collect();
+        if !terms.is_empty() {
+            config.insert("custom_vocabulary".to_string(), serde_json::json!(terms));
+        }
+    }
+    let mut body = serde_json::json!({
+        "model": request.model,
+        "input": [{
+            "type": "audio",
+            "data": STANDARD.encode(wav),
+            "mime_type": "audio/wav"
+        }],
+    });
+    if !config.is_empty() {
+        body["generation_config"] = serde_json::json!({ "transcription_config": config });
+    }
+    let http = client
+        .post(&request.endpoint)
+        .header("x-goog-api-key", &request.api_key)
+        .header("Api-Revision", "2026-05-20")
+        .json(&body);
+    (http, |body, provider| {
+        json_text(body, "/steps/0/content/0/text", provider)
+    })
+}
+
+/// Google expects BCP-47 tags such as `fr-FR`, while settings use ISO 639-1.
+fn google_language(code: &str) -> String {
+    let region = match code {
+        "en" => "US",
+        "fr" => "FR",
+        "de" => "DE",
+        "es" => "ES",
+        "it" => "IT",
+        "pt" => "BR",
+        "zh" => "CN",
+        "ja" => "JP",
+        "ko" => "KR",
+        "ar" => "SA",
+        "nl" => "NL",
+        "pl" => "PL",
+        "ru" => "RU",
+        "el" => "GR",
+        "vi" => "VN",
+        _ => "",
+    };
+    if code.contains('-') {
+        code.to_string()
+    } else if region.is_empty() {
+        code.to_string()
+    } else {
+        format!("{code}-{region}")
+    }
+}
+
+/// Deepgram takes the raw WAV bytes, with `Authorization: Token <key>` and
+/// options in the query string.
+fn deepgram_request(
+    client: &reqwest::Client,
+    request: &Request,
+    wav: &[u8],
+) -> Result<(reqwest::RequestBuilder, TextExtractor), TranscribeError> {
+    let mut url =
+        reqwest::Url::parse(&request.endpoint).map_err(|_| TranscribeError::MissingBaseUrl)?;
+    {
+        let mut query = url.query_pairs_mut();
+        query.append_pair("model", &request.model);
+        query.append_pair("smart_format", "true");
+        // Don't let Deepgram use dictations to improve their models.
+        query.append_pair("mip_opt_out", "true");
+        if let Some(language) = &request.language {
+            query.append_pair("language", language);
+        }
+        if let Some(prompt) = &request.prompt {
+            for term in prompt.split(", ").filter(|t| !t.is_empty()) {
+                query.append_pair("keyterm", term);
+            }
+        }
+    }
+    let http = client
+        .post(url)
+        .header("Authorization", format!("Token {}", request.api_key))
+        .header("Content-Type", "audio/wav")
+        .body(wav.to_vec());
+    Ok((http, |body, provider| {
+        json_text(
+            body,
+            "/results/channels/0/alternatives/0/transcript",
+            provider,
+        )
+    }))
+}
+
+fn json_text(body: &str, pointer: &str, provider: &str) -> Result<String, TranscribeError> {
+    let invalid = || TranscribeError::InvalidResponse {
+        provider: provider.to_string(),
+    };
+    let json: serde_json::Value = serde_json::from_str(body).map_err(|_| invalid())?;
+    json.pointer(pointer)
+        .and_then(|value| value.as_str())
+        .map(str::to_string)
+        .ok_or_else(invalid)
+}
+
 /// Sends a WAV file (or, for `local`, runs it here) and returns the
 /// transcript.
 pub async fn transcribe(request: &Request, wav: Vec<u8>) -> Result<String, TranscribeError> {
@@ -393,29 +573,14 @@ pub async fn transcribe(request: &Request, wav: Vec<u8>) -> Result<String, Trans
         request.prompt.is_some()
     );
 
-    let file = reqwest::multipart::Part::bytes(wav)
-        .file_name("dictation.wav")
-        .mime_str("audio/wav")
-        .expect("audio/wav is a valid mime type");
-    let mut form = reqwest::multipart::Form::new()
-        .part("file", file)
-        .text("model", request.model.clone())
-        .text("response_format", "json")
-        .text("temperature", "0");
-    if let Some(language) = &request.language {
-        form = form.text("language", language.clone());
-    }
-    if let Some(prompt) = &request.prompt {
-        form = form.text("prompt", prompt.clone());
-    }
-
     let client = http_client(REQUEST_TIMEOUT).map_err(|_| TranscribeError::Offline {
         provider: provider.clone(),
     })?;
-    let mut http = client.post(&request.endpoint).multipart(form);
-    if !request.api_key.is_empty() {
-        http = http.bearer_auth(&request.api_key);
-    }
+    let (http, extract) = match request.protocol {
+        Protocol::OpenAi => openai_request(&client, request, wav),
+        Protocol::Google => google_request(&client, request, &wav),
+        Protocol::Deepgram => deepgram_request(&client, request, &wav)?,
+    };
 
     let response = http.send().await.map_err(|e| {
         log::warn!("Request to {} failed: {e}", request.label);
@@ -437,11 +602,16 @@ pub async fn transcribe(request: &Request, wav: Vec<u8>) -> Result<String, Trans
         return Err(http_error(provider, status.as_u16(), &body));
     }
 
-    let parsed: TranscriptionResponse = response
-        .json()
+    let body = response
+        .text()
         .await
-        .map_err(|_| TranscribeError::InvalidResponse { provider })?;
-    Ok(parsed.text.trim().to_string())
+        .map_err(|_| TranscribeError::InvalidResponse {
+            provider: provider.clone(),
+        })?;
+    let text = extract(&body, &provider).map_err(|_| TranscribeError::InvalidResponse {
+        provider: provider.clone(),
+    })?;
+    Ok(text.trim().to_string())
 }
 
 /// What a refused request means.
@@ -457,13 +627,14 @@ fn http_error(provider: String, status: u16, body: &str) -> TranscribeError {
     }
 }
 
-/// OpenAI-style errors carry `{"error": {"message": ...}}`; anything else is
-/// shown as-is, cut short.
+/// OpenAI and Google errors carry `{"error": {"message": ...}}`, Deepgram
+/// `{"err_msg": ...}`; anything else is shown as-is, cut short.
 pub(crate) fn api_error_message(body: &str) -> String {
     serde_json::from_str::<serde_json::Value>(body)
         .ok()
         .and_then(|json| {
             json.pointer("/error/message")
+                .or_else(|| json.pointer("/err_msg"))
                 .and_then(|m| m.as_str())
                 .map(str::to_string)
         })
@@ -502,15 +673,23 @@ pub(crate) mod tests {
     }
 
     #[test]
-    fn fireworks_routes_each_model_to_its_host() {
-        let mut s = settings("fireworks");
-        s.api_keys.insert("fireworks".into(), "fw_key".into());
-        let turbo = Request::from_settings(&s).unwrap();
-        assert!(turbo.endpoint.starts_with(FIREWORKS_TURBO_BASE_URL));
+    fn google_and_deepgram_have_their_own_endpoints() {
+        let mut s = settings("google");
+        s.api_keys.insert("google".into(), "goog_key".into());
+        let request = Request::from_settings(&s).unwrap();
+        assert_eq!(
+            request.endpoint,
+            "https://generativelanguage.googleapis.com/v1beta/interactions"
+        );
+        assert_eq!(request.protocol, Protocol::Google);
+        assert_eq!(request.model, "gemini-transcribe-1");
 
-        s.models.insert("fireworks".into(), "whisper-v3".into());
-        let v3 = Request::from_settings(&s).unwrap();
-        assert!(v3.endpoint.starts_with(FIREWORKS_V3_BASE_URL));
+        let mut s = settings("deepgram");
+        s.api_keys.insert("deepgram".into(), "dg_key".into());
+        let request = Request::from_settings(&s).unwrap();
+        assert_eq!(request.endpoint, "https://api.deepgram.com/v1/listen");
+        assert_eq!(request.protocol, Protocol::Deepgram);
+        assert_eq!(request.model, "nova-3");
     }
 
     #[test]
@@ -616,6 +795,58 @@ pub(crate) mod tests {
         }
         assert!(raw.contains("name=\"file\"; filename=\"dictation.wav\""));
         assert!(raw.contains("Content-Type: audio/wav"));
+    }
+
+    #[test]
+    fn google_sends_inline_audio_and_reads_steps() {
+        let (base_url, server) = one_shot_server(
+            "200 OK",
+            r#"{"status":"completed","steps":[{"content":[{"type":"text","text":" Bonjour !"}]}]}"#,
+        );
+        let mut s = settings("google");
+        s.api_keys.insert("google".into(), "goog_key".into());
+        s.language = "fr".into();
+        s.vocabulary = "Hablar, Hembitec".into();
+        let mut request = Request::from_settings(&s).unwrap();
+        request.endpoint = format!("{base_url}/interactions");
+        let wav = crate::audio::encode_wav(&[0.0; 1600]);
+        let text = tauri::async_runtime::block_on(transcribe(&request, wav)).unwrap();
+        assert_eq!(text, "Bonjour !");
+
+        let raw = server.join().unwrap();
+        let lower = raw.to_ascii_lowercase();
+        assert!(raw.starts_with("POST /v1/interactions HTTP/1.1"));
+        assert!(lower.contains("x-goog-api-key: goog_key"));
+        assert!(raw.contains("\"fr-FR\""));
+        assert!(raw.contains("\"custom_vocabulary\":[\"Hablar\",\"Hembitec\"]"));
+        assert!(raw.contains("\"mime_type\":\"audio/wav\""));
+        assert!(raw.contains("\"data\":\""));
+    }
+
+    #[test]
+    fn deepgram_sends_raw_wav_and_reads_the_transcript() {
+        let (base_url, server) = one_shot_server(
+            "200 OK",
+            r#"{"results":{"channels":[{"alternatives":[{"transcript":" Bonjour !"}]}]}}"#,
+        );
+        let mut s = settings("deepgram");
+        s.api_keys.insert("deepgram".into(), "dg_key".into());
+        s.language = "fr".into();
+        s.vocabulary = "Hablar, Hembitec".into();
+        let mut request = Request::from_settings(&s).unwrap();
+        request.endpoint = format!("{base_url}/listen");
+        let wav = crate::audio::encode_wav(&[0.0; 1600]);
+        let text = tauri::async_runtime::block_on(transcribe(&request, wav)).unwrap();
+        assert_eq!(text, "Bonjour !");
+
+        let raw = server.join().unwrap();
+        let lower = raw.to_ascii_lowercase();
+        assert!(raw.starts_with(
+            "POST /v1/listen?model=nova-3&smart_format=true&mip_opt_out=true&language=fr&keyterm=Hablar&keyterm=Hembitec HTTP/1.1"
+        ));
+        assert!(lower.contains("authorization: token dg_key"));
+        assert!(lower.contains("content-type: audio/wav"));
+        assert!(raw.contains("RIFF"));
     }
 
     #[test]
@@ -794,6 +1025,10 @@ pub(crate) mod tests {
     fn api_errors_surface_the_provider_message() {
         let body = r#"{"error":{"message":"model not found","type":"invalid_request_error"}}"#;
         assert_eq!(api_error_message(body), "model not found");
+        assert_eq!(
+            api_error_message(r#"{"err_code":"INVALID_AUTH","err_msg":"Invalid token"}"#),
+            "Invalid token"
+        );
         assert_eq!(api_error_message("Bad Gateway"), "Bad Gateway");
     }
 }

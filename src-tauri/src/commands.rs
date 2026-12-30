@@ -20,6 +20,10 @@ use tauri_plugin_opener::OpenerExt;
 pub struct AppInfo {
     platform: &'static str,
     version: &'static str,
+    /// The computer's name, for the small card at the bottom of the sidebar.
+    computer_name: String,
+    /// A short hardware summary: cores, memory and architecture.
+    spec: String,
 }
 
 #[tauri::command]
@@ -27,7 +31,69 @@ pub fn app_info() -> AppInfo {
     AppInfo {
         platform: std::env::consts::OS,
         version: env!("CARGO_PKG_VERSION"),
+        computer_name: std::env::var("COMPUTERNAME")
+            .or_else(|_| std::env::var("HOSTNAME"))
+            .unwrap_or_else(|_| "This computer".to_string()),
+        spec: hardware_spec(),
     }
+}
+
+/// A short spec line, read with no external commands and no added crates.
+fn hardware_spec() -> String {
+    let cores = std::thread::available_parallelism()
+        .map(|n| n.get())
+        .unwrap_or(1);
+    let ram = total_memory_gb();
+    let mut parts = vec![format!("{cores} cores")];
+    if let Some(gb) = ram {
+        parts.push(format!("{gb} GB RAM"));
+    }
+    parts.push(std::env::consts::ARCH.to_string());
+    parts.join(" · ")
+}
+
+#[cfg(windows)]
+fn total_memory_gb() -> Option<u64> {
+    use windows::Win32::System::SystemInformation::{GlobalMemoryStatusEx, MEMORYSTATUSEX};
+    let mut status = MEMORYSTATUSEX {
+        dwLength: std::mem::size_of::<MEMORYSTATUSEX>() as u32,
+        ..Default::default()
+    };
+    // SAFETY: `dwLength` is set to the size of the struct passed to the API.
+    if unsafe { GlobalMemoryStatusEx(&mut status) }.as_bool() {
+        Some(((status.ullTotalPhys as u64) + (1 << 30) - 1) >> 30)
+    } else {
+        None
+    }
+}
+
+#[cfg(target_os = "macos")]
+fn total_memory_gb() -> Option<u64> {
+    let output = std::process::Command::new("sysctl")
+        .args(["-n", "hw.memsize"])
+        .output()
+        .ok()?;
+    let bytes: u64 = String::from_utf8_lossy(&output.stdout)
+        .trim()
+        .parse()
+        .ok()?;
+    Some(((bytes) + (1 << 30) - 1) >> 30)
+}
+
+#[cfg(target_os = "linux")]
+fn total_memory_gb() -> Option<u64> {
+    let info = std::fs::read_to_string("/proc/meminfo").ok()?;
+    let kb: u64 = info
+        .lines()
+        .find(|line| line.starts_with("MemTotal:"))
+        .and_then(|line| line.split_whitespace().nth(1))
+        .and_then(|value| value.parse().ok())?;
+    Some((kb + (1 << 20) - 1) >> 20)
+}
+
+#[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
+fn total_memory_gb() -> Option<u64> {
+    None
 }
 
 #[tauri::command]

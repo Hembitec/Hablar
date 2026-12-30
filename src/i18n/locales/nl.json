@@ -41,8 +41,8 @@
     "customName": "Eigen server",
     "localName": "Op deze computer",
     "groq": "Zeer snel · gratis aanmelden",
-    "openai": "Zeer precies · GPT-4o Transcribe",
-    "fireworks": "Snelle, voordelige Whisper v3",
+    "google": "Gratis laag · Gemini Transcribe",
+    "deepgram": "200 $ gratis krediet · Nova 3",
     "custom": "Je OpenAI-compatibele server",
     "local": "Privé en gratis · werkt offline"
   },
@@ -407,7 +407,7 @@
       "title": "Over Hablar",
       "version": "Versie {version}",
       "source": "Broncode",
-      "thanks": "Gratis en open source onder de MIT-licentie. De microfoonopname en delen van de desktopintegratie komen uit Handy. Op deze computer draait de transcriptie op transcribe.cpp, met Parakeet Ultra van NVIDIA en Moondream (CC BY 4.0) en Whisper van OpenAI.",
+      "thanks": "Gratis en open source onder de MIT-licentie. De microfoonopname en delen van de desktopintegratie komen uit Handy. Op deze computer draait de transcriptie op transcribe.cpp, met Cohere Transcribe 2.0 Nano (Apache-2.0), Parakeet Ultra van NVIDIA en Moondream (CC BY 4.0) en Whisper van OpenAI.",
       "log": {
         "showFile": "Logbestand tonen"
       },

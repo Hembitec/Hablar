@@ -22,7 +22,7 @@ Hold a shortcut, speak, let go: your words are typed in any app.
 
 Hablar is a free, open-source dictation app for your desktop: **voice typing that works in every app**, whether it's your email, chat, documents, browser or code editor. Hold a shortcut, speak naturally, let go. Hablar transcribes your speech, on your computer or with a speech-to-text service, and types the text where your cursor is.
 
-You choose who transcribes: **this computer**, private and offline, with a choice of small local models to download; or your own API key at **Groq** (free sign-up), **OpenAI**, **Fireworks** or **your own server**, which stays on your computer. No telemetry.
+You choose who transcribes: **this computer**, private and offline, with a choice of small local models to download; or your own API key at **Groq**, **Google** or **Deepgram** (each with free access to start), or **your own server**, which stays on your computer. No telemetry.
 
 Looking for an open-source alternative to Wispr Flow, SuperWhisper or your system's built-in dictation, one that works the same on macOS, Windows and Linux? That's what Hablar is for.
 
@@ -62,14 +62,14 @@ A quick tap instead of a hold keeps listening until your next press. You can cli
 
 ## Speech-to-text providers and pricing
 
-Hablar is free. It transcribes on your computer, or with any service that speaks the OpenAI audio API (`POST /audio/transcriptions`), which you pay directly, at its own rates. Hablar takes no cut.
+Hablar is free. It transcribes on your computer, or with a hosted speech service that you pay directly, at its own rates. Hablar takes no cut. Groq, Google and Deepgram all offer free access to get started.
 
-| Provider | Default model | Also suggested | API key |
+| Provider | Default model | Free access | API key |
 | --- | --- | --- | --- |
-| **Groq** (default) | `whisper-large-v3-turbo` | `whisper-large-v3` | [console.groq.com/keys](https://console.groq.com/keys), free sign-up |
-| **OpenAI** | `gpt-4o-mini-transcribe` | `gpt-4o-transcribe`, `whisper-1` | [platform.openai.com/api-keys](https://platform.openai.com/api-keys) |
-| **Fireworks** | `whisper-v3-turbo` | `whisper-v3` | [app.fireworks.ai](https://app.fireworks.ai/settings/users/api-keys) |
-| **Your own server** | `whisper-1` | any model it serves | Optional. Works with [speaches](https://github.com/speaches-ai/speaches), [LocalAI](https://localai.io) and other OpenAI-compatible servers. |
+| **Groq** (default) | `whisper-large-v3-turbo` | Free sign-up, generous daily quota | [console.groq.com/keys](https://console.groq.com/keys) |
+| **Google** | `gemini-transcribe-1` | Free tier (30 RPM, 300 requests/day; free-tier audio is used to improve Google's products) | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
+| **Deepgram** | `nova-3` | $200 free credit, no card required, no expiry | [console.deepgram.com](https://console.deepgram.com/signup?jump=keys) |
+| **Your own server** | `whisper-1` | Free, self-hosted | Optional. Works with [speaches](https://github.com/speaches-ai/speaches), [LocalAI](https://localai.io) and other OpenAI-compatible servers. |
 
 You can type any other model a provider serves in Settings, and switch providers at any time: each one keeps its own key.
 
@@ -208,7 +208,7 @@ Yes. The app is free and open source under the MIT licence. You connect it to yo
 <details>
 <summary><b>Which provider should I choose?</b></summary>
 
-On this computer if you want privacy and offline use, and don't mind a little less accuracy. With your own key, Groq is the default: it runs Whisper large-v3 turbo, answers fast and has free sign-up. Pick OpenAI or Fireworks if you already have an account there, or your own server for full control. You can switch at any time in Settings.
+On this computer if you want privacy and offline use, and don't mind a little less accuracy. With your own key, Groq is the default: it runs Whisper large-v3 turbo, answers fast and has free sign-up. Google's Gemini Transcribe has a free tier (its free-tier audio is used to improve Google's products), and Deepgram's Nova 3 comes with $200 of free credit that doesn't expire. Or use your own server for full control. You can switch at any time in Settings.
 
 </details>
 

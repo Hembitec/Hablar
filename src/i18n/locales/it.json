@@ -41,8 +41,8 @@
     "customName": "Il tuo server",
     "localName": "Su questo computer",
     "groq": "Molto veloce · iscrizione gratuita",
-    "openai": "Molto preciso · GPT-4o Transcribe",
-    "fireworks": "Whisper v3 veloce ed economico",
+    "google": "Piano gratuito · Gemini Transcribe",
+    "deepgram": "200 $ di credito gratis · Nova 3",
     "custom": "Server compatibile con OpenAI",
     "local": "Privato e gratis · funziona offline"
   },
@@ -407,7 +407,7 @@
       "title": "Informazioni",
       "version": "Versione {version}",
       "source": "Codice sorgente",
-      "thanks": "Libero e open source con licenza MIT. L'acquisizione del microfono e parte dell'integrazione con il desktop vengono da Handy. Su questo computer, la trascrizione si basa su transcribe.cpp, con Parakeet Ultra di NVIDIA e Moondream (CC BY 4.0) e Whisper di OpenAI.",
+      "thanks": "Libero e open source con licenza MIT. L'acquisizione del microfono e parte dell'integrazione con il desktop vengono da Handy. Su questo computer, la trascrizione si basa su transcribe.cpp, con Cohere Transcribe 2.0 Nano (Apache-2.0), Parakeet Ultra di NVIDIA e Moondream (CC BY 4.0) e Whisper di OpenAI.",
       "log": {
         "showFile": "Mostra il file di log"
       },

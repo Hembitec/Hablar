@@ -215,6 +215,8 @@ export interface TrayLabels {
 export interface AppInfo {
   platform: "macos" | "windows" | "linux" | string;
   version: string;
+  computerName: string;
+  spec: string;
 }
 
 export type OverlayPhase =

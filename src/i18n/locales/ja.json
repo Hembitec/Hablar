@@ -41,8 +41,8 @@
     "customName": "自分のサーバー",
     "localName": "このコンピュータで",
     "groq": "とても速い · 無料で登録",
-    "openai": "高精度 · GPT-4o Transcribe",
-    "fireworks": "高速で手頃な Whisper v3",
+    "google": "無料枠あり · Gemini Transcribe",
+    "deepgram": "200 $ 無料クレジット · Nova 3",
     "custom": "OpenAI 互換の自分のサーバー",
     "local": "プライベートで無料 · オフラインで動作"
   },
@@ -407,7 +407,7 @@
       "title": "情報",
       "version": "バージョン {version}",
       "source": "ソースコード",
-      "thanks": "MIT ライセンスで公開されている、無料のオープンソースソフトウェアです。マイク入力とデスクトップ連携の一部は Handy に由来します。このコンピュータでの文字起こしには transcribe.cpp を使い、NVIDIA と Moondream の Parakeet Ultra（CC BY 4.0）と OpenAI の Whisper を利用しています。",
+      "thanks": "MIT ライセンスで公開されている、無料のオープンソースソフトウェアです。マイク入力とデスクトップ連携の一部は Handy に由来します。このコンピュータでの文字起こしには transcribe.cpp を使い、NVIDIA と Moondream の Cohere Transcribe 2.0 Nano（Apache-2.0）、Parakeet Ultra（CC BY 4.0）と OpenAI の Whisper を利用しています。",
       "log": {
         "showFile": "ログファイルを表示"
       },

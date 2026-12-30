@@ -200,13 +200,7 @@ impl Dictation {
 
 enum Phase {
     Idle,
-    Recording {
-        pressed_at: Instant,
-        latched: bool,
-        /// A press came to stop this hands-free recording; it stops when that
-        /// key comes up.
-        stopping: bool,
-    },
+    Recording { pressed_at: Instant, latched: bool },
     Transcribing,
 }
 
@@ -346,27 +340,26 @@ impl Controller {
             .is_some_and(|(id, _)| *id == recorder_id)
     }
 
+    /// A hands-free recording stops on the press itself. Waiting for the key
+    /// to come up risks losing the dictation when the OS misses or delays the
+    /// release event, and a later stray press could then start a new one.
+    fn should_finish_on_press(phase: &Phase) -> bool {
+        matches!(phase, Phase::Recording { latched: true, .. })
+    }
+
     fn press(&mut self) {
+        if Self::should_finish_on_press(&self.phase) {
+            self.finish();
+            return;
+        }
         match self.phase {
             Phase::Idle => {
                 let latched = self.settings().shortcut_mode == ShortcutMode::Toggle;
                 self.start(latched);
             }
-            // Stopped when the key comes back up, with all it heard.
-            Phase::Recording {
-                pressed_at,
-                latched: true,
-                ..
-            } => {
-                self.phase = Phase::Recording {
-                    pressed_at,
-                    latched: true,
-                    stopping: true,
-                }
-            }
             // Key repeat while held, or a press while the last one is still
             // being transcribed.
-            Phase::Recording { latched: false, .. } | Phase::Transcribing => {}
+            Phase::Recording { .. } | Phase::Transcribing => {}
         }
     }
 
@@ -374,15 +367,10 @@ impl Controller {
         let Phase::Recording {
             pressed_at,
             latched,
-            stopping,
         } = self.phase
         else {
             return;
         };
-        if stopping {
-            self.finish();
-            return;
-        }
         if latched {
             return;
         }
@@ -393,7 +381,6 @@ impl Controller {
                 self.phase = Phase::Recording {
                     pressed_at,
                     latched: true,
-                    stopping: false,
                 };
             }
         }
@@ -431,7 +418,6 @@ impl Controller {
                 self.phase = Phase::Recording {
                     pressed_at: Instant::now(),
                     latched,
-                    stopping: false,
                 };
                 self.resending = None;
                 self.last_failed = None;
@@ -452,6 +438,8 @@ impl Controller {
         let Some((_, recorder)) = self.recorder.take() else {
             return;
         };
+        // An Esc armed in this dictation must not cancel the next one.
+        self.escaped_at = None;
         // Before the stop cue, which then is heard.
         mute::restore();
         let samples = match recorder.stop() {
@@ -587,6 +575,7 @@ impl Controller {
     /// The dictation is over, whatever came of it.
     fn end(&mut self) {
         self.phase = Phase::Idle;
+        self.escaped_at = None;
         shortcut::set_cancel_active(&self.app, false);
     }
 
@@ -948,6 +937,21 @@ fn with_trailing_space(text: &str) -> Cow<'_, str> {
 mod tests {
     use super::*;
     use crate::providers::tests::one_shot_server;
+
+    #[test]
+    fn a_second_press_finishes_a_hands_free_recording() {
+        let now = Instant::now();
+        assert!(Controller::should_finish_on_press(&Phase::Recording {
+            pressed_at: now,
+            latched: true,
+        }));
+        assert!(!Controller::should_finish_on_press(&Phase::Recording {
+            pressed_at: now,
+            latched: false,
+        }));
+        assert!(!Controller::should_finish_on_press(&Phase::Idle));
+        assert!(!Controller::should_finish_on_press(&Phase::Transcribing));
+    }
 
     #[test]
     fn esc_cancels_only_when_pressed_twice_quickly() {

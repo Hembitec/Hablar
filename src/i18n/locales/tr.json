@@ -41,8 +41,8 @@
     "customName": "Sunucunuz",
     "localName": "Bu bilgisayarda",
     "groq": "Çok hızlı · ücretsiz kayıt",
-    "openai": "Çok isabetli · GPT-4o Transcribe",
-    "fireworks": "Hızlı ve uygun fiyatlı Whisper v3",
+    "google": "Ücretsiz katman · Gemini Transcribe",
+    "deepgram": "200 $ ücretsiz kredi · Nova 3",
     "custom": "OpenAI uyumlu kendi sunucunuz",
     "local": "Gizli ve ücretsiz · çevrimdışı çalışır"
   },
@@ -407,7 +407,7 @@
       "title": "Hakkında",
       "version": "Sürüm {version}",
       "source": "Kaynak kodu",
-      "thanks": "MIT lisansıyla ücretsiz ve açık kaynak. Mikrofon kaydı ve masaüstü entegrasyonunun bir kısmı Handy projesinden gelir. Bu bilgisayarda yazıya dökme transcribe.cpp üzerinde çalışır; NVIDIA ve Moondream'in Parakeet Ultra (CC BY 4.0) modelini ve OpenAI'ın Whisper modelini kullanır.",
+      "thanks": "MIT lisansıyla ücretsiz ve açık kaynak. Mikrofon kaydı ve masaüstü entegrasyonunun bir kısmı Handy projesinden gelir. Bu bilgisayarda yazıya dökme transcribe.cpp üzerinde çalışır; NVIDIA ve Moondream'in Cohere Transcribe 2.0 Nano (Apache-2.0), Parakeet Ultra (CC BY 4.0) modelini ve OpenAI'ın Whisper modelini kullanır.",
       "log": {
         "showFile": "Günlük dosyasını göster"
       },

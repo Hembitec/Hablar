@@ -1,12 +1,10 @@
 import { BookA, History, House, Settings2, type LucideIcon } from "lucide-react";
 import { useT } from "../i18n/context";
-import { LOCAL, modelFor } from "../lib/api";
+import { LOCAL } from "../lib/api";
 import { providerName } from "../lib/look";
-import { ProviderMark } from "./ProviderMark";
 import { useLocalModels } from "./useLocalModels";
-import { useKeycaps } from "./useKeycaps";
 import { useHablar } from "../state";
-import { Keycaps, LogoMark, StatusDot, Wordmark, type DotTone } from "../ui";
+import { LogoMark, StatusDot, Wordmark, type DotTone } from "../ui";
 
 export type Page = "home" | "history" | "vocabulary" | "settings";
 
@@ -26,7 +24,6 @@ export function Sidebar({
 }) {
   const { t } = useT();
   const { info, settings, status, provider, microphone } = useHablar();
-  const toKeys = useKeycaps();
   const mac = info.platform === "macos";
 
   const missingKey = (provider?.requiresApiKey ?? false) && !settings.apiKeys[settings.provider]?.trim();
@@ -102,39 +99,23 @@ export function Sidebar({
         </div>
       </nav>
 
-      <div className="flex flex-col gap-2 p-3">
+      <div className="flex flex-col gap-2 px-3 pb-3">
         <button
           type="button"
           onClick={() => onNavigate("settings")}
-          className="flex flex-col gap-3 rounded-card bg-surface-2 p-3.5 text-left shadow-[inset_0_0_0_1px_var(--border)] transition-shadow hover:shadow-card"
+          className="flex flex-col gap-0.5 rounded-xl bg-surface-2 px-3 py-2.5 text-left shadow-[inset_0_0_0_1px_var(--border)] transition-shadow hover:shadow-card"
         >
-          <span className="flex items-center justify-between gap-2">
-            <span className="flex items-center gap-2 text-[12px] font-medium text-text">
-              <StatusDot tone={tone} />
-              {label}
-            </span>
-            {settings.cleanup.enabled && (
-              <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[9.5px] font-medium text-accent-text">
-                {t("nav.aiCleanup")}
-              </span>
-            )}
+          <span className="truncate text-[12px] font-semibold text-text" title={info.computerName}>
+            {info.computerName}
           </span>
-          <span className="flex items-center gap-2.5">
-            <ProviderMark providerId={settings.provider} size="sm" />
-            <span className="min-w-0">
-              <span className="block text-[12.5px] font-medium text-text">{providerName(provider, t)}</span>
-              <span className="block truncate font-mono text-[10.5px] text-text-3">
-                {onLocal
-                  ? (model?.name ?? "")
-                  : provider
-                    ? modelFor(settings, provider)
-                    : ""}
-              </span>
-            </span>
+          <span className="truncate font-mono text-[10px] text-text-3" title={info.spec}>
+            {info.spec}
           </span>
-          <span className="flex items-center justify-between gap-2 border-t border-border pt-2.5">
-            <span className="text-[10.5px] text-text-3">{t("nav.trigger")}</span>
-            <Keycaps keys={toKeys(settings.shortcut)} size="sm" />
+          <span className="mt-1 flex items-center gap-1.5 border-t border-border pt-1.5 text-[10.5px] text-text-2">
+            <StatusDot tone={tone} />
+            <span className="truncate">
+              {onLocal ? t("providers.localName") : providerName(provider, t)}
+            </span>
           </span>
         </button>
         <div className="flex items-center justify-between px-2">

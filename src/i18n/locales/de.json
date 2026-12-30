@@ -41,8 +41,8 @@
     "customName": "Eigener Server",
     "localName": "Auf diesem Computer",
     "groq": "Sehr schnell · Gratis-Konto",
-    "openai": "Sehr genau · GPT-4o Transcribe",
-    "fireworks": "Whisper v3, schnell und günstig",
+    "google": "Kostenloser Tarif · Gemini Transcribe",
+    "deepgram": "200 $ Startguthaben · Nova 3",
     "custom": "Dein OpenAI-kompatibler Server",
     "local": "Privat und kostenlos · funktioniert offline"
   },
@@ -407,7 +407,7 @@
       "title": "Über Hablar",
       "version": "Version {version}",
       "source": "Quellcode",
-      "thanks": "Kostenlos und Open Source unter der MIT-Lizenz. Die Mikrofonaufnahme und Teile der Desktop-Integration stammen aus Handy. Auf diesem Computer basiert die Transkription auf transcribe.cpp, mit Parakeet Ultra von NVIDIA und Moondream (CC BY 4.0) sowie Whisper von OpenAI.",
+      "thanks": "Kostenlos und Open Source unter der MIT-Lizenz. Die Mikrofonaufnahme und Teile der Desktop-Integration stammen aus Handy. Auf diesem Computer basiert die Transkription auf transcribe.cpp, mit Cohere Transcribe 2.0 Nano (Apache-2.0), Parakeet Ultra von NVIDIA und Moondream (CC BY 4.0) sowie Whisper von OpenAI.",
       "log": {
         "showFile": "Protokolldatei anzeigen"
       },
