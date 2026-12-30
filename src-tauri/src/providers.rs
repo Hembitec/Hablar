@@ -499,9 +499,7 @@ fn google_language(code: &str) -> String {
         "vi" => "VN",
         _ => "",
     };
-    if code.contains('-') {
-        code.to_string()
-    } else if region.is_empty() {
+    if code.contains('-') || region.is_empty() {
         code.to_string()
     } else {
         format!("{code}-{region}")

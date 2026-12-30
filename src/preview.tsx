@@ -350,7 +350,12 @@ mockIPC(
     const a = args as Record<string, unknown>;
     switch (cmd) {
       case "app_info":
-        return { platform, version: "0.2.2" };
+        return {
+          platform,
+          version: "0.2.4",
+          computerName: platform === "windows" ? "DESKTOP-HABLAR" : "MacBook Pro",
+          spec: platform === "windows" ? "2 cores · 8 GB RAM · x86_64" : "10 cores · 16 GB RAM · aarch64",
+        };
       case "get_settings":
         return settings;
       case "save_settings":

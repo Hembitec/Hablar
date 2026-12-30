@@ -212,6 +212,29 @@ function QuickCheck({ jump }: { jump: (id: SectionId) => void }) {
   const problem = status.problem
     ? describeProblem(status.problem, t("providers.customName"))
     : null;
+  const missingKey =
+    (provider?.requiresApiKey ?? false) && !settings.apiKeys[settings.provider]?.trim();
+  const modelState = settings.provider === LOCAL ? local.chosen?.state.state : undefined;
+  const modelMissing =
+    modelState !== undefined && modelState !== "ready" && modelState !== "downloading" && modelState !== "verifying";
+  const attention = Boolean(problem || missingKey || modelMissing || microphone === "denied");
+  const statusLabel =
+    status.state === "recording"
+      ? t("status.listening")
+      : status.state === "transcribing"
+        ? t("status.writing")
+        : modelState === "downloading" || modelState === "verifying"
+          ? t("status.downloading")
+          : attention
+            ? t("status.attention")
+            : t("status.ready");
+  const statusTone = statusLabel === t("status.listening")
+    ? "listening"
+    : status.state === "transcribing" || statusLabel === t("status.downloading")
+      ? "busy"
+      : attention
+        ? "attention"
+        : "ready";
   const service = provider ? providerName(provider, t) : "—";
   const model =
     settings.provider === LOCAL
@@ -223,24 +246,8 @@ function QuickCheck({ jump }: { jump: (id: SectionId) => void }) {
       <div className="flex flex-wrap items-center gap-3">
         <h2 className="text-[13.5px] font-semibold text-text">{t("settings.quick.title")}</h2>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-2.5 py-1 text-[11.5px] font-medium text-text-2">
-          <StatusDot
-            tone={
-              status.state === "recording"
-                ? "listening"
-                : status.state === "transcribing"
-                  ? "busy"
-                  : status.problem || microphone === "denied"
-                    ? "attention"
-                    : "ready"
-            }
-          />
-          {status.state === "recording"
-            ? t("status.listening")
-            : status.state === "transcribing"
-              ? t("status.writing")
-              : status.problem || microphone === "denied"
-                ? t("status.attention")
-                : t("status.ready")}
+          <StatusDot tone={statusTone} />
+          {statusLabel}
         </span>
         {settings.cleanup.enabled && (
           <span className="rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-medium text-accent-text">

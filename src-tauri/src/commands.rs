@@ -60,7 +60,7 @@ fn total_memory_gb() -> Option<u64> {
         ..Default::default()
     };
     // SAFETY: `dwLength` is set to the size of the struct passed to the API.
-    if unsafe { GlobalMemoryStatusEx(&mut status) }.as_bool() {
+    if unsafe { GlobalMemoryStatusEx(&mut status) }.is_ok() {
         Some(((status.ullTotalPhys as u64) + (1 << 30) - 1) >> 30)
     } else {
         None
