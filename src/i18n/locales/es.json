@@ -93,7 +93,18 @@
     "imported": "Importado",
     "pathPlaceholder": "C:\\ruta\\al\\modelo.gguf",
     "languagesUnknown": "idiomas desconocidos",
-    "chooseFile": "Elegir un archivo…"
+    "chooseFile": "Elegir un archivo…",
+    "hints": {
+      "nano": "Ligero y rápido · 14 idiomas · ideal para portátiles",
+      "parakeet": "El más rápido en Apple Silicon · 25 idiomas europeos",
+      "whisper": "Todos los idiomas · usa tu vocabulario"
+    },
+    "catalog": "Modelos para descargar",
+    "foundCount": "{n} modelos encontrados en este ordenador",
+    "foundOne": "1 modelo encontrado en este ordenador",
+    "scanAgain": "Buscar de nuevo",
+    "pointToFile": "O indicar un archivo concreto",
+    "useModel": "Usar"
   },
   "onboarding": {
     "welcome": {
@@ -399,7 +410,9 @@
       "thanks": "Libre y de código abierto con licencia MIT. La captura del micrófono y parte de la integración con el escritorio vienen de Handy. En este equipo, la transcripción se basa en transcribe.cpp, con Parakeet Ultra de NVIDIA y Moondream (CC BY 4.0) y Whisper de OpenAI.",
       "log": {
         "showFile": "Mostrar el archivo de registro"
-      }
+      },
+      "copyDiagnostics": "Copiar diagnóstico",
+      "copied": "Copiado"
     },
     "cleanup": {
       "title": "Limpiar la transcripción (IA)",
@@ -417,7 +430,8 @@
       "testResult": "Limpiado: {text}",
       "prompt": "Instrucción",
       "promptHint": "Lo que se le pide al modelo con cada transcripción. Déjalo vacío para la instrucción por defecto.",
-      "promptPlaceholder": "Limpia este dictado…"
+      "promptPlaceholder": "Limpia este dictado…",
+      "offHint": "Desactivado: las dictaciones quedan tal cual; no se envía nada a un modelo de limpieza."
     },
     "savedLocally": "Cambios guardados localmente",
     "filters": {
@@ -426,6 +440,13 @@
       "engine": "Transcripción y atajo",
       "ai": "Limpieza IA",
       "general": "General y acerca de"
+    },
+    "quick": {
+      "title": "De un vistazo",
+      "test": "Probar la transcripción",
+      "micAllowed": "Micrófono permitido",
+      "micDenied": "Micrófono bloqueado",
+      "micUnknown": "Permiso del micrófono sin confirmar"
     }
   },
   "updates": {

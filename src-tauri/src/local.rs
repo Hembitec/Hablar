@@ -2,7 +2,7 @@
 //! by [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp).
 //! The audio never leaves the computer.
 //!
-//! - **Two models**, pinned to one revision on Hugging Face and checked
+//! - **Three models**, pinned to one revision on Hugging Face and checked
 //!   against their SHA-256 before use. They live in
 //!   `<app data>/models/<file>`. A download goes to `<file>.part`, picks up
 //!   where it stopped (HTTP Range), and is renamed once verified, so a file
@@ -40,6 +40,7 @@ mod gguf;
 pub const ID: &str = "local";
 /// The provider's name in logs and the history; the window shows its own.
 pub const LABEL: &str = "Hablar (local)";
+pub const COHERE_NANO: &str = "cohere-transcribe-2.0-nano";
 pub const PARAKEET: &str = "parakeet-ultra";
 pub const WHISPER: &str = "whisper-large-v3-turbo";
 
@@ -81,8 +82,22 @@ pub struct Model {
 }
 
 /// From `handy-computer` on Hugging Face, at a fixed revision. Languages and
-/// hashes as in Handy's catalog.
+/// hashes as in Handy's catalog, in the order the window offers them:
+/// the light, fast default first, then the wider-language and fallback models.
 pub const MODELS: &[Model] = &[
+    Model {
+        id: COHERE_NANO,
+        name: "Cohere Transcribe 2.0 Nano",
+        file: "cohere-transcribe-2.0-nano-Q8_0.gguf",
+        url: "https://huggingface.co/handy-computer/cohere-transcribe-2.0-nano-gguf/resolve/e964315c3683c5c767418452ccce0819f455ac11/cohere-transcribe-2.0-nano-Q8_0.gguf",
+        size: 527_797_280,
+        sha256: "2afb16bce03e75f2c25aefc3dbc0eaba8734a98a6ddb3bba50147d6b6fcbcd89",
+        languages: Some(&[
+            "en", "fr", "de", "it", "es", "pt", "el", "nl", "pl", "zh", "ja", "ko", "vi", "ar",
+        ]),
+        supports_vocabulary: false,
+        imported: false,
+    },
     Model {
         id: PARAKEET,
         name: "Parakeet Ultra",
@@ -209,12 +224,16 @@ fn model_path(dir: &Path, model: &Model) -> PathBuf {
     }
 }
 
+fn cohere_nano() -> &'static Model {
+    find(COHERE_NANO).expect("Cohere Nano is in the catalog")
+}
+
 fn parakeet() -> &'static Model {
-    &MODELS[0]
+    find(PARAKEET).expect("Parakeet is in the catalog")
 }
 
 fn whisper() -> &'static Model {
-    &MODELS[1]
+    find(WHISPER).expect("Whisper is in the catalog")
 }
 
 /// The model these settings use: the one picked, else the recommended one.
@@ -235,20 +254,23 @@ pub fn chosen(settings: &Settings) -> &'static Model {
         .unwrap_or_else(|| recommended(settings))
 }
 
-/// Parakeet Ultra, the more accurate, when it knows the language people
-/// speak; Whisper otherwise.
+/// Cohere Nano for the languages it knows: the lightest model, and the one
+/// that runs comfortably on a laptop's CPU. Parakeet for its other European
+/// languages, Whisper for everything else or when vocabulary hints matter.
 pub fn recommended(settings: &Settings) -> &'static Model {
     recommended_for(&spoken_language(settings, sys_locale::get_locale()))
 }
 
 fn recommended_for(language: &str) -> &'static Model {
-    let parakeet = parakeet();
-    let known = parakeet
-        .languages
-        .is_some_and(|languages| languages.contains(&language));
-    // Nothing to go by: most likely a European language, Parakeet's.
-    if known || language.is_empty() {
-        parakeet
+    let knows = |model: &Model| {
+        model
+            .languages
+            .is_some_and(|languages| languages.contains(&language))
+    };
+    if language.is_empty() || knows(cohere_nano()) {
+        cohere_nano()
+    } else if knows(parakeet()) {
+        parakeet()
     } else {
         whisper()
     }
@@ -903,8 +925,8 @@ fn run(loaded: &mut Loaded, job: &Job, samples: &[f32]) -> transcribe_cpp::Resul
         },
         ..RunOptions::default()
     };
-    // Both models decode long audio themselves (Whisper in 30 s windows,
-    // Parakeet cutting at the pauses its voice detector finds).
+    // Every model decodes long audio itself (Whisper in 30 s windows, Parakeet
+    // cutting at the pauses its voice detector finds, Cohere on energy splits).
     let transcript = match loaded.session.run(samples, &options) {
         Ok(transcript) => transcript,
         // What came before the model stopped or started repeating itself
@@ -1547,7 +1569,10 @@ mod tests {
 
     #[test]
     fn the_catalog_is_pinned() {
-        assert_eq!(MODELS.len(), 2);
+        assert_eq!(MODELS.len(), 3);
+        assert_eq!(MODELS[0].id, COHERE_NANO, "Nano is offered first");
+        assert_eq!(MODELS[1].id, PARAKEET, "Parakeet second");
+        assert_eq!(MODELS[2].id, WHISPER, "Whisper last");
         for model in MODELS {
             assert!(model
                 .url
@@ -1562,9 +1587,12 @@ mod tests {
             assert!(model.sha256.chars().all(|c| c.is_ascii_hexdigit()));
             assert!(model.size > 500_000_000);
         }
+        assert_eq!(cohere_nano().size, 527_797_280);
+        assert_eq!(cohere_nano().languages.unwrap().len(), 14);
         assert_eq!(parakeet().languages.unwrap().len(), 25);
         assert!(whisper().languages.is_none());
         assert!(whisper().supports_vocabulary && !parakeet().supports_vocabulary);
+        assert!(!cohere_nano().supports_vocabulary);
     }
 
     fn settings(language: &str, ui_language: &str) -> Settings {
@@ -1577,7 +1605,7 @@ mod tests {
     }
 
     #[test]
-    fn parakeet_is_recommended_for_its_languages() {
+    fn nano_is_recommended_for_its_languages_and_parakeet_for_the_rest_of_its_own() {
         let pick = |language: &str, ui: &str, system: Option<&str>| {
             recommended_for(&spoken_language(
                 &settings(language, ui),
@@ -1585,20 +1613,21 @@ mod tests {
             ))
             .id
         };
-        assert_eq!(pick("fr", "en", None), PARAKEET);
-        assert_eq!(pick("ja", "fr", None), WHISPER);
+        assert_eq!(pick("fr", "en", None), COHERE_NANO);
+        assert_eq!(pick("ja", "fr", None), COHERE_NANO);
+        assert_eq!(pick("hi", "en", None), WHISPER);
         // Detected: the interface's language decides, then the system's.
-        assert_eq!(pick("auto", "de", Some("ja-JP")), PARAKEET);
-        assert_eq!(pick("auto", "zh", None), WHISPER);
-        assert_eq!(pick("auto", "auto", Some("pt-BR")), PARAKEET);
-        assert_eq!(pick("auto", "auto", Some("ko_KR")), WHISPER);
+        assert_eq!(pick("auto", "de", Some("ja-JP")), COHERE_NANO);
+        assert_eq!(pick("auto", "zh", None), COHERE_NANO);
+        assert_eq!(pick("auto", "auto", Some("pt-BR")), COHERE_NANO);
+        assert_eq!(pick("auto", "auto", Some("ko_KR")), COHERE_NANO);
         assert_eq!(pick("auto", "auto", Some("sv-SE")), PARAKEET);
-        assert_eq!(pick("auto", "auto", None), PARAKEET);
+        assert_eq!(pick("auto", "auto", None), COHERE_NANO);
     }
 
     #[test]
     fn the_chosen_model_is_the_one_picked_or_the_recommended_one() {
-        let mut s = settings("ja", "en");
+        let mut s = settings("hi", "en");
         assert_eq!(chosen(&s).id, WHISPER);
         s.models.insert(ID.into(), PARAKEET.into());
         assert_eq!(chosen(&s).id, PARAKEET);
@@ -1610,15 +1639,17 @@ mod tests {
     fn models_read_as_the_window_expects() {
         let listed = models(&settings("fr", "fr"));
         let json = serde_json::to_value(&listed).unwrap();
-        assert_eq!(json[0]["id"], PARAKEET);
-        assert_eq!(json[0]["name"], "Parakeet Ultra");
-        assert_eq!(json[0]["sizeBytes"], 740_363_168u64);
-        assert_eq!(json[0]["languages"][2], "fr");
+        assert_eq!(json[0]["id"], COHERE_NANO);
+        assert_eq!(json[0]["name"], "Cohere Transcribe 2.0 Nano");
+        assert_eq!(json[0]["sizeBytes"], 527_797_280u64);
+        assert_eq!(json[0]["languages"][1], "fr");
         assert_eq!(json[0]["recommended"], true);
         assert_eq!(json[0]["supportsVocabulary"], false);
         assert_eq!(json[0]["state"]["state"], "missing");
-        assert_eq!(json[1]["languages"], serde_json::Value::Null);
+        assert_eq!(json[1]["id"], PARAKEET);
         assert_eq!(json[1]["recommended"], false);
+        assert_eq!(json[2]["languages"], serde_json::Value::Null);
+        assert_eq!(json[2]["recommended"], false);
 
         let downloading = serde_json::to_value(ModelState::Downloading {
             downloaded: 5,

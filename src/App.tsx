@@ -96,7 +96,9 @@ function Shell() {
           )}
           {page === "history" && <HistoryPage />}
           {page === "vocabulary" && <Vocabulary />}
-          {page === "settings" && <SettingsPage />}
+          {page === "settings" && (
+            <SettingsPage openVocabulary={() => setPage("vocabulary")} />
+          )}
         </div>
       </main>
     </div>

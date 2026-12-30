@@ -63,7 +63,7 @@
     "runsOnCard": "Runs on the graphics card",
     "runsOnCpu": "Runs on the processor",
     "confirmDelete": "Click again to delete",
-    "pickHint": "Parakeet Ultra is the most accurate in European languages. Whisper Large v3 Turbo knows all languages and uses your vocabulary.",
+    "pickHint": "Cohere Transcribe 2.0 Nano is light and fast; Parakeet Ultra knows 25 European languages; Whisper Large v3 Turbo knows all languages and uses your vocabulary.",
     "alsoHere": "{model} is also on this computer ({size}).",
     "languageMismatch": "{model} doesn't know this language; {other} knows them all.",
     "use": "Use {model}",
@@ -87,13 +87,24 @@
     "searching": "Looking…",
     "noModelsFound": "No model files found here. Paste the path to one above.",
     "useThisFile": "Use this file",
+    "useModel": "Use",
     "inUse": "In use",
     "forgetModel": "Stop using this file",
     "importedMissing": "This model file is gone. Pick another file, or go back to Hablar's own model.",
     "imported": "Imported",
     "pathPlaceholder": "C:\\path\\to\\model.gguf",
     "languagesUnknown": "languages unknown",
-    "chooseFile": "Choose a file…"
+    "chooseFile": "Choose a file…",
+    "hints": {
+      "nano": "Light and fast · 14 languages · ideal for laptops",
+      "parakeet": "Fastest on Apple Silicon · 25 European languages",
+      "whisper": "All languages · uses your vocabulary"
+    },
+    "catalog": "Models you can download",
+    "foundCount": "{n} models found on this computer",
+    "foundOne": "1 model found on this computer",
+    "scanAgain": "Search again",
+    "pointToFile": "Or point to a specific file"
   },
   "onboarding": {
     "welcome": {
@@ -250,7 +261,7 @@
     "how": {
       "title": "How it works",
       "step1": "Your words are sent with each dictation as a spelling hint.",
-      "step2": "Whisper models use the hint; Parakeet ignores it.",
+      "step2": "Whisper models use the hint; Cohere Nano and Parakeet ignore it.",
       "step3": "Everything stays on this computer."
     }
   },
@@ -396,10 +407,12 @@
       "title": "About",
       "version": "Version {version}",
       "source": "Source code",
-      "thanks": "Free and open source under the MIT licence. Microphone capture and parts of the desktop integration come from Handy. On this computer, transcription runs on transcribe.cpp, with Parakeet Ultra by NVIDIA and Moondream (CC BY 4.0) and Whisper by OpenAI.",
+      "thanks": "Free and open source under the MIT licence. Microphone capture and parts of the desktop integration come from Handy. On this computer, transcription runs on transcribe.cpp, with Cohere Transcribe 2.0 Nano (Apache-2.0), Parakeet Ultra by NVIDIA and Moondream (CC BY 4.0), and Whisper by OpenAI.",
       "log": {
         "showFile": "Show log file"
-      }
+      },
+      "copyDiagnostics": "Copy diagnostics",
+      "copied": "Copied"
     },
     "cleanup": {
       "title": "Clean up transcript (AI)",
@@ -417,7 +430,8 @@
       "testResult": "Cleaned: {text}",
       "prompt": "Instruction",
       "promptHint": "What the model is told to do with every transcript. Leave it empty for the default.",
-      "promptPlaceholder": "Clean up this dictation…"
+      "promptPlaceholder": "Clean up this dictation…",
+      "offHint": "Off: dictations stay as transcribed; nothing is sent to a cleanup model."
     },
     "savedLocally": "Changes saved locally",
     "filters": {
@@ -426,6 +440,13 @@
       "engine": "Transcription & Shortcut",
       "ai": "AI Cleanup",
       "general": "General & About"
+    },
+    "quick": {
+      "title": "At a glance",
+      "test": "Test transcription",
+      "micAllowed": "Microphone allowed",
+      "micDenied": "Microphone blocked",
+      "micUnknown": "Microphone permission not confirmed"
     }
   },
   "updates": {

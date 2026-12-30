@@ -93,7 +93,18 @@
     "imported": "已导入",
     "pathPlaceholder": "C:\\路径\\模型.gguf",
     "languagesUnknown": "语言未知",
-    "chooseFile": "选择文件…"
+    "chooseFile": "选择文件…",
+    "hints": {
+      "nano": "轻巧快速 · 14 种语言 · 适合笔记本电脑",
+      "parakeet": "Apple Silicon 上最快 · 25 种欧洲语言",
+      "whisper": "所有语言 · 使用你的词汇表"
+    },
+    "catalog": "可下载的模型",
+    "foundCount": "在这台电脑上找到 {n} 个模型",
+    "foundOne": "在这台电脑上找到 1 个模型",
+    "scanAgain": "重新搜索",
+    "pointToFile": "或指定某个文件",
+    "useModel": "使用"
   },
   "onboarding": {
     "welcome": {
@@ -399,7 +410,9 @@
       "thanks": "基于 MIT 许可证的免费开源软件。麦克风采集和部分桌面集成功能来自 Handy。在这台电脑上，转写基于 transcribe.cpp，并使用 NVIDIA 与 Moondream 的 Parakeet Ultra（CC BY 4.0）以及 OpenAI 的 Whisper。",
       "log": {
         "showFile": "显示日志文件"
-      }
+      },
+      "copyDiagnostics": "复制诊断信息",
+      "copied": "已复制"
     },
     "cleanup": {
       "title": "整理转录文本 (AI)",
@@ -417,7 +430,8 @@
       "testResult": "整理结果：{text}",
       "prompt": "指令",
       "promptHint": "告诉模型如何处理每段转录。留空则使用默认指令。",
-      "promptPlaceholder": "整理这段听写…"
+      "promptPlaceholder": "整理这段听写…",
+      "offHint": "已关闭：听写内容保持原样，不会发送给任何清理模型。"
     },
     "savedLocally": "更改已保存在本地",
     "filters": {
@@ -426,6 +440,13 @@
       "engine": "转写与快捷键",
       "ai": "AI 润色",
       "general": "通用与关于"
+    },
+    "quick": {
+      "title": "一览",
+      "test": "测试转录",
+      "micAllowed": "麦克风已允许",
+      "micDenied": "麦克风被阻止",
+      "micUnknown": "尚未确认麦克风权限"
     }
   },
   "updates": {

@@ -22,7 +22,7 @@ Hold a shortcut, speak, let go: your words are typed in any app.
 
 Hablar is a free, open-source dictation app for your desktop: **voice typing that works in every app**, whether it's your email, chat, documents, browser or code editor. Hold a shortcut, speak naturally, let go. Hablar transcribes your speech, on your computer or with a speech-to-text service, and types the text where your cursor is.
 
-You choose who transcribes: **this computer**, private and offline, with one model to download; or your own API key at **Groq** (free sign-up), **OpenAI**, **Fireworks** or **your own server**, which stays on your computer. No telemetry.
+You choose who transcribes: **this computer**, private and offline, with a choice of small local models to download; or your own API key at **Groq** (free sign-up), **OpenAI**, **Fireworks** or **your own server**, which stays on your computer. No telemetry.
 
 Looking for an open-source alternative to Wispr Flow, SuperWhisper or your system's built-in dictation, one that works the same on macOS, Windows and Linux? That's what Hablar is for.
 
@@ -49,7 +49,7 @@ A quick tap instead of a hold keeps listening until your next press. You can cli
 | **One shortcut, three modes** | Smart (hold to talk, tap to keep listening), hold, or toggle. On macOS a single key such as fn or right ⌘; on Windows right Ctrl, right Alt, right Shift or Caps Lock; anywhere, your own key combination. |
 | **Never sends silence** | Whisper models invent text on silent audio ("Thank you."), so recordings without speech never leave your machine. |
 | **Runs on your computer too** | Transcribe offline, for free, with a model downloaded once. Nothing leaves your machine. |
-| **Use a model you already have** | Point Hablar at a GGUF model already on your computer (one downloaded by HEX or Handy, say) instead of downloading it again. Pick it with a native file dialog, or find it. |
+| **Use a model you already have** | Hablar scans your computer for GGUF models (from HEX, Handy, Downloads, Documents or Desktop) and offers them right in onboarding and Settings, so you don't download the same model twice. You can also pick a file yourself. |
 | **Vocabulary hints** | Names, brands and jargon come out spelled right. |
 | **Optional AI cleanup** | An OpenAI-compatible language model of your choice removes filler words and fixes punctuation, with an instruction you can edit. Off by default. |
 | **Searchable history** | Find any dictation and paste or copy it again, for when it landed in the wrong window. Retry when the network failed. |
@@ -75,21 +75,22 @@ You can type any other model a provider serves in Settings, and switch providers
 
 ### On this computer
 
-Choose **On this computer** and Hablar transcribes locally, with [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp): nothing is sent anywhere, it works offline, and it costs nothing. The first time, Hablar downloads one model:
+Choose **On this computer** and Hablar transcribes locally, with [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp): nothing is sent anywhere, it works offline, and it costs nothing. Pick the model that suits your computer and languages:
 
 | Model | Size | Languages | Vocabulary hints |
 | --- | --- | --- | --- |
-| **Parakeet Ultra** (recommended for European languages) | 740 MB | 25 European languages | No |
-| **Whisper Large v3 Turbo** (recommended for the others, or under *Advanced options*) | 620 MB | All languages | Yes |
+| **Cohere Transcribe 2.0 Nano** (default: light and fast, ideal for laptops) | 528 MB | 14 languages | No |
+| **Parakeet Ultra** (fastest on Apple Silicon) | 740 MB | 25 European languages | No |
+| **Whisper Large v3 Turbo** (all languages, vocabulary hints) | 620 MB | All languages | Yes |
 
 It uses your computer's power, so it can be slower while the computer is busy, and it's a little less accurate than cloud transcription services. Models come from [Hugging Face](https://huggingface.co/handy-computer), pinned to an exact version and checked against their SHA-256 fingerprint before use.
 
-Already downloaded a speech model for another app, such as HEX or Handy? Under **On this computer → Use a model already on this computer**, Hablar finds those GGUF files and uses one where it is, instead of downloading the same model again. It only points at the file; it never modifies or deletes it.
+Already downloaded a speech model for another app, such as HEX or Handy? **Use a model already on this computer** scans for those GGUF files in onboarding and in Settings → Transcription, and uses one where it is instead of downloading the same model again. It only points at the file; it never modifies or deletes it.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-dark.webp" />
-    <img src="docs/images/settings-light.webp" width="600" alt="Hablar settings: choose On this computer, Groq, OpenAI, Fireworks or your own server, paste an API key, test it and pick the spoken language" />
+    <img src="docs/images/settings-light.webp" width="600" alt="Hablar settings: choose On this computer and pick a local model, or connect Groq, OpenAI, Fireworks or your own server" />
   </picture>
 </p>
 
@@ -166,7 +167,7 @@ If you still run an older unsigned build (0.2.0), in-app updates are off in it: 
 <details>
 <summary><b>A model on this computer won't load</b></summary>
 
-**Use a model already on this computer** accepts GGUF files (and Whisper `.bin` files), but the engine only runs the architectures it supports: Whisper and Parakeet. A model from another family can be listed, then refused when it loads. Hablar's own two models always work: pick one under **On this computer**.
+**Use a model already on this computer** accepts GGUF files (and Whisper `.bin` files), but the engine only runs the architectures it supports: Cohere Transcribe 2, Whisper and Parakeet. A model from another family can be listed, then refused when it loads. Hablar's own three models always work: pick one under **On this computer → Models you can download**.
 
 </details>
 
@@ -191,7 +192,7 @@ If you still run an older unsigned build (0.2.0), in-app updates are off in it: 
 
 ## Languages
 
-**Spoken:** Hablar detects the language you speak, or you can pick one of 31: English, French, Spanish, German, Italian, Portuguese, Dutch, Breton, Catalan, Basque, Polish, Czech, Romanian, Hungarian, Swedish, Danish, Norwegian, Finnish, Greek, Turkish, Ukrainian, Russian, Arabic, Hebrew, Hindi, Indonesian, Vietnamese, Thai, Chinese, Japanese and Korean. Accuracy depends on the provider and model. On this computer, Parakeet Ultra knows 25 European languages; for the others, Hablar recommends Whisper Large v3 Turbo.
+**Spoken:** Hablar detects the language you speak, or you can pick one of 31: English, French, Spanish, German, Italian, Portuguese, Dutch, Breton, Catalan, Basque, Polish, Czech, Romanian, Hungarian, Swedish, Danish, Norwegian, Finnish, Greek, Turkish, Ukrainian, Russian, Arabic, Hebrew, Hindi, Indonesian, Vietnamese, Thai, Chinese, Japanese and Korean. Accuracy depends on the provider and model. On this computer, Cohere Transcribe 2.0 Nano is recommended for its 14 languages, Parakeet Ultra knows 25 European languages, and Whisper Large v3 Turbo handles all the others (and uses your vocabulary).
 
 **Interface:** English, French, Spanish, German, Italian, Portuguese, Dutch, Polish, Turkish, Japanese, Chinese and Korean. [Add yours](docs/contributing.md#conventions).
 

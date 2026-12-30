@@ -93,7 +93,18 @@
     "imported": "İçe aktarıldı",
     "pathPlaceholder": "C:\\yol\\model.gguf",
     "languagesUnknown": "diller bilinmiyor",
-    "chooseFile": "Dosya seç…"
+    "chooseFile": "Dosya seç…",
+    "hints": {
+      "nano": "Hafif ve hızlı · 14 dil · dizüstü bilgisayarlar için ideal",
+      "parakeet": "Apple Silicon üzerinde en hızlı · 25 Avrupa dili",
+      "whisper": "Tüm diller · kelime listenizi kullanır"
+    },
+    "catalog": "İndirilebilir modeller",
+    "foundCount": "Bu bilgisayarda {n} model bulundu",
+    "foundOne": "Bu bilgisayarda 1 model bulundu",
+    "scanAgain": "Tekrar ara",
+    "pointToFile": "Ya da belirli bir dosyayı göster",
+    "useModel": "Kullan"
   },
   "onboarding": {
     "welcome": {
@@ -399,7 +410,9 @@
       "thanks": "MIT lisansıyla ücretsiz ve açık kaynak. Mikrofon kaydı ve masaüstü entegrasyonunun bir kısmı Handy projesinden gelir. Bu bilgisayarda yazıya dökme transcribe.cpp üzerinde çalışır; NVIDIA ve Moondream'in Parakeet Ultra (CC BY 4.0) modelini ve OpenAI'ın Whisper modelini kullanır.",
       "log": {
         "showFile": "Günlük dosyasını göster"
-      }
+      },
+      "copyDiagnostics": "Tanılamayı kopyala",
+      "copied": "Kopyalandı"
     },
     "cleanup": {
       "title": "Transkripti temizle (AI)",
@@ -417,7 +430,8 @@
       "testResult": "Temizlenmiş: {text}",
       "prompt": "Talimat",
       "promptHint": "Modelin her transkriptle ne yapacağı. Varsayılan için boş bırak.",
-      "promptPlaceholder": "Bu dikteyi temizle…"
+      "promptPlaceholder": "Bu dikteyi temizle…",
+      "offHint": "Kapalı: dikte edilen metin değişmez; temizleme modeline hiçbir şey gönderilmez."
     },
     "savedLocally": "Değişiklikler yerel olarak kaydedildi",
     "filters": {
@@ -426,6 +440,13 @@
       "engine": "Yazıya dökme ve kısayol",
       "ai": "Yapay zekâ temizliği",
       "general": "Genel ve hakkında"
+    },
+    "quick": {
+      "title": "Kısaca",
+      "test": "Transkripsiyonu test et",
+      "micAllowed": "Mikrofon izinli",
+      "micDenied": "Mikrofon engelli",
+      "micUnknown": "Mikrofon izni doğrulanmadı"
     }
   },
   "updates": {

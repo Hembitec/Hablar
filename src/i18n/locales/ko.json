@@ -93,7 +93,18 @@
     "imported": "가져옴",
     "pathPlaceholder": "C:\\경로\\모델.gguf",
     "languagesUnknown": "언어 알 수 없음",
-    "chooseFile": "파일 선택…"
+    "chooseFile": "파일 선택…",
+    "hints": {
+      "nano": "가볍고 빠름 · 14개 언어 · 노트북에 적합",
+      "parakeet": "Apple Silicon에서 가장 빠름 · 유럽 25개 언어",
+      "whisper": "모든 언어 · 사용자 단어장 사용"
+    },
+    "catalog": "다운로드할 수 있는 모델",
+    "foundCount": "이 컴퓨터에서 모델 {n}개를 찾았습니다",
+    "foundOne": "이 컴퓨터에서 모델 1개를 찾았습니다",
+    "scanAgain": "다시 검색",
+    "pointToFile": "또는 특정 파일 지정",
+    "useModel": "사용"
   },
   "onboarding": {
     "welcome": {
@@ -399,7 +410,9 @@
       "thanks": "MIT 라이선스로 공개된 무료 오픈 소스 소프트웨어예요. 마이크 입력과 데스크톱 연동의 일부는 Handy에서 가져왔어요. 이 컴퓨터에서의 음성 인식은 transcribe.cpp를 기반으로 하며, NVIDIA와 Moondream의 Parakeet Ultra(CC BY 4.0)와 OpenAI의 Whisper를 사용해요.",
       "log": {
         "showFile": "로그 파일 보기"
-      }
+      },
+      "copyDiagnostics": "진단 정보 복사",
+      "copied": "복사됨"
     },
     "cleanup": {
       "title": "전사 정리 (AI)",
@@ -417,7 +430,8 @@
       "testResult": "정리된 결과: {text}",
       "prompt": "지시문",
       "promptHint": "모델이 모든 전사에 대해 할 일. 비워 두면 기본 지시문을 사용합니다.",
-      "promptPlaceholder": "이 받아쓰기를 정리…"
+      "promptPlaceholder": "이 받아쓰기를 정리…",
+      "offHint": "꺼짐: 받아 적은 내용은 그대로 사용되며 정리 모델로 전송되지 않습니다."
     },
     "savedLocally": "변경 사항이 로컬에 저장됨",
     "filters": {
@@ -426,6 +440,13 @@
       "engine": "받아쓰기 및 단축키",
       "ai": "AI 다듬기",
       "general": "일반 및 정보"
+    },
+    "quick": {
+      "title": "한눈에 보기",
+      "test": "전사 테스트",
+      "micAllowed": "마이크 허용됨",
+      "micDenied": "마이크 차단됨",
+      "micUnknown": "마이크 권한을 확인하지 못했습니다"
     }
   },
   "updates": {

@@ -165,6 +165,7 @@ const PROBLEM_ERRORS: Record<string, object> = {
 };
 // The models that transcribe on this computer, and their downloads.
 const PARAKEET_LANGUAGES = "en de fr es it pt ru uk hr sl lv lt et fi sv da nl pl cs sk hu ro bg el mt".split(" ");
+const NANO_LANGUAGES = "en fr de it es pt el nl pl zh ja ko vi ar".split(" ");
 type LocalState =
   | { state: "missing" }
   | { state: "downloading"; downloaded: number; total: number }
@@ -184,13 +185,14 @@ type PreviewLocal = {
   path: string | null;
 };
 const LOCAL_MODELS = [
+  { id: "cohere-transcribe-2.0-nano", name: "Cohere Transcribe 2.0 Nano", sizeBytes: 527_797_280, languages: NANO_LANGUAGES, supportsVocabulary: false, imported: false, path: null },
   { id: "parakeet-ultra", name: "Parakeet Ultra", sizeBytes: 740_363_168, languages: PARAKEET_LANGUAGES, supportsVocabulary: false, imported: false, path: null },
   { id: "whisper-large-v3-turbo", name: "Whisper Large v3 Turbo", sizeBytes: 619_628_128, languages: null, supportsVocabulary: true, imported: false, path: null },
 ];
-const initialLocal = (): LocalState => {
+const initialLocal = (target: (typeof LOCAL_MODELS)[number]): LocalState => {
   switch (localMode) {
     case "downloading":
-      return { state: "downloading", downloaded: 312_000_000, total: 740_363_168 };
+      return { state: "downloading", downloaded: Math.round(target.sizeBytes * 0.42), total: target.sizeBytes };
     case "ready":
       return { state: "ready" };
     case "failed": {
@@ -201,17 +203,24 @@ const initialLocal = (): LocalState => {
       return { state: "missing" };
   }
 };
-const localStates: Record<string, LocalState> = { "parakeet-ultra": { state: "missing" }, "whisper-large-v3-turbo": { state: "missing" } };
+const localStates: Record<string, LocalState> = Object.fromEntries(
+  LOCAL_MODELS.map((m) => [m.id, { state: "missing" } as LocalState]),
+);
 // The state asked for goes to the model in use.
-localStates[params.get("localModel") === "whisper" ? "whisper-large-v3-turbo" : "parakeet-ultra"] = initialLocal();
+const targetLocal = LOCAL_MODELS.find((m) => m.id.startsWith(params.get("localModel") ?? "cohere")) ?? LOCAL_MODELS[0];
+localStates[targetLocal.id] = initialLocal(targetLocal);
 const partial: Record<string, number> = {};
 const downloads: Record<string, ReturnType<typeof setInterval>> = {};
 const localModels = () => {
   const spoken = settings.language === "auto" ? (settings.uiLanguage as string) : (settings.language as string);
-  const parakeet = PARAKEET_LANGUAGES.includes(spoken);
+  const recommended = NANO_LANGUAGES.includes(spoken) || !spoken
+    ? "cohere-transcribe-2.0-nano"
+    : PARAKEET_LANGUAGES.includes(spoken)
+      ? "parakeet-ultra"
+      : "whisper-large-v3-turbo";
   const listed: PreviewLocal[] = LOCAL_MODELS.map((m) => ({
     ...m,
-    recommended: (m.id === "parakeet-ultra") === parakeet,
+    recommended: m.id === recommended,
     state: localStates[m.id],
     backend:
       localStates[m.id].state === "ready" && params.get("loaded") !== "0"
@@ -353,7 +362,7 @@ mockIPC(
           { id: "openai", label: "OpenAI", baseUrl: "", defaultModel: "gpt-4o-mini-transcribe", models: ["gpt-4o-mini-transcribe", "gpt-4o-transcribe", "whisper-1"], requiresApiKey: true, apiKeyUrl: "https://platform.openai.com/api-keys" },
           { id: "fireworks", label: "Fireworks", baseUrl: "", defaultModel: "whisper-v3-turbo", models: ["whisper-v3-turbo", "whisper-v3"], requiresApiKey: true, apiKeyUrl: "https://app.fireworks.ai" },
           { id: "custom", label: "Custom", baseUrl: "", defaultModel: "whisper-1", models: [], requiresApiKey: false, apiKeyUrl: null },
-          { id: "local", label: "Hablar (local)", baseUrl: "", defaultModel: "parakeet-ultra", models: ["parakeet-ultra", "whisper-large-v3-turbo"], requiresApiKey: false, apiKeyUrl: null },
+          { id: "local", label: "Hablar (local)", baseUrl: "", defaultModel: "cohere-transcribe-2.0-nano", models: ["cohere-transcribe-2.0-nano", "parakeet-ultra", "whisper-large-v3-turbo"], requiresApiKey: false, apiKeyUrl: null },
         ];
       case "local_models":
         return localModels();

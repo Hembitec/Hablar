@@ -93,7 +93,18 @@
     "imported": "読み込み済み",
     "pathPlaceholder": "C:\\path\\to\\model.gguf",
     "languagesUnknown": "言語不明",
-    "chooseFile": "ファイルを選択…"
+    "chooseFile": "ファイルを選択…",
+    "hints": {
+      "nano": "軽量で高速 · 14言語 · ノートPCに最適",
+      "parakeet": "Apple Siliconで最速 · 欧州25言語",
+      "whisper": "全言語 · 語彙リストを利用"
+    },
+    "catalog": "ダウンロードできるモデル",
+    "foundCount": "このコンピューターで {n} 件のモデルを見つけました",
+    "foundOne": "このコンピューターで 1 件のモデルを見つけました",
+    "scanAgain": "再検索",
+    "pointToFile": "または特定のファイルを指定",
+    "useModel": "使用"
   },
   "onboarding": {
     "welcome": {
@@ -399,7 +410,9 @@
       "thanks": "MIT ライセンスで公開されている、無料のオープンソースソフトウェアです。マイク入力とデスクトップ連携の一部は Handy に由来します。このコンピュータでの文字起こしには transcribe.cpp を使い、NVIDIA と Moondream の Parakeet Ultra（CC BY 4.0）と OpenAI の Whisper を利用しています。",
       "log": {
         "showFile": "ログファイルを表示"
-      }
+      },
+      "copyDiagnostics": "診断情報をコピー",
+      "copied": "コピーしました"
     },
     "cleanup": {
       "title": "文字起こしを整える (AI)",
@@ -417,7 +430,8 @@
       "testResult": "整えた結果: {text}",
       "prompt": "指示",
       "promptHint": "モデルに毎回伝える指示。空欄なら既定の指示を使います。",
-      "promptPlaceholder": "この読み取りを整える…"
+      "promptPlaceholder": "この読み取りを整える…",
+      "offHint": "オフ：文字起こしの結果はそのまま使われ、クリーンアップモデルへは送信されません。"
     },
     "savedLocally": "変更はローカルに保存されました",
     "filters": {
@@ -426,6 +440,13 @@
       "engine": "文字起こしとショートカット",
       "ai": "AI 補正",
       "general": "一般と情報"
+    },
+    "quick": {
+      "title": "ひと目で確認",
+      "test": "文字起こしをテスト",
+      "micAllowed": "マイク許可済み",
+      "micDenied": "マイクがブロックされています",
+      "micUnknown": "マイクの許可を確認できません"
     }
   },
   "updates": {

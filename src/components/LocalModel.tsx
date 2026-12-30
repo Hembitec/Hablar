@@ -87,6 +87,9 @@ export function LocalModelCard({
   actions = true,
   inset = false,
   showBackend = false,
+  hint,
+  selected = false,
+  compact = false,
 }: {
   local: LocalModels;
   model: LocalModel;
@@ -96,6 +99,12 @@ export function LocalModelCard({
   inset?: boolean;
   /** Says what the engine runs on, once it is loaded. */
   showBackend?: boolean;
+  /** A one-line guide to when this model is a good pick. */
+  hint?: string;
+  /** Highlighted as the model currently in use. */
+  selected?: boolean;
+  /** Tighter spacing for narrow columns such as onboarding. */
+  compact?: boolean;
 }) {
   const { t } = useT();
   const size = useSize();
@@ -132,8 +141,9 @@ export function LocalModelCard({
       );
       break;
     case "ready":
-      // A round tick, as in the scene: the name and languages keep the room.
-      side = (
+      // A round tick, as in the scene; a ready model that isn't in use can be
+      // switched to without opening another menu.
+      side = selected ? (
         <span
           className="rise flex size-7 shrink-0 items-center justify-center rounded-full bg-success-soft text-success"
           title={t("local.ready")}
@@ -141,6 +151,10 @@ export function LocalModelCard({
           <Check className="size-4" strokeWidth={2.5} />
           <span className="sr-only">{t("local.ready")}</span>
         </span>
+      ) : model.imported ? null : (
+        <Button size="sm" onClick={() => local.choose(model.id)}>
+          {t("local.useModel")}
+        </Button>
       );
       break;
     case "failed":
@@ -157,14 +171,18 @@ export function LocalModelCard({
     <div
       className={
         inset
-          ? "rounded-xl bg-surface-2 px-4 py-3.5 shadow-[inset_0_0_0_1px_var(--border)]"
-          : "rounded-card bg-surface px-4 py-3.5 shadow-card"
+          ? `rounded-xl ${compact ? "px-3 py-2.5" : "px-4 py-3.5"} ${selected ? "bg-success-soft/40 shadow-[inset_0_0_0_1.5px_var(--success)]" : "bg-surface-2 shadow-[inset_0_0_0_1px_var(--border)]"}`
+          : `rounded-card px-4 py-3.5 ${selected ? "bg-surface shadow-[0_0_0_2px_var(--success)]" : "bg-surface shadow-card"}`
       }
     >
-      <div className="flex items-center gap-3.5">
-        <IconTile icon={Cpu} tint="stone" />
+      <div className={`flex ${compact ? "items-start gap-2.5" : "items-center gap-3.5"}`}>
+        <IconTile icon={Cpu} tint="stone" size={compact ? "sm" : "md"} />
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[14.5px] font-semibold text-text">
+          <div
+            className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold text-text ${
+              compact ? "text-[13.5px]" : "text-[14.5px]"
+            }`}
+          >
             {model.name}
             {model.imported && (
               <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-medium whitespace-nowrap text-accent-text">
@@ -177,21 +195,33 @@ export function LocalModelCard({
               </span>
             )}
           </div>
-          <div className="text-[12.5px] text-text-3">
-            {languages(model)} · {size(model.sizeBytes)}
-          </div>
-          {model.imported && model.path && (
-            <div className="mt-0.5 truncate text-[12px] text-text-3" title={model.path}>
-              {model.path}
+          {compact ? (
+            <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[12px] text-text-3">
+                {languages(model)} · {size(model.sizeBytes)}
+              </span>
+              {side}
             </div>
-          )}
-          {runsOn && (
-            <div className="rise mt-0.5 text-[12px] text-text-3" title={runsOn.title}>
-              {t(RUNS_ON[runsOn.kind])}
-            </div>
+          ) : (
+            <>
+              <div className="text-[12.5px] text-text-3">
+                {languages(model)} · {size(model.sizeBytes)}
+              </div>
+              {hint && <div className="mt-1 text-[12px] text-text-2">{hint}</div>}
+              {model.imported && model.path && (
+                <div className="mt-0.5 truncate text-[12px] text-text-3" title={model.path}>
+                  {model.path}
+                </div>
+              )}
+              {runsOn && (
+                <div className="rise mt-0.5 text-[12px] text-text-3" title={runsOn.title}>
+                  {t(RUNS_ON[runsOn.kind])}
+                </div>
+              )}
+            </>
           )}
         </div>
-        {side}
+        {!compact && side}
       </div>
       {state.state === "downloading" && (
         <div className="rise mt-3.5 flex flex-col gap-2">
@@ -215,7 +245,7 @@ export function LocalModelCard({
   );
 }
 
-/** The other model, for those who need it: a plain list of the two. */
+/** The built-in models in a compact select. */
 export function LocalModelSelect({ local }: { local: LocalModels }) {
   const { t } = useT();
   const size = useSize();

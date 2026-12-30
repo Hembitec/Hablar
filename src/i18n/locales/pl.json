@@ -93,7 +93,18 @@
     "imported": "Zaimportowany",
     "pathPlaceholder": "C:\\ścieżka\\do\\modelu.gguf",
     "languagesUnknown": "nieznane języki",
-    "chooseFile": "Wybierz plik…"
+    "chooseFile": "Wybierz plik…",
+    "hints": {
+      "nano": "Lekki i szybki · 14 języków · idealny do laptopów",
+      "parakeet": "Najszybszy na Apple Silicon · 25 języków europejskich",
+      "whisper": "Wszystkie języki · używa Twojego słownika"
+    },
+    "catalog": "Modele do pobrania",
+    "foundCount": "{n} modeli znalezionych na tym komputerze",
+    "foundOne": "1 model znaleziony na tym komputerze",
+    "scanAgain": "Szukaj ponownie",
+    "pointToFile": "Lub wskaż konkretny plik",
+    "useModel": "Użyj"
   },
   "onboarding": {
     "welcome": {
@@ -399,7 +410,9 @@
       "thanks": "Darmowa aplikacja open source na licencji MIT. Obsługa mikrofonu i część integracji z systemem pochodzą z projektu Handy. Na tym komputerze transkrypcja działa dzięki bibliotece transcribe.cpp, z modelami Parakeet Ultra od NVIDIA i Moondream (CC BY 4.0) oraz Whisper od OpenAI.",
       "log": {
         "showFile": "Pokaż plik dziennika"
-      }
+      },
+      "copyDiagnostics": "Kopiuj diagnostykę",
+      "copied": "Skopiowano"
     },
     "cleanup": {
       "title": "Oczyść transkrypcję (AI)",
@@ -417,7 +430,8 @@
       "testResult": "Oczyszczono: {text}",
       "prompt": "Instrukcja",
       "promptHint": "Co model ma robić z każdą transkrypcją. Zostaw puste, aby użyć domyślnej.",
-      "promptPlaceholder": "Oczyść to dyktowanie…"
+      "promptPlaceholder": "Oczyść to dyktowanie…",
+      "offHint": "Wyłączone: dyktaty pozostają bez zmian; nic nie jest wysyłane do modelu czyszczącego."
     },
     "savedLocally": "Zmiany zapisane lokalnie",
     "filters": {
@@ -426,6 +440,13 @@
       "engine": "Transkrypcja i skrót",
       "ai": "Czyszczenie AI",
       "general": "Ogólne i informacje"
+    },
+    "quick": {
+      "title": "W skrócie",
+      "test": "Przetestuj transkrypcję",
+      "micAllowed": "Mikrofon dozwolony",
+      "micDenied": "Mikrofon zablokowany",
+      "micUnknown": "Uprawnienie mikrofonu niepotwierdzone"
     }
   },
   "updates": {

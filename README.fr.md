@@ -22,7 +22,7 @@ Maintenez un raccourci, parlez, relâchez : vos mots s'écrivent dans n'importe 
 
 Hablar est une app de dictée libre et gratuite pour votre ordinateur : **la saisie vocale qui marche dans toutes vos apps**, vos mails, votre messagerie, vos documents, votre navigateur ou votre éditeur de code. Maintenez un raccourci, parlez naturellement, relâchez. Hablar transcrit votre voix, sur votre ordinateur ou avec un service de transcription, et écrit le texte là où se trouve votre curseur.
 
-Vous choisissez qui transcrit : **cet ordinateur**, en privé et hors ligne, avec un modèle à télécharger ; ou votre propre clé d'API chez **Groq** (inscription gratuite), **OpenAI**, **Fireworks** ou **votre propre serveur**, qui reste sur votre ordinateur. Aucune télémétrie.
+Vous choisissez qui transcrit : **cet ordinateur**, en privé et hors ligne, avec plusieurs modèles légers à télécharger ; ou votre propre clé d'API chez **Groq** (inscription gratuite), **OpenAI**, **Fireworks** ou **votre propre serveur**, qui reste sur votre ordinateur. Aucune télémétrie.
 
 Vous cherchez une alternative open source à Wispr Flow, SuperWhisper ou à la dictée intégrée de votre système, qui marche pareil sous macOS, Windows et Linux ? C'est exactement ce que fait Hablar.
 
@@ -75,16 +75,17 @@ Tout autre modèle proposé par un service peut être saisi dans les réglages, 
 
 ### Sur cet ordinateur
 
-Choisissez **Sur cet ordinateur** et Hablar transcrit en local, avec [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp) : rien n'est envoyé nulle part, ça fonctionne hors ligne, et c'est gratuit. La première fois, Hablar télécharge un modèle :
+Choisissez **Sur cet ordinateur** et Hablar transcrit en local, avec [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp) : rien n'est envoyé nulle part, ça fonctionne hors ligne, et c'est gratuit. Choisissez le modèle adapté à votre ordinateur et à vos langues :
 
 | Modèle | Taille | Langues | Vocabulaire |
 | --- | --- | --- | --- |
-| **Parakeet Ultra** (recommandé pour les langues européennes) | 740 Mo | 25 langues européennes | Non |
-| **Whisper Large v3 Turbo** (recommandé pour les autres, ou dans *Options avancées*) | 620 Mo | Toutes les langues | Oui |
+| **Cohere Transcribe 2.0 Nano** (par défaut : léger et rapide, idéal pour les portables) | 528 Mo | 14 langues | Non |
+| **Parakeet Ultra** (le plus rapide sur Apple Silicon) | 740 Mo | 25 langues européennes | Non |
+| **Whisper Large v3 Turbo** (toutes les langues, utilise votre vocabulaire) | 620 Mo | Toutes les langues | Oui |
 
 La transcription utilise la puissance de votre ordinateur : elle peut être plus lente quand il est occupé, et elle est un peu moins précise que les services de transcription dans le cloud. Les modèles viennent de [Hugging Face](https://huggingface.co/handy-computer), à une version précise, et leur empreinte SHA-256 est vérifiée avant usage.
 
-Vous avez déjà téléchargé un modèle vocal pour une autre app, comme HEX ou Handy ? Sous **Sur cet ordinateur → Utiliser un modèle déjà sur cet ordinateur**, Hablar trouve ces fichiers GGUF et en utilise un là où il est, sans retélécharger le même modèle. Il pointe seulement vers le fichier ; il ne le modifie ni ne le supprime jamais.
+Vous avez déjà téléchargé un modèle vocal pour une autre app, comme HEX ou Handy ? **Utiliser un modèle déjà sur cet ordinateur** cherche ces fichiers GGUF dès l'installation et dans les Réglages → Transcription, et en utilise un là où il est, sans retélécharger le même modèle. Il pointe seulement vers le fichier ; il ne le modifie ni ne le supprime jamais.
 
 <p align="center">
   <picture>
@@ -166,7 +167,7 @@ Si vous avez encore un ancien build non signé (0.2.0), la mise à jour intégr�
 <details>
 <summary><b>Un modèle de cet ordinateur ne se charge pas</b></summary>
 
-**Utiliser un modèle déjà sur cet ordinateur** accepte les fichiers GGUF (et les fichiers Whisper `.bin`), mais le moteur ne fait tourner que les architectures qu'il prend en charge : Whisper et Parakeet. Un modèle d'une autre famille peut être listé, puis refusé au chargement. Les deux modèles de Hablar fonctionnent toujours : choisissez-en un sous **Sur cet ordinateur**.
+**Utiliser un modèle déjà sur cet ordinateur** accepte les fichiers GGUF (et les fichiers Whisper `.bin`), mais le moteur ne fait tourner que les architectures qu'il prend en charge : Cohere Transcribe 2, Whisper et Parakeet. Un modèle d'une autre famille peut être listé, puis refusé au chargement. Les trois modèles de Hablar fonctionnent toujours : choisissez-en un sous **Sur cet ordinateur → Modèles à télécharger**.
 
 </details>
 
@@ -191,7 +192,7 @@ Si vous avez encore un ancien build non signé (0.2.0), la mise à jour intégr�
 
 ## Langues
 
-**Parlées :** Hablar détecte la langue dans laquelle vous parlez, ou vous en choisissez une parmi 31 : anglais, français, espagnol, allemand, italien, portugais, néerlandais, breton, catalan, basque, polonais, tchèque, roumain, hongrois, suédois, danois, norvégien, finnois, grec, turc, ukrainien, russe, arabe, hébreu, hindi, indonésien, vietnamien, thaï, chinois, japonais et coréen. La qualité dépend du service et du modèle. Sur cet ordinateur, Parakeet Ultra connaît 25 langues européennes ; pour les autres, Hablar recommande Whisper Large v3 Turbo.
+**Parlées :** Hablar détecte la langue dans laquelle vous parlez, ou vous en choisissez une parmi 31 : anglais, français, espagnol, allemand, italien, portugais, néerlandais, breton, catalan, basque, polonais, tchèque, roumain, hongrois, suédois, danois, norvégien, finnois, grec, turc, ukrainien, russe, arabe, hébreu, hindi, indonésien, vietnamien, thaï, chinois, japonais et coréen. La qualité dépend du service et du modèle. Sur cet ordinateur, Cohere Transcribe 2.0 Nano est recommandé pour ses 14 langues, Parakeet Ultra connaît 25 langues européennes, et Whisper Large v3 Turbo prend en charge toutes les autres (et utilise votre vocabulaire).
 
 **Interface :** anglais, français, espagnol, allemand, italien, portugais, néerlandais, polonais, turc, japonais, chinois et coréen. [Ajoutez la vôtre](docs/contributing.md#conventions).
 

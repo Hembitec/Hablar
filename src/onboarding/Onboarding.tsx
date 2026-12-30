@@ -5,6 +5,7 @@ import {
   Check,
   Clock,
   Download,
+  FolderSearch,
   Heart,
   Laptop,
   Mic,
@@ -20,8 +21,9 @@ import {
   requestAccessibilityPermission,
   requestMicrophonePermission,
 } from "tauri-plugin-macos-permissions-api";
+import { ImportedModelPanel } from "../components/ImportedModelPanel";
 import { KeysSentence } from "../components/KeysSentence";
-import { LocalBanner, LocalModelCard, LocalModelSelect } from "../components/LocalModel";
+import { LocalBanner, LocalModelCard } from "../components/LocalModel";
 import { useLocalModels, useSize } from "../components/useLocalModels";
 import { ShortcutField, useGlobeConflict } from "../components/ShortcutField";
 import { useKeycaps } from "../components/useKeycaps";
@@ -36,8 +38,6 @@ import {
   Banner,
   Button,
   ChoiceCard,
-  Disclosure,
-  Field,
   IconButton,
   IconTile,
   Input,
@@ -219,20 +219,6 @@ function ProviderStep({ nav }: { nav: Nav }) {
   const local = providers.find((p) => p.id === LOCAL);
   const shown = provider ?? providers[0];
 
-  // Straight to the download: that step says what it means.
-  const chooseLocal = () => {
-    update({ provider: LOCAL });
-    nav.next();
-  };
-  const link = "inline-flex items-center gap-1.5 text-[13px] font-medium text-text-2 hover:text-text";
-  const localLink = local && (
-    <button type="button" onClick={chooseLocal} className={link}>
-      <Laptop className="size-3.5 text-text-3" />
-      {t("onboarding.provider.local")}
-      <ArrowRight className="size-3.5" />
-    </button>
-  );
-
   return (
     <StepLayout
       nav={nav}
@@ -262,9 +248,17 @@ function ProviderStep({ nav }: { nav: Nav }) {
             />
           );
         })}
-      </div>
-      <div className="rise mt-4 flex flex-wrap gap-x-5 gap-y-2.5" style={{ animationDelay: "260ms" }}>
-        {localLink}
+        {local && (
+          <ChoiceCard
+            icon={Laptop}
+            tint="mint"
+            title={providerName(local, t)}
+            description={t("providers.local")}
+            selected={settings.provider === LOCAL}
+            onSelect={() => update({ provider: LOCAL })}
+            delay={60 + others.length * 50}
+          />
+        )}
       </div>
     </StepLayout>
   );
@@ -375,8 +369,8 @@ function KeyStep({ nav }: { nav: Nav }) {
 }
 
 /**
- * On this computer: what it means, honestly, and the one model to download.
- * The person may go on while it arrives.
+ * On this computer: what it means, honestly, the models to choose from, and
+ * any model already on the computer. The person may go on while one arrives.
  */
 function LocalStep({ nav }: { nav: Nav }) {
   const { t } = useT();
@@ -384,21 +378,40 @@ function LocalStep({ nav }: { nav: Nav }) {
   const size = useSize();
   const model = local.chosen;
   const state = model?.state.state;
+  const catalog = local.models.filter((m) => !m.imported);
 
+  const scanButton = (
+    <Button
+      size="sm"
+      variant="ghost"
+      onClick={() =>
+        document.getElementById("imported-models")?.scrollIntoView({ behavior: "smooth", block: "center" })
+      }
+    >
+      <FolderSearch className="size-3.5" />
+      {t("local.findModels")}
+    </Button>
+  );
   let footer;
   if (model && (state === "missing" || state === "failed")) {
     footer = (
-      <Button variant="primary" size="lg" onClick={() => local.download(model.id)}>
-        {state === "failed" ? <RotateCw className="size-4" /> : <Download className="size-4" />}
-        {state === "failed" ? t("problems.retry") : t("local.downloadSize", { size: size(model.sizeBytes) })}
-      </Button>
+      <div className="flex flex-col items-end gap-1">
+        <Button variant="primary" size="lg" onClick={() => local.download(model.id)}>
+          {state === "failed" ? <RotateCw className="size-4" /> : <Download className="size-4" />}
+          {state === "failed" ? t("problems.retry") : t("local.downloadSize", { size: size(model.sizeBytes) })}
+        </Button>
+        {scanButton}
+      </div>
     );
   } else {
     footer = (
-      <Button variant="primary" size="lg" onClick={nav.next}>
-        {t("common.continue")}
-        <ArrowRight className="size-4" />
-      </Button>
+      <div className="flex flex-col items-end gap-1">
+        <Button variant="primary" size="lg" onClick={nav.next}>
+          {t("common.continue")}
+          <ArrowRight className="size-4" />
+        </Button>
+        {scanButton}
+      </div>
     );
   }
 
@@ -406,26 +419,44 @@ function LocalStep({ nav }: { nav: Nav }) {
     <StepLayout nav={nav} scene={<LocalScene model={model} />} footer={footer}>
       <Title title={t("local.title")} subtitle={t("local.subtitle")} />
       <p
-        className="rise -mt-3 mb-6 max-w-[44ch] text-[13px] leading-relaxed text-text-3"
+        className="rise -mt-3 mb-3 max-w-[44ch] text-[13px] leading-relaxed text-text-3"
         style={{ animationDelay: "40ms" }}
       >
         {t("local.tradeoff")}
       </p>
-      {model && (
-        <div className="rise flex flex-col gap-2.5" style={{ animationDelay: "80ms" }}>
-          <LocalModelCard local={local} model={model} actions={false} />
-          {(state === "downloading" || state === "verifying") && (
-            <p className="rise px-1 text-[12.5px] leading-snug text-text-3">{t("local.carryOn")}</p>
-          )}
-          <div className="px-1">
-            <Disclosure label={t("settings.transcription.advanced")}>
-              <Field label={t("settings.transcription.model")} hint={t("local.pickHint")}>
-                <LocalModelSelect local={local} />
-              </Field>
-            </Disclosure>
+      <p
+        className="rise mb-5 max-w-[44ch] text-[12.5px] leading-relaxed text-text-2"
+        style={{ animationDelay: "60ms" }}
+      >
+        {t("local.pickHint")}
+      </p>
+      {catalog.length > 0 && (
+        <div className="rise mb-5" style={{ animationDelay: "80ms" }}>
+          <div className="mb-2 px-1 text-[11.5px] font-semibold tracking-wide text-text-3 uppercase">
+            {t("local.catalog")}
           </div>
+          <div className="flex flex-col gap-2">
+            {catalog.map((m) => (
+              <LocalModelCard
+                key={m.id}
+                local={local}
+                model={m}
+                actions
+                inset
+                compact
+                selected={local.chosen?.id === m.id}
+                showBackend
+              />
+            ))}
+          </div>
+          {(state === "downloading" || state === "verifying") && (
+            <p className="rise mt-2.5 px-1 text-[12.5px] leading-snug text-text-3">{t("local.carryOn")}</p>
+          )}
         </div>
       )}
+      <div id="imported-models" className="rise scroll-mt-6" style={{ animationDelay: "140ms" }}>
+        <ImportedModelPanel local={local} compact />
+      </div>
     </StepLayout>
   );
 }

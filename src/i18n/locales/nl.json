@@ -93,7 +93,18 @@
     "imported": "Geïmporteerd",
     "pathPlaceholder": "C:\\pad\\naar\\model.gguf",
     "languagesUnknown": "talen onbekend",
-    "chooseFile": "Kies een bestand…"
+    "chooseFile": "Kies een bestand…",
+    "hints": {
+      "nano": "Licht en snel · 14 talen · ideaal voor laptops",
+      "parakeet": "Snelste op Apple Silicon · 25 Europese talen",
+      "whisper": "Alle talen · gebruikt jouw woordenschat"
+    },
+    "catalog": "Modellen om te downloaden",
+    "foundCount": "{n} modellen gevonden op deze computer",
+    "foundOne": "1 model gevonden op deze computer",
+    "scanAgain": "Opnieuw zoeken",
+    "pointToFile": "Of wijs naar een specifiek bestand",
+    "useModel": "Gebruiken"
   },
   "onboarding": {
     "welcome": {
@@ -399,7 +410,9 @@
       "thanks": "Gratis en open source onder de MIT-licentie. De microfoonopname en delen van de desktopintegratie komen uit Handy. Op deze computer draait de transcriptie op transcribe.cpp, met Parakeet Ultra van NVIDIA en Moondream (CC BY 4.0) en Whisper van OpenAI.",
       "log": {
         "showFile": "Logbestand tonen"
-      }
+      },
+      "copyDiagnostics": "Diagnose kopiëren",
+      "copied": "Gekopieerd"
     },
     "cleanup": {
       "title": "Transcript opschonen (AI)",
@@ -417,7 +430,8 @@
       "testResult": "Opgeschoond: {text}",
       "prompt": "Instructie",
       "promptHint": "Wat het model met elk transcript moet doen. Laat leeg voor de standaardinstructie.",
-      "promptPlaceholder": "Schoon dit dictee op…"
+      "promptPlaceholder": "Schoon dit dictee op…",
+      "offHint": "Uit: dictaten blijven zoals ze zijn; er wordt niets naar een opruimmodel gestuurd."
     },
     "savedLocally": "Wijzigingen lokaal opgeslagen",
     "filters": {
@@ -426,6 +440,13 @@
       "engine": "Transcriptie en sneltoets",
       "ai": "AI-opschoning",
       "general": "Algemeen en over"
+    },
+    "quick": {
+      "title": "In één oogopslag",
+      "test": "Transcriptie testen",
+      "micAllowed": "Microfoon toegestaan",
+      "micDenied": "Microfoon geblokkeerd",
+      "micUnknown": "Microfoontoestemming niet bevestigd"
     }
   },
   "updates": {

@@ -17,16 +17,21 @@ export function Field({
   hint,
   children,
   inline = false,
+  align = "center",
 }: {
   label: string;
   hint?: ReactNode;
   children: ReactNode;
   inline?: boolean;
+  /** `start` lines a control up with the first line of a wrapping hint. */
+  align?: "center" | "start";
 }) {
   return (
     <div
       className={`flex gap-3 py-3.5 first:pt-0 last:pb-0 ${
-        inline ? "items-center justify-between" : "flex-col gap-2"
+        inline
+          ? `justify-between ${align === "start" ? "items-start" : "items-center"}`
+          : "flex-col gap-2"
       }`}
     >
       <div className="min-w-0">

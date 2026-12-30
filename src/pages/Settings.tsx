@@ -2,31 +2,34 @@ import {
   ArrowUpRight,
   AudioLines,
   Check,
+  ClipboardCopy,
   Download,
   Eye,
   EyeOff,
   Info,
   Keyboard,
   Mic,
+  NotebookPen,
   SlidersHorizontal,
   Sparkles,
   Type,
 } from "lucide-react";
 import { disable, enable, isEnabled } from "@tauri-apps/plugin-autostart";
-import { open } from "@tauri-apps/plugin-dialog";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { useEffect, useState, type ReactNode } from "react";
-import { LocalModelCard, LocalModelSelect } from "../components/LocalModel";
+import { ImportedModelPanel } from "../components/ImportedModelPanel";
+import { LocalModelCard } from "../components/LocalModel";
+import { useKeycaps } from "../components/useKeycaps";
 import { useLocalModels, useSize, type LocalModels } from "../components/useLocalModels";
 import { ShortcutField } from "../components/ShortcutField";
 import { usePercent, useUpdate, useUpdateError } from "../components/useUpdate";
-import { useProviderForm } from "../components/useProviderForm";
+import { useProviderForm, type Check as TestCheck } from "../components/useProviderForm";
 import { useT } from "../i18n/context";
+import { LOCALES } from "../i18n";
 import {
   api,
   LOCAL,
   type Cleanup,
-  type FoundModel,
   type Microphone,
   type Output,
   type PasteChord,
@@ -35,19 +38,19 @@ import {
   type TranscribeError,
   type UiLanguage,
 } from "../lib/api";
-import { LOCALES } from "../i18n";
 import { LANGUAGES } from "../lib/languages";
 import { providerName } from "../lib/look";
 import { describeProblem } from "../lib/problems";
-import type { Check as TestCheck } from "../components/useProviderForm";
 import { useHablar } from "../state";
 import {
   Banner,
   Button,
+  Card,
   Disclosure,
   Field,
   Input,
-  PillTabs,
+  Keycaps,
+  PageHeader,
   SectionCard,
   Segmented,
   Select,
@@ -59,78 +62,202 @@ import type { LucideIcon } from "lucide-react";
 
 const REPOSITORY = "https://github.com/Hembitec/Hablar";
 
+const SECTIONS = [
+  { id: "transcription", title: "settings.transcription.title" },
+  { id: "microphone", title: "settings.microphone.title" },
+  { id: "shortcut", title: "settings.shortcut.title" },
+  { id: "output", title: "settings.output.title" },
+  { id: "cleanup", title: "settings.cleanup.title" },
+  { id: "vocabulary", title: "vocabulary.title" },
+  { id: "general", title: "settings.general.title" },
+  { id: "about", title: "settings.about.title" },
+] as const;
+
+type SectionId = (typeof SECTIONS)[number]["id"];
+
+/** A titled settings card, with the rows inside separated by hairlines. */
 function Section({
+  id,
   icon,
   tint,
   title,
   description,
+  actions,
   children,
-  delay,
+  delay = 0,
 }: {
+  id: SectionId;
   icon: LucideIcon;
   tint: Tint;
   title: string;
-  description: string;
+  description?: string;
+  actions?: ReactNode;
   children: ReactNode;
-  delay: number;
+  delay?: number;
 }) {
   return (
-    <div className="rise" style={{ animationDelay: `${delay}ms` }}>
-      <SectionCard icon={icon} tint={tint} title={title} description={description}>
+    <div id={id} className="rise scroll-mt-28" style={{ animationDelay: `${delay}ms` }}>
+      <SectionCard icon={icon} tint={tint} title={title} description={description} actions={actions}>
         <div className="flex flex-col divide-y divide-border">{children}</div>
       </SectionCard>
     </div>
   );
 }
 
-type Filter = "all" | "engine" | "ai" | "general";
-
-export function SettingsPage() {
+/**
+ * A single, calm column of settings with a sticky jump bar: every feature is
+ * one click away, and the important controls are visible without hunting in
+ * accordions.
+ */
+export function SettingsPage({ openVocabulary }: { openVocabulary?: () => void }) {
   const { t } = useT();
-  const [filter, setFilter] = useState<Filter>("all");
-  const show = (category: Exclude<Filter, "all">) => filter === "all" || filter === category;
+  const [active, setActive] = useState<SectionId>("transcription");
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActive(visible[0].target.id as SectionId);
+      },
+      { rootMargin: "-120px 0px -60% 0px" },
+    );
+    for (const section of SECTIONS) {
+      const element = document.getElementById(section.id);
+      if (element) observer.observe(element);
+    }
+    return () => observer.disconnect();
+  }, []);
+
+  const jump = (id: SectionId) => {
+    setActive(id);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
-    <div className="flex flex-col gap-5">
-      <header className="rise flex flex-col gap-4">
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h1 className="font-display text-title text-text">{t("settings.title")}</h1>
-            <p className="mt-1.5 text-[14px] text-text-2">{t("settings.subtitle")}</p>
-          </div>
-          <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-surface px-3 py-1.5 font-mono text-[11.5px] text-text-3 shadow-[inset_0_0_0_1px_var(--border)]">
-            <Check className="size-3.5 text-success" />
-            {t("settings.savedLocally")}
-          </span>
-        </div>
-        <PillTabs
-          label={t("settings.filters.label")}
-          value={filter}
-          onChange={setFilter}
-          options={[
-            { value: "all", label: t("settings.filters.all") },
-            { value: "engine", label: t("settings.filters.engine") },
-            { value: "ai", label: t("settings.filters.ai") },
-            { value: "general", label: t("settings.filters.general") },
-          ]}
-        />
+    <div className="mx-auto flex w-full max-w-[820px] flex-col gap-5">
+      <header className="rise flex flex-wrap items-end justify-between gap-3">
+        <PageHeader title={t("settings.title")} subtitle={t("settings.subtitle")} />
+        <span className="mb-6 inline-flex items-center gap-1.5 self-start rounded-full bg-surface px-3 py-1.5 font-mono text-[11.5px] text-text-3 shadow-[inset_0_0_0_1px_var(--border)]">
+          <Check className="size-3.5 text-success" />
+          {t("settings.savedLocally")}
+        </span>
       </header>
-      {/* Two cards to a row on wide windows; a filtered view uses the width. */}
-      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
-        <div className={`flex flex-col gap-5 ${filter === "all" ? "lg:col-span-7" : "lg:col-span-12"}`}>
-          {show("engine") && <Transcription />}
-          {show("ai") && <CleanupSection />}
-        </div>
-        <div className={`flex flex-col gap-5 ${filter === "all" ? "lg:col-span-5" : "lg:col-span-12"}`}>
-          {show("engine") && <Shortcut />}
-          {show("engine") && <MicrophoneSection />}
-          {show("engine") && <TextSection />}
-          {show("general") && <General />}
-          {show("general") && <About />}
-        </div>
-      </div>
+
+      {/* Sticky jump bar: no card is ever more than a tap away. */}
+      <nav
+        aria-label={t("settings.title")}
+        className="sticky top-11 z-10 -mx-2 flex gap-1.5 overflow-x-auto rounded-2xl bg-canvas/90 px-2 py-2 backdrop-blur-md"
+      >
+        {SECTIONS.map((section) => (
+          <button
+            key={section.id}
+            type="button"
+            onClick={() => jump(section.id)}
+            aria-current={active === section.id ? "true" : undefined}
+            className={`h-8 shrink-0 rounded-full px-3 text-[12px] font-medium whitespace-nowrap transition-colors ${
+              active === section.id
+                ? "bg-primary text-on-primary"
+                : "bg-surface text-text-2 shadow-[inset_0_0_0_1px_var(--border)] hover:text-text"
+            }`}
+          >
+            {t(section.title)}
+          </button>
+        ))}
+      </nav>
+
+      <QuickCheck jump={jump} />
+      <Transcription />
+      <MicrophoneSection />
+      <Shortcut />
+      <TextSection />
+      <CleanupSection />
+      <VocabularySummary openVocabulary={openVocabulary} />
+      <General />
+      <About />
     </div>
   );
 }
+
+/** The state of the app in one look, with a real check of the current setup. */
+function QuickCheck({ jump }: { jump: (id: SectionId) => void }) {
+  const { t } = useT();
+  const { settings, provider, microphone } = useHablar();
+  const local = useLocalModels();
+  const toKeys = useKeycaps();
+  const [check, setCheck] = useState<TestCheck>({ state: "idle" });
+
+  const test = async () => {
+    setCheck({ state: "checking" });
+    try {
+      await api.testProvider(settings);
+      setCheck({ state: "ok" });
+    } catch (error) {
+      const text = describeProblem(
+        { kind: "transcription", error: error as TranscribeError },
+        t("providers.customName"),
+      );
+      setCheck({ state: "failed", message: t(text.key, text.params) });
+    }
+  };
+
+  const micText =
+    microphone === "granted"
+      ? t("settings.quick.micAllowed")
+      : microphone === "denied"
+        ? t("settings.quick.micDenied")
+        : t("settings.quick.micUnknown");
+  const service = provider ? providerName(provider, t) : "—";
+  const model =
+    settings.provider === LOCAL
+      ? (local.chosen?.name ?? service)
+      : settings.models[settings.provider]?.trim() || provider?.defaultModel || "";
+
+  return (
+    <Card className="rise flex flex-col gap-3.5 px-5 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-[13.5px] font-semibold text-text">{t("settings.quick.title")}</h2>
+        <Button size="sm" onClick={test} busy={check.state === "checking"}>
+          {t("settings.quick.test")}
+        </Button>
+      </div>
+      <div className="flex flex-wrap gap-x-6 gap-y-2.5">
+        <button type="button" onClick={() => jump("transcription")} className="text-left hover:opacity-80">
+          <div className="text-[11px] font-medium tracking-wide text-text-3 uppercase">
+            {t("settings.transcription.title")}
+          </div>
+          <div className="text-[13px] font-medium text-text">
+            {service}
+            {model && <span className="font-normal text-text-2"> · {model}</span>}
+          </div>
+        </button>
+        <button type="button" onClick={() => jump("shortcut")} className="text-left hover:opacity-80">
+          <div className="text-[11px] font-medium tracking-wide text-text-3 uppercase">
+            {t("settings.shortcut.title")}
+          </div>
+          <div className="mt-0.5">
+            <Keycaps keys={toKeys(settings.shortcut)} size="sm" />
+          </div>
+        </button>
+        <button type="button" onClick={() => jump("microphone")} className="text-left hover:opacity-80">
+          <div className="text-[11px] font-medium tracking-wide text-text-3 uppercase">
+            {t("settings.microphone.title")}
+          </div>
+          <div className="text-[13px] font-medium text-text">{micText}</div>
+        </button>
+      </div>
+      {check.state === "ok" && <Banner tone="success">{t("common.works")}</Banner>}
+      {check.state === "failed" && <Banner tone="error">{check.message}</Banner>}
+    </Card>
+  );
+}
+
+const MODEL_HINTS: Record<string, string> = {
+  "cohere-transcribe-2.0-nano": "local.hints.nano",
+  "parakeet-ultra": "local.hints.parakeet",
+  "whisper-large-v3-turbo": "local.hints.whisper",
+};
 
 function Transcription() {
   const { t } = useT();
@@ -138,10 +265,10 @@ function Transcription() {
   const form = useProviderForm();
   const local = useLocalModels();
   const [revealed, setRevealed] = useState(false);
+  const [check, setCheck] = useState<TestCheck>({ state: "idle" });
   const provider = form.provider;
   if (!provider) return null;
   const custom = provider.id === "custom";
-  // On this computer: a model to download, no key at all.
   const onLocal = provider.id === LOCAL;
   // On this computer first, then the services that take a key.
   const ordered = [
@@ -151,11 +278,11 @@ function Transcription() {
 
   return (
     <Section
+      id="transcription"
       icon={AudioLines}
       tint="mint"
       title={t("settings.transcription.title")}
       description={t("settings.transcription.what")}
-      delay={0}
     >
       <Field label={t("settings.transcription.provider")}>
         <Select value={settings.provider} onChange={(e) => update({ provider: e.target.value })}>
@@ -181,60 +308,130 @@ function Transcription() {
 
       {onLocal ? (
         <>
-          <LocalModelField local={local} />
-          <ImportedModel local={local} />
+          <Field label={t("local.catalog")} hint={t("local.pickHint")}>
+            <div className="flex flex-col gap-2.5">
+              {local.models
+                .filter((m) => !m.imported)
+                .map((model) => (
+                  <LocalModelCard
+                    key={model.id}
+                    local={local}
+                    model={model}
+                    inset
+                    showBackend
+                    selected={local.chosen?.id === model.id}
+                    hint={MODEL_HINTS[model.id] ? t(MODEL_HINTS[model.id]) : undefined}
+                  />
+                ))}
+            </div>
+            {local.chosen && local.chosen.state.state === "ready" && (
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  size="sm"
+                  onClick={async () => {
+                    setCheck({ state: "checking" });
+                    try {
+                      await api.testProvider(settings);
+                      setCheck({ state: "ok" });
+                    } catch (error) {
+                      const text = describeProblem(
+                        { kind: "transcription", error: error as TranscribeError },
+                        t("providers.customName"),
+                      );
+                      setCheck({ state: "failed", message: t(text.key, text.params) });
+                    }
+                  }}
+                  busy={check.state === "checking"}
+                >
+                  {t("common.test")}
+                </Button>
+                <Button size="sm" variant="ghost" onClick={() => local.remove(local.chosen!.id)}>
+                  {t("common.delete")}
+                </Button>
+              </div>
+            )}
+            {check.state === "ok" && <Banner tone="success">{t("common.works")}</Banner>}
+            {check.state === "failed" && <Banner tone="error">{check.message}</Banner>}
+          </Field>
+          <ImportedModelPanel local={local} />
+          {local.chosen && (
+            <div className="py-3.5 last:pb-0">
+              <Disclosure label={t("settings.transcription.advanced")}>
+                <LocalAdvanced local={local} />
+              </Disclosure>
+            </div>
+          )}
         </>
       ) : (
-        <Field
-          label={t("settings.transcription.apiKey")}
-          hint={
-            provider.apiKeyUrl && (
-              <button
-                type="button"
-                onClick={() => openUrl(provider.apiKeyUrl!)}
-                className="inline-flex items-center gap-0.5 font-medium text-accent-text hover:underline"
-              >
-                {t("settings.transcription.getKey")}
-                <ArrowUpRight className="size-3.5" />
-              </button>
-            )
-          }
-        >
-          <div className="flex gap-2">
-            <Input
-              type={revealed ? "text" : "password"}
-              value={form.key}
-              onChange={(e) => form.setKey(e.target.value)}
-              onBlur={() => form.save()}
-              placeholder={
-                custom
-                  ? t("settings.transcription.apiKeyOptional")
-                  : t("settings.transcription.apiKeyPlaceholder")
-              }
-              className="font-mono text-[13px]"
-              trailing={
+        <>
+          <Field
+            label={t("settings.transcription.apiKey")}
+            hint={
+              provider.apiKeyUrl && (
                 <button
                   type="button"
-                  onClick={() => setRevealed((r) => !r)}
-                  aria-label={revealed ? t("common.hide") : t("common.show")}
-                  className="flex size-8 items-center justify-center rounded-lg text-text-3 hover:text-text"
+                  onClick={() => openUrl(provider.apiKeyUrl!)}
+                  className="inline-flex items-center gap-0.5 font-medium text-accent-text hover:underline"
                 >
-                  {revealed ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                  {t("settings.transcription.getKey")}
+                  <ArrowUpRight className="size-3.5" />
                 </button>
-              }
+              )
+            }
+          >
+            <div className="flex flex-wrap gap-2">
+              <div className="min-w-0 flex-1">
+                <Input
+                  type={revealed ? "text" : "password"}
+                  value={form.key}
+                  onChange={(e) => form.setKey(e.target.value)}
+                  onBlur={() => form.save()}
+                  placeholder={
+                    custom
+                      ? t("settings.transcription.apiKeyOptional")
+                      : t("settings.transcription.apiKeyPlaceholder")
+                  }
+                  className="font-mono text-[13px]"
+                  trailing={
+                    <button
+                      type="button"
+                      onClick={() => setRevealed((r) => !r)}
+                      aria-label={revealed ? t("common.hide") : t("common.show")}
+                      className="flex size-8 items-center justify-center rounded-lg text-text-3 hover:text-text"
+                    >
+                      {revealed ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                    </button>
+                  }
+                />
+              </div>
+              <Button
+                className="h-11"
+                onClick={() => form.verify()}
+                busy={form.check.state === "checking"}
+                disabled={form.needsKey}
+              >
+                {form.check.state === "checking" ? t("common.testing") : t("common.test")}
+              </Button>
+            </div>
+            {form.check.state === "ok" && <Banner tone="success">{t("common.works")}</Banner>}
+            {form.check.state === "failed" && <Banner tone="error">{form.check.message}</Banner>}
+          </Field>
+          <Field label={t("settings.transcription.model")} hint={t("settings.transcription.modelHint")}>
+            <Input
+              value={form.model}
+              list={`models-${provider.id}`}
+              onChange={(e) => form.setModel(e.target.value)}
+              onBlur={() => form.save()}
+              placeholder={provider.defaultModel}
+              className="font-mono text-[13px]"
             />
-            <Button
-              className="h-11"
-              onClick={() => form.verify()}
-              busy={form.check.state === "checking"}
-              disabled={form.needsKey}
-            >
-              {form.check.state === "checking" ? t("common.testing") : t("common.test")}
-            </Button>
-          </div>
-          {form.check.state === "ok" && <Banner tone="success">{t("common.works")}</Banner>}
-          {form.check.state === "failed" && <Banner tone="error">{form.check.message}</Banner>}
-        </Field>
+            <datalist id={`models-${provider.id}`}>
+              {provider.models.map((m) => (
+                <option key={m} value={m} />
+              ))}
+            </datalist>
+          </Field>
+        </>
       )}
 
       <Field label={t("settings.transcription.language")} hint={t("settings.transcription.languageHint")}>
@@ -248,125 +445,18 @@ function Transcription() {
         </Select>
         {onLocal && <LanguageMismatch local={local} />}
       </Field>
-
-      {onLocal && local.chosen && (
-        <div className="py-3.5 last:pb-0">
-          <Disclosure label={t("settings.transcription.advanced")}>
-            <LocalAdvanced local={local} />
-          </Disclosure>
-        </div>
-      )}
-
-      {!onLocal && (
-        <div className="py-3.5 last:pb-0">
-          <Disclosure label={t("settings.transcription.advanced")}>
-            <Field label={t("settings.transcription.model")} hint={t("settings.transcription.modelHint")}>
-              <Input
-                value={form.model}
-                list={`models-${provider.id}`}
-                onChange={(e) => form.setModel(e.target.value)}
-                onBlur={() => form.save()}
-                placeholder={provider.defaultModel}
-                className="font-mono text-[13px]"
-              />
-              <datalist id={`models-${provider.id}`}>
-                {provider.models.map((m) => (
-                  <option key={m} value={m} />
-                ))}
-              </datalist>
-            </Field>
-          </Disclosure>
-        </div>
-      )}
     </Section>
   );
 }
 
-/** The model on this computer: its state, the honest trade-off, and a test once it's here. */
-function LocalModelField({ local }: { local: LocalModels }) {
-  const { t } = useT();
-  const { settings } = useHablar();
-  const [check, setCheck] = useState<TestCheck>({ state: "idle" });
-  const [confirming, setConfirming] = useState(false);
-  const model = local.chosen;
-  const ready = model?.state.state === "ready";
-  const imported = model?.imported ?? false;
-
-  // A new model, or one gone, needs testing again.
-  useEffect(() => {
-    setCheck({ state: "idle" });
-    setConfirming(false);
-  }, [model?.id, model?.path, ready]);
-
-  if (!model) return null;
-
-  /** Loads the model and runs half a second of silence through it. */
-  const test = async () => {
-    setCheck({ state: "checking" });
-    try {
-      await api.testProvider(settings);
-      setCheck({ state: "ok" });
-    } catch (error) {
-      const text = describeProblem(
-        { kind: "transcription", error: error as TranscribeError },
-        t("providers.customName"),
-      );
-      setCheck({ state: "failed", message: t(text.key, text.params) });
-    }
-  };
-
-  const remove = () => {
-    if (!confirming) {
-      setConfirming(true);
-      return;
-    }
-    setConfirming(false);
-    local.remove(model.id);
-  };
-
-  return (
-    <Field label={t("settings.transcription.model")} hint={t("local.tradeoff")}>
-      <LocalModelCard local={local} model={model} inset showBackend />
-      {imported && model.state.state === "missing" && (
-        <Banner tone="warning">{t("local.importedMissing")}</Banner>
-      )}
-      {ready && (
-        <div className="flex items-center gap-2">
-          <Button size="sm" onClick={test} busy={check.state === "checking"}>
-            {check.state === "checking" ? t("common.testing") : t("common.test")}
-          </Button>
-          <div className="flex-1" />
-          {imported ? (
-            <Button size="sm" variant="ghost" onClick={() => local.forgetFile()}>
-              {t("local.forgetModel")}
-            </Button>
-          ) : (
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={remove}
-              onBlur={() => setConfirming(false)}
-              className={confirming ? "text-accent-text hover:text-accent-text" : ""}
-            >
-              {confirming ? t("local.confirmDelete") : t("common.delete")}
-            </Button>
-          )}
-        </div>
-      )}
-      {check.state === "ok" && <Banner tone="success">{t("common.works")}</Banner>}
-      {check.state === "failed" && <Banner tone="error">{check.message}</Banner>}
-    </Field>
-  );
-}
-
-/** The other model, and any model kept on disk that isn't in use. */
+/** Downloaded models that aren't in use, and a way to remove them. */
 function LocalAdvanced({ local }: { local: LocalModels }) {
   const { t } = useT();
   const size = useSize();
   const idle = local.models.filter((m) => m.id !== local.chosen?.id && m.state.state === "ready");
   return (
-    <Field label={t("settings.transcription.model")} hint={t("local.pickHint")}>
-      <LocalModelSelect local={local} />
+    <div className="flex flex-col gap-2">
+      {idle.length === 0 && <p className="text-[12.5px] text-text-3">{t("local.pickHint")}</p>}
       {idle.map((m) => (
         <p key={m.id} className="flex flex-wrap items-center gap-x-2 text-[12.5px] text-text-3">
           {t("local.alsoHere", { model: m.name, size: size(m.sizeBytes) })}
@@ -379,7 +469,7 @@ function LocalAdvanced({ local }: { local: LocalModels }) {
           </button>
         </p>
       ))}
-    </Field>
+    </div>
   );
 }
 
@@ -407,152 +497,7 @@ function LanguageMismatch({ local }: { local: LocalModels }) {
   );
 }
 
-/**
- * "Use a model already on this computer": finds the GGUF files other
- * dictation apps keep (HEX, Handy), or takes a path, and points the engine at
- * it instead of downloading the same model again.
- */
-function ImportedModel({ local }: { local: LocalModels }) {
-  const { t } = useT();
-  const { settings } = useHablar();
-  const size = useSize();
-  const [found, setFound] = useState<FoundModel[] | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [path, setPath] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const inUse = settings.localModelPath.trim();
-  const imported = local.models.find((m) => m.imported && m.path === inUse);
-  // Once the list has loaded: a file that is gone (the backend then falls
-  // back to one of Hablar's own models).
-  const missing = imported !== undefined && imported.state.state !== "ready";
-
-  const find = async () => {
-    setBusy(true);
-    setError(null);
-    try {
-      setFound(await api.findLocalModels());
-    } catch (e) {
-      setError(String(e));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const use = async (file: string) => {
-    setError(null);
-    const refused = await local.useFile(file);
-    if (refused) setError(refused);
-  };
-
-  /** A file from the system dialog, instead of typing a path. */
-  const choose = async () => {
-    try {
-      const picked = await open({
-        filters: [
-          {
-            name: "Speech models",
-            extensions: ["gguf", "bin"],
-          },
-          { name: "All files", extensions: ["*"] },
-        ],
-      });
-      if (picked) setPath(picked);
-    } catch {
-      // The dialog was refused; the typed path still works.
-    }
-  };
-
-  /** A path typed by hand: checked first, so a typo says why. */
-  const useTyped = async () => {
-    const candidate = path.trim();
-    if (!candidate) return;
-    setBusy(true);
-    setError(null);
-    try {
-      await api.inspectLocalModel(candidate);
-      const refused = await local.useFile(candidate);
-      if (refused) setError(refused);
-      else setPath("");
-    } catch (e) {
-      setError(String(e));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  return (
-    <Field label={t("local.importedTitle")} hint={t("local.importedHint")}>
-      {inUse && (
-        <div className="flex flex-wrap items-center gap-2 text-[12px]">
-          <span className="min-w-0 flex-1 truncate font-mono text-text-2" title={inUse}>
-            {inUse}
-          </span>
-          <Button size="sm" variant="ghost" onClick={() => local.forgetFile()}>
-            {t("local.forgetModel")}
-          </Button>
-        </div>
-      )}
-      {missing && <Banner tone="warning">{t("local.importedMissing")}</Banner>}
-      <div className="flex flex-col gap-2">
-        <div className="flex gap-2">
-          <Input
-            value={path}
-            onChange={(e) => setPath(e.target.value)}
-            placeholder={t("local.pathPlaceholder")}
-            className="font-mono text-[13px]"
-          />
-          <Button size="sm" onClick={useTyped} disabled={!path.trim()} busy={busy}>
-            {t("local.useThisFile")}
-          </Button>
-        </div>
-        <Button size="sm" variant="ghost" onClick={choose}>
-          {t("local.chooseFile")}
-        </Button>
-        <Button size="sm" onClick={find} busy={busy}>
-          {busy ? t("local.searching") : t("local.findModels")}
-        </Button>
-      </div>
-      {error && <Banner tone="error">{error}</Banner>}
-      {found && found.length === 0 && (
-        <p className="text-[12.5px] leading-snug text-text-3">{t("local.noModelsFound")}</p>
-      )}
-      {found && found.length > 0 && (
-        <div className="flex flex-col gap-2">
-          {found.map((model) => (
-            <div
-              key={model.path}
-              className="flex items-center gap-3 rounded-xl bg-surface-2 px-3 py-2"
-            >
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2 text-[13px] font-medium text-text">
-                  <span className="truncate">{model.name}</span>
-                  {model.source && (
-                    <span className="rounded-full bg-success-soft px-2 py-0.5 text-[10.5px] font-medium whitespace-nowrap text-success">
-                      {model.source}
-                    </span>
-                  )}
-                </div>
-                <div className="truncate text-[11.5px] text-text-3" title={model.path}>
-                  {size(model.sizeBytes)} · {model.architecture ?? t("local.languagesUnknown")} ·{" "}
-                  {model.path}
-                </div>
-              </div>
-              <Button
-                size="sm"
-                onClick={() => use(model.path)}
-                disabled={model.path === inUse}
-              >
-                {model.path === inUse ? t("local.inUse") : t("local.useThisFile")}
-              </Button>
-            </div>
-          ))}
-        </div>
-      )}
-    </Field>
-  );
-}
-
-/** The optional language model that tidies each transcript before it is delivered. */
+/** Cleanup, folded into a compact card when it's off. */
 function CleanupSection() {
   const { t } = useT();
   const { settings, update } = useHablar();
@@ -583,80 +528,86 @@ function CleanupSection() {
 
   return (
     <Section
+      id="cleanup"
       icon={Sparkles}
       tint="sage"
       title={t("settings.cleanup.title")}
       description={t("settings.cleanup.description")}
-      delay={160}
-    >
-      <Field inline label={t("settings.cleanup.enabled")} hint={t("settings.cleanup.enabledHint")}>
+      actions={
         <Toggle
           checked={cleanup.enabled}
           onChange={(enabled) => patch({ enabled })}
           label={t("settings.cleanup.enabled")}
         />
-      </Field>
-      <p className="py-3 text-[12.5px] leading-snug text-text-3 last:pb-0">
-        {t("settings.cleanup.privacy")}
-      </p>
-      <Field label={t("settings.cleanup.baseUrl")} hint={t("settings.cleanup.baseUrlHint")}>
-        <Input
-          value={cleanup.baseUrl}
-          onChange={(e) => patch({ baseUrl: e.target.value })}
-          placeholder="https://api.groq.com/openai/v1"
-          className="font-mono text-[13px]"
-        />
-      </Field>
-      <Field label={t("settings.cleanup.model")} hint={t("settings.cleanup.modelHint")}>
-        <Input
-          value={cleanup.model}
-          onChange={(e) => patch({ model: e.target.value })}
-          placeholder="openai/gpt-oss-20b"
-          className="font-mono text-[13px]"
-        />
-      </Field>
-      <Field label={t("settings.cleanup.apiKey")} hint={t("settings.cleanup.apiKeyHint")}>
-        <div className="flex gap-2">
-          <Input
-            type={revealed ? "text" : "password"}
-            value={cleanup.apiKey}
-            onChange={(e) => patch({ apiKey: e.target.value })}
-            placeholder={t("settings.cleanup.apiKeyPlaceholder")}
-            className="font-mono text-[13px]"
-            trailing={
-              <button
-                type="button"
-                onClick={() => setRevealed((r) => !r)}
-                aria-label={revealed ? t("common.hide") : t("common.show")}
-                className="flex size-8 items-center justify-center rounded-lg text-text-3 hover:text-text"
+      }
+    >
+      {!cleanup.enabled ? (
+        <p className="text-[12.5px] leading-snug text-text-3">{t("settings.cleanup.offHint")}</p>
+      ) : (
+        <>
+          <p className="text-[12.5px] leading-snug text-text-3">{t("settings.cleanup.privacy")}</p>
+          <Field label={t("settings.cleanup.baseUrl")} hint={t("settings.cleanup.baseUrlHint")}>
+            <Input
+              value={cleanup.baseUrl}
+              onChange={(e) => patch({ baseUrl: e.target.value })}
+              placeholder="https://api.groq.com/openai/v1"
+              className="font-mono text-[13px]"
+            />
+          </Field>
+          <Field label={t("settings.cleanup.model")} hint={t("settings.cleanup.modelHint")}>
+            <Input
+              value={cleanup.model}
+              onChange={(e) => patch({ model: e.target.value })}
+              placeholder="openai/gpt-oss-20b"
+              className="font-mono text-[13px]"
+            />
+          </Field>
+          <Field label={t("settings.cleanup.apiKey")} hint={t("settings.cleanup.apiKeyHint")}>
+            <div className="flex flex-wrap gap-2">
+              <div className="min-w-0 flex-1">
+                <Input
+                  type={revealed ? "text" : "password"}
+                  value={cleanup.apiKey}
+                  onChange={(e) => patch({ apiKey: e.target.value })}
+                  placeholder={t("settings.cleanup.apiKeyPlaceholder")}
+                  className="font-mono text-[13px]"
+                  trailing={
+                    <button
+                      type="button"
+                      onClick={() => setRevealed((r) => !r)}
+                      aria-label={revealed ? t("common.hide") : t("common.show")}
+                      className="flex size-8 items-center justify-center rounded-lg text-text-3 hover:text-text"
+                    >
+                      {revealed ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                    </button>
+                  }
+                />
+              </div>
+              <Button
+                className="h-11"
+                onClick={test}
+                busy={check.state === "checking"}
+                disabled={!hasKey || !cleanup.model.trim() || !cleanup.baseUrl.trim()}
               >
-                {revealed ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-              </button>
-            }
-          />
-          <Button
-            className="h-11"
-            onClick={test}
-            busy={check.state === "checking"}
-            disabled={!hasKey || !cleanup.model.trim() || !cleanup.baseUrl.trim()}
-          >
-            {check.state === "checking" ? t("common.testing") : t("common.test")}
-          </Button>
-        </div>
-        {check.state === "ok" && (
-          <Banner tone="success">{t("settings.cleanup.testResult", { text: check.text })}</Banner>
-        )}
-        {check.state === "failed" && <Banner tone="error">{check.message}</Banner>}
-      </Field>
-      <Field label={t("settings.cleanup.prompt")} hint={t("settings.cleanup.promptHint")}>
-        <TextArea
-          rows={5}
-          value={cleanup.prompt}
-          onChange={(e) => patch({ prompt: e.target.value })}
-          placeholder={t("settings.cleanup.promptPlaceholder")}
-          className="font-mono text-[12.5px] leading-relaxed"
-        />
-      </Field>
+                {check.state === "checking" ? t("common.testing") : t("common.test")}
+              </Button>
+            </div>
+            {check.state === "ok" && (
+              <Banner tone="success">{t("settings.cleanup.testResult", { text: check.text })}</Banner>
+            )}
+            {check.state === "failed" && <Banner tone="error">{check.message}</Banner>}
+          </Field>
+          <Field label={t("settings.cleanup.prompt")} hint={t("settings.cleanup.promptHint")}>
+            <TextArea
+              rows={4}
+              value={cleanup.prompt}
+              onChange={(e) => patch({ prompt: e.target.value })}
+              placeholder={t("settings.cleanup.promptPlaceholder")}
+              className="font-mono text-[12.5px] leading-relaxed"
+            />
+          </Field>
+        </>
+      )}
     </Section>
   );
 }
@@ -667,11 +618,11 @@ function Shortcut() {
   const modes: ShortcutMode[] = ["smart", "hold", "toggle"];
   return (
     <Section
+      id="shortcut"
       icon={Keyboard}
       tint="lime"
       title={t("settings.shortcut.title")}
       description={t("settings.shortcut.description")}
-      delay={40}
     >
       <Field label={t("settings.shortcut.label")}>
         <ShortcutField />
@@ -694,33 +645,45 @@ function Shortcut() {
 
 function MicrophoneSection() {
   const { t } = useT();
-  const { settings, update } = useHablar();
+  const { settings, update, microphone } = useHablar();
   const [microphones, setMicrophones] = useState<Microphone[]>([]);
   useEffect(() => {
     api.listMicrophones().then(setMicrophones);
   }, []);
 
+  const access =
+    microphone === "granted"
+      ? t("settings.quick.micAllowed")
+      : microphone === "denied"
+        ? t("settings.quick.micDenied")
+        : t("settings.quick.micUnknown");
+
   return (
     <Section
+      id="microphone"
       icon={Mic}
       tint="teal"
       title={t("settings.microphone.title")}
       description={t("settings.microphone.description")}
-      delay={80}
     >
-      <div>
-        <Select
-          value={settings.microphone ?? ""}
-          onChange={(e) => update({ microphone: e.target.value || null })}
-        >
-          <option value="">{t("settings.microphone.default")}</option>
-          {microphones.map((m) => (
-            <option key={m.id} value={m.id}>
-              {m.name}
-            </option>
-          ))}
-        </Select>
-      </div>
+      <Field label={t("settings.microphone.default")} hint={access}>
+        <div className="flex flex-col gap-2">
+          <Select
+            value={settings.microphone ?? ""}
+            onChange={(e) => update({ microphone: e.target.value || null })}
+          >
+            <option value="">{t("settings.microphone.default")}</option>
+            {microphones.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.name}
+              </option>
+            ))}
+          </Select>
+          <Button size="sm" variant="ghost" className="self-start" onClick={() => api.openMicrophoneSettings()}>
+            {t("problems.openMicrophone")}
+          </Button>
+        </div>
+      </Field>
     </Section>
   );
 }
@@ -732,13 +695,13 @@ function TextSection() {
   const chords: PasteChord[] = ["ctrlV", "ctrlShiftV"];
   return (
     <Section
+      id="output"
       icon={Type}
       tint="forest"
       title={t("settings.output.title")}
       description={t("settings.output.description")}
-      delay={120}
     >
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2 py-3.5 first:pt-0">
         <Segmented
           options={outputs.map((o) => ({ value: o, label: t(`settings.output.${o}`) }))}
           value={settings.output}
@@ -762,6 +725,54 @@ function TextSection() {
   );
 }
 
+/** A short bridge to the Vocabulary page, with the model-compatibility warning. */
+function VocabularySummary({ openVocabulary }: { openVocabulary?: () => void }) {
+  const { t } = useT();
+  const { settings } = useHablar();
+  const local = useLocalModels();
+  const words = settings.vocabulary?.length ?? 0;
+  const model = local.chosen;
+  const other = local.models.find((m) => m.supportsVocabulary);
+  const ignored =
+    settings.provider === LOCAL &&
+    model?.state.state === "ready" &&
+    !model.supportsVocabulary &&
+    Boolean(other);
+
+  return (
+    <div id="vocabulary" className="rise scroll-mt-28">
+      <SectionCard
+        icon={NotebookPen}
+        tint="teal"
+        title={t("vocabulary.title")}
+        description={t("vocabulary.hint")}
+        actions={
+          openVocabulary && (
+            <Button size="sm" onClick={openVocabulary}>
+              <NotebookPen className="size-3.5" />
+              {t("vocabulary.count", { n: words })}
+            </Button>
+          )
+        }
+      >
+        <p className="text-[12.5px] leading-snug text-text-3">{t("vocabulary.how.step2")}</p>
+        {ignored && other && (
+          <Banner
+            tone="warning"
+            actions={
+              <Button size="sm" onClick={() => local.choose(other.id)}>
+                {t("local.use", { model: other.name })}
+              </Button>
+            }
+          >
+            {t("local.vocabularyIgnored", { model: model.name, other: other.name })}
+          </Banner>
+        )}
+      </SectionCard>
+    </div>
+  );
+}
+
 function General() {
   const { t } = useT();
   const { settings, update } = useHablar();
@@ -782,44 +793,46 @@ function General() {
 
   return (
     <Section
+      id="general"
       icon={SlidersHorizontal}
       tint="stone"
       title={t("settings.general.title")}
       description={t("settings.general.description")}
-      delay={200}
     >
-      <Field inline label={t("settings.general.sounds")} hint={t("settings.general.soundsHint")}>
-        <Toggle
-          checked={settings.sounds}
-          onChange={(sounds) => update({ sounds })}
-          label={t("settings.general.sounds")}
-        />
-      </Field>
-      <Field inline label={t("settings.general.muteAudio")} hint={t("settings.general.muteAudioHint")}>
-        <Toggle
-          checked={settings.muteAudio}
-          onChange={(muteAudio) => update({ muteAudio })}
-          label={t("settings.general.muteAudio")}
-        />
-      </Field>
-      <Field inline label={t("settings.general.autostart")} hint={t("settings.general.autostartHint")}>
-        <Toggle checked={autostart} onChange={toggleAutostart} label={t("settings.general.autostart")} />
-      </Field>
-      <Field inline label={t("settings.general.theme")}>
-        <Segmented<Theme>
-          options={(["system", "light", "dark"] as const).map((theme) => ({
-            value: theme,
-            label: t(`settings.general.theme_${theme}`),
-          }))}
-          value={settings.theme}
-          onChange={(theme) => update({ theme })}
-        />
-      </Field>
+      <div className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
+        <Field inline align="start" label={t("settings.general.sounds")} hint={t("settings.general.soundsHint")}>
+          <Toggle
+            checked={settings.sounds}
+            onChange={(sounds) => update({ sounds })}
+            label={t("settings.general.sounds")}
+          />
+        </Field>
+        <Field inline align="start" label={t("settings.general.muteAudio")} hint={t("settings.general.muteAudioHint")}>
+          <Toggle
+            checked={settings.muteAudio}
+            onChange={(muteAudio) => update({ muteAudio })}
+            label={t("settings.general.muteAudio")}
+          />
+        </Field>
+        <Field inline align="start" label={t("settings.general.autostart")} hint={t("settings.general.autostartHint")}>
+          <Toggle checked={autostart} onChange={toggleAutostart} label={t("settings.general.autostart")} />
+        </Field>
+        <Field inline align="start" label={t("settings.general.theme")}>
+          <Segmented<Theme>
+            options={(["system", "light", "dark"] as const).map((theme) => ({
+              value: theme,
+              label: t(`settings.general.theme_${theme}`),
+            }))}
+            value={settings.theme}
+            onChange={(theme) => update({ theme })}
+          />
+        </Field>
+      </div>
       <Field inline label={t("settings.general.interfaceLanguage")}>
         <Select
           value={settings.uiLanguage}
           onChange={(e) => update({ uiLanguage: e.target.value as UiLanguage })}
-          className="w-40 max-w-full"
+          className="w-48 max-w-full"
         >
           <option value="auto">{t("settings.general.system")}</option>
           {LOCALES.map((l) => (
@@ -835,20 +848,53 @@ function General() {
 
 function About() {
   const { t } = useT();
-  const { info } = useHablar();
+  const { info, settings, microphone } = useHablar();
+  const local = useLocalModels();
+  const [copied, setCopied] = useState(false);
+
+  const copyDiagnostics = async () => {
+    const diagnostics = [
+      `Hablar ${info.version} (${info.platform})`,
+      `Provider: ${settings.provider}`,
+      `Local model: ${local.chosen?.id ?? "none"} (${local.chosen?.state.state ?? "—"})`,
+      `Backend: ${local.chosen?.backend ?? "unknown"}`,
+      `Microphone access: ${microphone}`,
+      `Shortcut: ${settings.shortcut} (${settings.shortcutMode})`,
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(diagnostics);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      api.revealLog();
+    }
+  };
+
   return (
-    <Section icon={Info} tint="stone" title={t("settings.about.title")} description={t("settings.about.version", { version: info.version })} delay={240}>
-      <div className="flex flex-col items-start gap-3">
-        <Updates />
-        <p className="text-[13px] leading-relaxed text-text-2">{t("settings.about.thanks")}</p>
-        <Button size="sm" onClick={() => openUrl(REPOSITORY)}>
-          {t("settings.about.source")}
-          <ArrowUpRight className="size-3.5" />
-        </Button>
+    <Section
+      id="about"
+      icon={Info}
+      tint="stone"
+      title={t("settings.about.title")}
+      description={t("settings.about.version", { version: info.version })}
+    >
+      <Updates />
+      <div className="flex flex-wrap items-center gap-2 py-3.5">
         <Button size="sm" onClick={() => api.revealLog()}>
           {t("settings.about.log.showFile")}
         </Button>
+        <Button size="sm" onClick={copyDiagnostics}>
+          <ClipboardCopy className="size-3.5" />
+          {copied ? t("settings.about.copied") : t("settings.about.copyDiagnostics")}
+        </Button>
+        <Button size="sm" variant="ghost" onClick={() => openUrl(REPOSITORY)}>
+          {t("settings.about.source")}
+          <ArrowUpRight className="size-3.5" />
+        </Button>
       </div>
+      <p className="py-3.5 text-[12.5px] leading-relaxed text-text-3 last:pb-0">
+        {t("settings.about.thanks")}
+      </p>
     </Section>
   );
 }
@@ -861,7 +907,7 @@ function Updates() {
   const percent = usePercent();
 
   if (status.state === "disabled") {
-    return <p className="text-[13px] text-text-3">{t("updates.disabled")}</p>;
+    return <p className="py-3.5 text-[13px] text-text-3 first:pt-0">{t("updates.disabled")}</p>;
   }
   const busy = ["checking", "downloading", "restarting"].includes(status.state);
   let outcome: ReactNode = null;
@@ -906,7 +952,7 @@ function Updates() {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px]">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 py-3.5 text-[13px] first:pt-0">
       <Button size="sm" onClick={check} busy={status.state === "checking"} disabled={busy}>
         {status.state === "checking" ? t("updates.checking") : t("updates.check")}
       </Button>

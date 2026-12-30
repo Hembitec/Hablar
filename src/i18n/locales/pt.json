@@ -93,7 +93,18 @@
     "imported": "Importado",
     "pathPlaceholder": "C:\\caminho\\para\\modelo.gguf",
     "languagesUnknown": "idiomas desconhecidos",
-    "chooseFile": "Escolher um ficheiro…"
+    "chooseFile": "Escolher um ficheiro…",
+    "hints": {
+      "nano": "Leve e rápido · 14 idiomas · ideal para portáteis",
+      "parakeet": "Mais rápido no Apple Silicon · 25 idiomas europeus",
+      "whisper": "Todos os idiomas · usa o seu vocabulário"
+    },
+    "catalog": "Modelos para transferir",
+    "foundCount": "{n} modelos encontrados neste computador",
+    "foundOne": "1 modelo encontrado neste computador",
+    "scanAgain": "Pesquisar novamente",
+    "pointToFile": "Ou indicar um ficheiro específico",
+    "useModel": "Usar"
   },
   "onboarding": {
     "welcome": {
@@ -399,7 +410,9 @@
       "thanks": "Livre e de código aberto sob a licença MIT. A captura do microfone e parte da integração com o desktop vêm do Handy. Neste computador, a transcrição usa o transcribe.cpp, com o Parakeet Ultra da NVIDIA e da Moondream (CC BY 4.0) e o Whisper da OpenAI.",
       "log": {
         "showFile": "Mostrar o arquivo de registro"
-      }
+      },
+      "copyDiagnostics": "Copiar diagnóstico",
+      "copied": "Copiado"
     },
     "cleanup": {
       "title": "Limpar a transcrição (IA)",
@@ -417,7 +430,8 @@
       "testResult": "Limpo: {text}",
       "prompt": "Instrução",
       "promptHint": "O que o modelo deve fazer com cada transcrição. Deixa vazio para a instrução predefinida.",
-      "promptPlaceholder": "Limpa este ditado…"
+      "promptPlaceholder": "Limpa este ditado…",
+      "offHint": "Desligado: os ditados mantêm-se tal como foram transcritos; nada é enviado para um modelo de limpeza."
     },
     "savedLocally": "Alterações guardadas localmente",
     "filters": {
@@ -426,6 +440,13 @@
       "engine": "Transcrição e atalho",
       "ai": "Limpeza IA",
       "general": "Geral e sobre"
+    },
+    "quick": {
+      "title": "Em resumo",
+      "test": "Testar a transcrição",
+      "micAllowed": "Microfone permitido",
+      "micDenied": "Microfone bloqueado",
+      "micUnknown": "Permissão do microfone não confirmada"
     }
   },
   "updates": {

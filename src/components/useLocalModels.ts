@@ -81,8 +81,16 @@ export function useLocalModels() {
     update({ localModelPath: "", models: { ...settings.models, [LOCAL]: id } });
   };
 
-  /** Points Hablar at a model file already on this computer. */
-  const useFile = (path: string) => update({ localModelPath: path });
+  /** Points Hablar at a model file already on this computer; returns a refusal, if any. */
+  const useFile = async (path: string): Promise<string | null> => {
+    try {
+      await api.inspectLocalModel(path);
+    } catch (e) {
+      return String(e);
+    }
+    update({ localModelPath: path });
+    return null;
+  };
 
   /** Goes back to Hablar's own models. */
   const forgetFile = () => update({ localModelPath: "" });
